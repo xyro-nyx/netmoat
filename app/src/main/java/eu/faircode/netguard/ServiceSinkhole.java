@@ -2274,7 +2274,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
                     this, 4000 + uid, block, PendingIntent.FLAG_UPDATE_CURRENT);
 
             NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "notify")
-                    .setSmallIcon(R.drawable.ic_security_white_24dp)
+                    .setSmallIcon(R.drawable.ic_nm_shield_white)
                     .setContentTitle(getString(R.string.cap_title, label))
                     .setContentText(text)
                     .setStyle(new NotificationCompat.BigTextStyle()
@@ -2375,7 +2375,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
                     this, 3000 + alert.uid, allow, PendingIntent.FLAG_UPDATE_CURRENT);
 
             NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "notify")
-                    .setSmallIcon(R.drawable.ic_security_white_24dp)
+                    .setSmallIcon(R.drawable.ic_nm_shield_white)
                     .setContentTitle(alert.label + " · " + getString(R.string.alert_title))
                     .setContentText(alert.flags.isEmpty() ? "" : alert.flags.get(0))
                     .setStyle(new NotificationCompat.BigTextStyle().bigText(detail.toString()))
@@ -2493,7 +2493,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
                     this, NOTIFY_NM, main, PendingIntent.FLAG_UPDATE_CURRENT);
 
             NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "notify")
-                    .setSmallIcon(R.drawable.ic_security_white_24dp)
+                    .setSmallIcon(R.drawable.ic_nm_shield_white)
                     .setContentTitle(getString(R.string.nm_cap_notify_title))
                     .setContentText(text)
                     .setStyle(new NotificationCompat.BigTextStyle().bigText(detail))
@@ -2513,7 +2513,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
                     this, NOTIFY_NM + 1, main, PendingIntent.FLAG_UPDATE_CURRENT);
 
             NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "notify")
-                    .setSmallIcon(R.drawable.ic_security_white_24dp)
+                    .setSmallIcon(R.drawable.ic_nm_shield_white)
                     .setContentTitle(getString(R.string.nm_hotspot_warn_title))
                     .setContentText(getString(R.string.nm_hotspot_warn_text))
                     .setStyle(new NotificationCompat.BigTextStyle()
@@ -2575,7 +2575,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
                     this, NOTIFY_PLAN + 100, manage, PendingIntent.FLAG_UPDATE_CURRENT);
 
             NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "notify")
-                    .setSmallIcon(R.drawable.ic_security_white_24dp)
+                    .setSmallIcon(R.drawable.ic_nm_shield_white)
                     .setContentTitle(title)
                     .setContentText(text)
                     .setStyle(new NotificationCompat.BigTextStyle().bigText(text))
@@ -2762,7 +2762,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
             PendingIntent pi = PendingIntentCompat.getActivity(
                     this, NOTIFY_FOREGROUND, intent, PendingIntent.FLAG_UPDATE_CURRENT);
             NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "notify")
-                    .setSmallIcon(R.drawable.ic_security_white_24dp)
+                    .setSmallIcon(R.drawable.ic_nm_shield_white)
                     .setContentTitle(getString(R.string.notify_foreground_usage))
                     .setContentText(getString(R.string.notify_foreground_usage_text))
                     .setContentIntent(pi)
@@ -3720,7 +3720,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
             getTheme().resolveAttribute(R.attr.colorPrimary, tv, true);
             NotificationCompat.Builder builder = new NotificationCompat.Builder(this,
                     malware ? "malware" : "notify");
-            builder.setSmallIcon(R.drawable.ic_security_white_24dp)
+            builder.setSmallIcon(R.drawable.ic_nm_shield_white)
                     .setContentIntent(pi)
                     .setColor(tv.data)
                     .setAutoCancel(true);
@@ -4378,7 +4378,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
         TypedValue tv = new TypedValue();
         getTheme().resolveAttribute(R.attr.colorPrimary, tv, true);
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "protection");
-        builder.setSmallIcon(isLockedDown(last_metered) ? R.drawable.ic_lock_outline_white_24dp : R.drawable.ic_security_white_24dp)
+        builder.setSmallIcon(isLockedDown(last_metered) ? R.drawable.ic_lock_outline_white_24dp : R.drawable.ic_nm_shield_white)
                 .setContentIntent(pi)
                 .setColor(tv.data)
                 .setOngoing(true)
@@ -4448,7 +4448,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
         TypedValue tv = new TypedValue();
         getTheme().resolveAttribute(R.attr.colorPrimary, tv, true);
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "protection");
-        builder.setSmallIcon(R.drawable.ic_security_white_24dp)
+        builder.setSmallIcon(R.drawable.ic_nm_shield_white)
                 .setContentIntent(pi)
                 .setColor(tv.data)
                 .setOngoing(true)
@@ -4677,7 +4677,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
         TypedValue tv = new TypedValue();
         getTheme().resolveAttribute(R.attr.colorPrimary, tv, true);
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "notify");
-        builder.setSmallIcon(R.drawable.ic_security_white_24dp)
+        builder.setSmallIcon(R.drawable.ic_nm_shield_white)
                 .setContentTitle(name)
                 .setContentText(getString(R.string.msg_update))
                 .setContentIntent(pi)
