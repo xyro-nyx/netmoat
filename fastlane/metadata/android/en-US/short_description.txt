@@ -1,0 +1,1 @@
+NetMoat blocks internet access per app - no root, no ads, foreground-only lockdown

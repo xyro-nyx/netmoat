@@ -1,0 +1,746 @@
+<resources>
+    <string name="app_name" translatable="false">NetMoat</string>
+    <string name="app_description">NetMoat provides simple and advanced ways to block access to the internet - no root required. Apps and addresses can individually be allowed or denied access to your Wi-Fi and/or mobile connection.</string>
+    <string name="app_copyright" translatable="false">NetMoat is a fork of NetGuard by M. Bokhorst (M66B).\nCopyright \u00A9 2015–2026 M. Bokhorst.\nNetMoat modifications \u00A9 2026 NetMoat contributors.\nLicensed under the GNU GPLv3.</string>
+    <string name="app_android">NetMoat requires Android 5.1 or later</string>
+    <string name="app_xposed">Xposed causes too many crashes, which might result in NetMoat being removed from the Google Play Store, therefore NetMoat isn\'t supported while Xposed is installed</string>
+    <string name="app_eula" translatable="false">THIS SOFTWARE IS PROVIDED BY THE AUTHOR \'\'AS IS\'\' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</string>
+    <string name="app_privacy"><a href="https://github.com/xyro-nyx/netmoat/blob/main/PRIVACY.md">Privacy policy</a> · <a href="https://github.com/xyro-nyx/netmoat">Source code (GPLv3)</a></string>
+    <string name="app_first">Great care has been taken to develop and test NetMoat, however it is impossible to guarantee NetMoat will work correctly on every device.</string>
+    <string name="app_agree">I agree</string>
+    <string name="app_disagree">I disagree</string>
+    <string name="app_support">NetMoat is free while in beta. If it helps you, you can support development with a plan.</string>
+    <string name="app_qap">
+        Google was going to remove the app from the Play Store because it requested permission to query all apps.
+        Five appeals and providing a good justification about why this permission is needed were rejected.
+        This version of the app does not request this permission anymore,
+        and despite that, almost all apps will still be listed,
+        except some (system) apps which cannot be started manually from the Android app list.
+        The internet traffic of these apps will always be allowed to make sure your device keeps working correctly.
+        If you think this is a problem, you can update to the GitHub version of the app and manage all (system) apps again.
+    </string>
+
+    <string name="channel_foreground">Running services</string>
+    <string name="channel_notify">General notifications</string>
+    <string name="channel_access">Access notifications</string>
+
+    <string name="menu_search">Search for app</string>
+    <string name="menu_filter">Filter apps</string>
+    <string name="menu_app_user">Show user apps</string>
+    <string name="menu_app_system">Show system apps</string>
+    <string name="menu_app_nointernet">Show apps without internet</string>
+    <string name="menu_app_disabled">Show disabled apps</string>
+    <string name="menu_sort">Sort apps</string>
+    <string name="menu_sort_name">Sort by name</string>
+    <string name="menu_sort_uid">Sort by uid</string>
+    <string name="menu_sort_data">Sort by data usage</string>
+    <string name="menu_log">Show log</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_invite">Invite</string>
+    <string name="menu_legend">Legend</string>
+    <string name="menu_support">Support</string>
+    <string name="plans_title">Plans &amp; support</string>
+    <string name="menu_about">About</string>
+    <string name="menu_apps">Other apps</string>
+
+    <string name="menu_protocol_udp" translatable="false">UDP</string>
+    <string name="menu_protocol_tcp" translatable="false">TCP</string>
+    <string name="menu_protocol_other">Other</string>
+    <string name="menu_traffic_allowed">Allowed</string>
+    <string name="menu_traffic_blocked">Blocked</string>
+    <string name="menu_live">Live updates</string>
+    <string name="menu_refresh">Refresh</string>
+    <string name="menu_resolve">Show names</string>
+    <string name="menu_organization">Show organization</string>
+    <string name="menu_pcap_enabled">PCAP enabled</string>
+    <string name="menu_pcap_export">PCAP export</string>
+    <string name="menu_clear">Clear</string>
+    <string name="menu_export">Export</string>
+    <string name="menu_reset">Reset</string>
+
+    <string name="menu_add">Add</string>
+    <string name="menu_delete">Delete</string>
+
+    <string name="menu_cleanup">Cleanup</string>
+
+    <string name="title_protocol">Protocol</string>
+    <string name="title_dport">Source port</string>
+    <string name="title_raddr">Destination address</string>
+    <string name="title_rport">Destination port</string>
+    <string name="title_ruid">Destination app</string>
+    <string name="title_external">For an external server select \'nobody\'</string>
+
+    <string name="setting_defaults">Defaults (white/blacklist)</string>
+    <string name="setting_whitelist_wifi">Block Wi-Fi</string>
+    <string name="setting_whitelist_other">Block mobile</string>
+    <string name="setting_screen_wifi">Allow Wi-Fi when screen on</string>
+    <string name="setting_screen_other">Allow mobile when screen on</string>
+    <string name="setting_whitelist_roaming">Block roaming</string>
+
+    <string name="setting_options">Options</string>
+    <string name="setting_theme">Theme: %1$s</string>
+    <string name="setting_dark">Use dark theme</string>
+    <string name="setting_install">Notify on new install</string>
+    <string name="setting_screen_on">Apply \'when screen on\' rules</string>
+    <string name="setting_auto">Auto enable after %1$s minutes</string>
+    <string name="setting_delay">Delay screen off %1$s minutes</string>
+    <string name="setting_update">Check for updates</string>
+
+    <string name="setting_network_options">Network options</string>
+    <string name="setting_subnet">Subnet routing</string>
+    <string name="setting_tethering">Allow tethering</string>
+    <string name="setting_lan">Allow LAN access</string>
+    <string name="setting_ip6">Enable IPv6 traffic</string>
+    <string name="setting_wifi_home">Wi-Fi home networks: %1$s</string>
+    <string name="setting_metered">Handle metered Wi-Fi networks</string>
+    <string name="setting_metered_2g">Consider 2G unmetered</string>
+    <string name="setting_metered_3g">Consider 3G unmetered</string>
+    <string name="setting_metered_4g">Consider LTE unmetered</string>
+    <string name="setting_national_roaming">Ignore national roaming</string>
+    <string name="setting_eu_roaming">Ignore EU roaming</string>
+    <string name="setting_call">Disable on call</string>
+    <string name="setting_lockdown_wifi">Lockdown Wi-Fi</string>
+    <string name="setting_lockdown_other">Lockdown mobile</string>
+    <string name="setting_reload_onconnectivity">Reload on every connectivity change</string>
+
+    <string name="setting_advanced_options">Advanced options</string>
+    <string name="setting_system">Manage system apps</string>
+    <string name="setting_log_app">Log internet access</string>
+    <string name="setting_access">Notify on internet access</string>
+    <string name="setting_filter">Filter traffic</string>
+    <string name="setting_filter_udp">Filter UDP traffic</string>
+    <string name="setting_handover">Seamless VPN handover on reload</string>
+    <string name="setting_clear_onreload">Close connections on reload</string>
+    <string name="setting_lockdown">Lockdown traffic</string>
+    <string name="setting_malware" translatable="false">Malware protection</string>
+    <string name="setting_track_usage">Track network usage</string>
+    <string name="setting_reset_usage">Reset network usage</string>
+    <string name="setting_show_resolved">Show resolved domain names</string>
+    <string name="setting_block_domains">Block domain names</string>
+    <string name="setting_rcode">DNS response code: %s</string>
+    <string name="setting_forwarding">Port forwarding</string>
+    <string name="setting_vpn4">VPN IPv4: %s</string>
+    <string name="setting_vpn6">VPN IPv6: %s</string>
+    <string name="setting_dns">VPN DNS: %s</string>
+    <string name="setting_validate">Validate at: %s</string>
+    <string name="setting_ttl">Minimum DNS TTL: %s s</string>
+    <string name="setting_socks5_enabled">Use SOCKS5 proxy</string>
+    <string name="setting_socks5_addr">SOCKS5 address: %s</string>
+    <string name="setting_socks5_port">SOCKS5 port: %s</string>
+    <string name="setting_socks5_username">SOCKS5 username: %s</string>
+    <string name="setting_socks5_password">SOCKS5 password: %s</string>
+    <string name="setting_pcap_record_size">PCAP record size: %s B</string>
+    <string name="setting_pcap_file_size">PCAP max. file size: %s MB</string>
+    <string name="setting_watchdog">Watchdog: every %s minutes</string>
+
+    <string name="setting_stats_category">Speed notification</string>
+    <string name="setting_stats">Show speed notification</string>
+    <string name="setting_stats_top">Show top apps</string>
+    <string name="setting_stats_frequency">Sample interval: %s ms</string>
+    <string name="setting_stats_samples">Number of samples: %s s</string>
+
+    <string name="setting_backup">Backup</string>
+    <string name="setting_export">Export settings</string>
+    <string name="setting_import">Import settings</string>
+    <string name="setting_hosts">Import hosts file</string>
+    <string name="setting_hosts_append">Import hosts file (append)</string>
+    <string name="setting_hosts_url">Hosts file download URL</string>
+    <string name="setting_hosts_download">Download hosts file</string>
+
+    <string name="setting_technical">Technical information</string>
+    <string name="setting_technical_general">General</string>
+    <string name="setting_technical_networks">Networks</string>
+    <string name="setting_technical_subscription">Subscriptions</string>
+
+    <string name="summary_install">Show status bar notification to directly configure newly installed apps (pro feature)</string>
+    <string name="summary_auto">After disabling using the widget, automatically enable NetMoat again after the selected number of minutes (enter zero to disable this option)</string>
+    <string name="summary_delay">After turning the screen off, keep screen on rules active for the selected number of minutes (enter zero to disable this option)</string>
+    <string name="summary_update">Check for new releases on GitHub twice daily</string>
+
+    <string name="summary_tethering">Depending on the Android version, tethering may work or may not work. Tethered traffic cannot be filtered.</string>
+    <string name="summary_subnet">Enable subnet routing; might enable Wi-Fi calling, but might also trigger bugs in Android and increase battery usage</string>
+    <string name="summary_lan">Allow apps to connect to local area network addresses, like 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16</string>
+    <string name="summary_ip6">Route IP version 6 traffic to NetMoat so it can selectively be allowed or blocked</string>
+    <string name="summary_wifi_home">Apply Wi-Fi network rules for selected network only (apply mobile network rules for other Wi-Fi networks)</string>
+    <string name="summary_metered">Apply mobile network rules to metered (paid, tethered) Wi-Fi networks</string>
+    <string name="summary_metered_2g">Apply Wi-Fi network rules for 2G data connections</string>
+    <string name="summary_metered_3g">Apply Wi-Fi network rules for 3G data connections</string>
+    <string name="summary_metered_4g">Apply Wi-Fi network rules for LTE data connections</string>
+    <string name="summary_national_roaming">Do not apply roaming rules when the SIM and mobile network country are the same</string>
+    <string name="summary_eu_roaming">Do not apply roaming rules when the SIM and mobile network country are within the EU (roam like at home)</string>
+    <string name="summary_call">Disable NetMoat on incoming or outgoing telephone call. This can be used to work around IP/Wi-Fi calling problems.</string>
+
+    <string name="summary_system">Define rules for system apps (for experts)</string>
+    <string name="summary_log_app">Log attempts to access the internet for apps. This might result in extra battery usage.</string>
+    <string name="summary_access">Show a status bar notification when an app attempts to access a new internet address (when filtering is disabled, only blocked internet access attempts will be notified)</string>
+    <string name="summary_filter">Filter IP packets going out of the VPN tunnel. This might result in extra battery usage.</string>
+    <string name="summary_track_usage">Track the number of bytes sent and received for each app and address. This might result in extra battery usage.</string>
+    <string name="summary_block_domains">Respond with the configured DNS response code for blocked domain names. This switch is disabled when no hosts file is available.</string>
+    <string name="summary_rcode">The default value is 3 (NXDOMAIN), which means \'non-existent domain\'.</string>
+    <string name="summary_validate">Domain name used to validate the internet connection at port 443 (https).</string>
+    <string name="summary_socks5_enabled">Only TCP traffic will be sent to the proxy server</string>
+    <string name="summary_watchdog">Periodically check if NetMoat is still running (enter zero to disable this option). This might result in extra battery usage.</string>
+
+    <string name="summary_stats">Show network speed graph in status bar notification</string>
+
+    <string-array name="default_wifi_home"></string-array>
+
+    <string name="msg_sure">Are you sure?</string>
+    <string name="msg_started">Enforcing rules</string>
+    <string name="msg_packages">%1$d allowed, %2$d blocked</string>
+    <string name="msg_hosts">%1$d allowed, %2$d blocked, %3$d hosts</string>
+    <string name="msg_waiting">Waiting for event</string>
+    <string name="msg_disabled">NetMoat is disabled, use the switch above to enable NetMoat</string>
+    <string name="msg_notifications">Tap to grant notification permissions (for access attempt notifications, error messages, etc.)</string>
+    <string name="msg_revoked">NetMoat has been disabled, likely by using another VPN based app</string>
+    <string name="msg_installed">\'%1$s\' installed</string>
+    <string name="msg_installed_n">Has been installed</string>
+    <string name="msg_malware" translatable="false">Possible malware: \'%1$s\'</string>
+    <string name="msg_access">%1$s attempted internet access</string>
+    <string name="msg_access_n">Attempted internet access</string>
+    <string name="msg_completed">Action completed</string>
+    <string name="msg_vpn">NetMoat uses a local VPN to filter internet traffic.
+For this reason, please allow a VPN connection in the next dialog.
+Your internet traffic is not being sent to a remote VPN server.</string>
+    <string name="msg_autostart">NetMoat could not start automatically. This is likely because of a bug in your Android version.</string>
+    <string name="msg_error">An unexpected error has occurred: \'%s\'</string>
+    <string name="msg_start_failed">Android refused to start the VPN service at this moment. This is likely because of a bug in your Android version.</string>
+    <string name="msg_try">Try NetMoat</string>
+    <string name="msg_terms">By donating you agree to the <a href="https://github.com/xyro-nyx/netmoat/blob/main/TERMS.md">terms &amp; conditions</a></string>
+    <string name="msg_dimming">If you cannot press OK in the next dialog, another (screen dimming) app is likely manipulating the screen.</string>
+    <string name="msg_mbday">&#177; %1$.3f&#9650; %2$.3f&#9660; MB/day</string>
+    <string name="msg_kbsec">%7.3f KB/s</string>
+    <string name="msg_mbsec">%7.3f MB/s</string>
+    <string name="msg_kb">%1$7.3f&#9650; %2$7.3f&#9660; KB</string>
+    <string name="msg_mb">%1$7.3f&#9650; %2$7.3f&#9660; MB</string>
+    <string name="msg_gb">%1$7.3f&#9650; %2$7.3f&#9660; GB</string>
+    <string name="msg_count">%dx</string>
+    <string name="msg_doze">For consistent results, the Android battery optimizations should be disabled for NetMoat.
+\n\nIn the next dialog, select &quot;All apps&quot; at the top, tap on NetMoat in the list and select and confirm &quot;Don\'t optimize&quot;.</string>
+    <string name="msg_datasaving">For consistent results, the Android data saving options should be disabled for NetMoat
+\n\nIn the next dialog, enable the options &quot;Background data&quot; and &quot;Unrestricted data usage&quot;</string>
+    <string name="msg_filter">Using filtering will cause Android to attribute data and power usage to NetMoat - Android assumes the data and power are being used by NetMoat, rather than the original apps</string>
+    <string name="msg_filter4">Android 4 requires filtering to be enabled</string>
+    <string name="msg_log_disabled">Traffic logging is disabled, use the switch above to enable logging. Traffic logging might result in extra battery usage.</string>
+    <string name="msg_clear_rules">This will reset the rules and conditions to their default values</string>
+    <string name="msg_reset_access">This will delete access attempt log lines without allow/block rules</string>
+    <string name="msg_import_last">Last import: %s</string>
+    <string name="msg_downloading">Downloading\n%1s</string>
+    <string name="msg_downloaded">Hosts file downloaded</string>
+    <string name="msg_download_last">Last download: %s</string>
+    <string name="msg_start_forward">Start forwarding from %1$s port %2$d to %3$s:%4$d of \'%5$s\'?</string>
+    <string name="msg_stop_forward">Stop forwarding of %1$s port %2$d?</string>
+    <string name="msg_metered">Network is metered</string>
+    <string name="msg_inactive">No active internet connection</string>
+    <string name="msg_queue">NetMoat is busy</string>
+    <string name="msg_update">Update available, tap to download</string>
+    <string name="msg_usage">You can allow (greenish) or deny (reddish) Wi-Fi or mobile internet access by tapping on the icons next to an app</string>
+    <string name="msg_fairemail">If you installed NetMoat to protect your privacy, you might be interested in <a href="https://github.com/xyro-nyx/netmoat">FairEmail</a>, an open source, privacy friendly email app, too</string>
+    <string name="msg_whitelist">Internet access is allowed by default (blacklist mode), this can be changed in the settings</string>
+    <string name="msg_push">Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default</string>
+    <string name="msg_system">Managing all (system) apps can be enabled in the settings</string>
+    <string name="msg_issue">Please describe the problem and indicate the time of the problem:</string>
+    <string name="msg_vpn_cancelled">VPN connection cancelled\nDid you configure another VPN to be an always-on VPN?</string>
+    <string name="msg_on">Powering down your device with NetMoat enabled, will automatically start NetMoat on powering up your device</string>
+    <string name="msg_unavailable">This feature is not available on this Android version</string>
+    <string name="msg_always_on">Another VPN is set as Always-on VPN</string>
+    <string name="msg_always_on_lockdown">Turn off "Block connections without VPN" in Android VPN settings to use NetMoat in filtering mode</string>
+    <string name="msg_private_dns">Turn off "Private DNS" in Android network settings to use NetMoat in filtering mode</string>
+
+    <string name="title_lockdown_enabled">Traffic is locked down</string>
+    <string name="title_unmetered_allowed">Unmetered traffic is allowed</string>
+    <string name="title_unmetered_blocked">Unmetered traffic is blocked</string>
+    <string name="title_unmetered_disabled">Unmetered rules are not applied</string>
+    <string name="title_metered_allowed">Metered traffic is allowed</string>
+    <string name="title_metered_blocked">Metered traffic is blocked</string>
+    <string name="title_metered_disabled">Metered rules are not applied</string>
+    <string name="title_host_allowed">Address is allowed</string>
+    <string name="title_host_blocked">Address is blocked</string>
+    <string name="title_interactive_allowed">Allow when screen is on</string>
+    <string name="title_roaming_blocked">Block when roaming</string>
+    <string name="title_metered">By default a Wi-Fi connection is considered to be unmetered and a mobile connection to be metered</string>
+
+    <string name="title_internet">has no internet permission</string>
+    <string name="title_disabled">is disabled</string>
+    <string name="title_messaging">Incoming messages are received by Google Play services and not by this app and can therefore not be blocked by blocking this app</string>
+    <string name="title_download">Downloads are performed by the download manager and not by this app and can therefore not be blocked by blocking this app</string>
+    <string name="title_apply">Apply rules and conditions</string>
+    <string name="title_conditions">Conditions</string>
+    <string name="title_screen_wifi">Allow Wi-Fi when screen is on</string>
+    <string name="title_screen_other">Allow mobile when screen is on</string>
+    <string name="title_roaming_symbol">R</string>
+    <string name="title_roaming">Block when roaming</string>
+    <string name="title_lockdown">Allow in lockdown / foreground mode</string>
+    <string name="title_related">Filter related</string>
+    <string name="title_access">Access attempts</string>
+    <string name="title_precedence">Access rules take precedence over other rules</string>
+    <string name="title_options">Options</string>
+    <string name="title_notify">Notify internet access attempts</string>
+
+    <string name="title_logging_disabled">Logging or filtering is not enabled</string>
+    <string name="title_logging_enabled">Logging and filtering are enabled</string>
+    <string name="title_logging_configure">Configure</string>
+
+    <string name="title_enable_logging">Enable logging of blocked addresses only</string>
+    <string name="title_enable_filtering">Enable filtering to log allowed addresses too</string>
+    <string name="title_enable_notify">Enable access notifications for newly logged addresses</string>
+    <string name="title_enable_help0">These settings are global settings that apply to all apps</string>
+    <string name="title_enable_help1">Filtering is also required to allow or block individual addresses</string>
+    <string name="title_enable_help2">Enabling logging (less) or filtering (more) might increase battery usage and might affect network speed</string>
+
+    <string name="title_rate">Rate</string>
+    <string name="title_allow">Allow</string>
+    <string name="title_block">Block</string>
+    <string name="title_allow_wifi">Allow Wi-Fi</string>
+    <string name="title_block_wifi">Block Wi-Fi</string>
+    <string name="title_allow_other">Allow mobile</string>
+    <string name="title_block_other">Block mobile</string>
+    <string name="title_root">root</string>
+    <string name="title_mediaserver">mediaserver</string>
+    <string name="title_gpsdaemon" translatable="false">GPS daemon</string>
+    <string name="title_dnsdaemon" translatable="false">DNS daemon</string>
+    <string name="title_nobody">nobody</string>
+    <string name="title_dontask">Don\'t ask again</string>
+
+
+    <!-- Plans and offline supporter licenses -->
+    <string name="plans_current">Current plan: %1$s</string>
+    <string name="plans_intro">NetMoat is free while in beta: every protection feature is unlocked for everyone, with no ads and no tracking. The plans below fund development and will unlock the extra convenience features after beta. Prices are one-time and in USD; local taxes may apply.</string>
+    <string name="plans_free">Free</string>
+    <string name="plans_lite">Lite</string>
+    <string name="plans_budget">Budget</string>
+    <string name="plans_pro">Pro</string>
+    <string name="plans_free_price">free forever</string>
+    <string name="plans_one_time">one-time</string>
+    <string name="plans_choose">Choose %1$s</string>
+    <string name="plans_active">Active</string>
+    <string name="plans_have_key">I have a license key</string>
+    <string name="plans_remove_key">Remove license key</string>
+    <string name="plans_key_title">Activate license key</string>
+    <string name="plans_key_hint">Paste your NM1… key</string>
+    <string name="plans_key_ok">Activate</string>
+    <string name="plans_key_invalid">That key is not valid for NetMoat</string>
+    <string name="plans_key_active">%1$s activated. Thank you!</string>
+    <string name="plans_key_removed">License key removed</string>
+    <string name="plans_email_subject">NetMoat %1$s license</string>
+    <string name="plans_email_body">Hello,\n\nI would like to buy the NetMoat %1$s plan. Please send me payment details and my license key.\n\nThank you.</string>
+    <string name="plans_gpl">NetMoat is GPLv3 software: the complete source is at %1$s. Licenses are signed offline and checked on the device. No account, no server, no tracking.</string>
+    <string name="plans_supporter">Supporter</string>
+
+    <string-array name="plans_free_features">
+        <item>Foreground-app firewall and per-app rules</item>
+        <item>Local DNS filtering and ad blocking</item>
+        <item>Always-on VPN, lockdown and boot restart</item>
+        <item>7-day usage history</item>
+        <item>No ads, no tracking</item>
+    </string-array>
+    <string-array name="plans_lite_features">
+        <item>Everything in Free</item>
+        <item>Unlimited usage history</item>
+        <item>CSV export of per-app usage</item>
+        <item>Supporter badge in About</item>
+    </string-array>
+    <string-array name="plans_budget_features">
+        <item>Everything in Lite</item>
+        <item>Data plan, FUP and cycle tracking</item>
+        <item>Per-app mobile data caps</item>
+        <item>Network profiles and hotspot policy</item>
+    </string-array>
+    <string-array name="plans_pro_features">
+        <item>Everything in Budget</item>
+        <item>Custom DNS lab and resolver failover</item>
+        <item>Anomaly reports with reasons</item>
+        <item>Automation, exports and early features</item>
+        <item>Priority support</item>
+    </string-array>
+
+    <string name="title_log_whois">Whois %1$s</string>
+    <string name="title_log_port">Port %1$d</string>
+    <string name="title_log_copy">Copy</string>
+
+    <string name="title_pro">Pro features</string>
+    <string name="title_pro_description">The following pro features are available:</string>
+    <string name="title_pro_log">View blocked traffic log</string>
+    <string name="title_pro_filter">Filter network traffic</string>
+    <string name="title_pro_notify">New app notifications</string>
+    <string name="title_pro_speed">Network speed graph notification</string>
+    <string name="title_pro_theme">Appearance (theme, colors)</string>
+    <string name="title_pro_all">All above pro features</string>
+    <string name="title_pro_dev">Support development</string>
+    <string name="title_pro_buy">Buy</string>
+    <string name="title_pro_bought">Enabled</string>
+    <string name="title_pro_unavailable">Unavailable</string>
+    <string name="title_pro_details">Tap on a title for more information</string>
+    <string name="title_pro_challenge">Challenge</string>
+    <string name="title_pro_reponse">Response</string>
+    <string name="title_pro_feature">This is a pro feature</string>
+    <string name="title_pro_subscription">
+        A monthly subscriptions of 1 or 2 euros (excluding local taxes) will activate all pro features.
+        You can cancel or manage a subscription via the subscriptions tab in the Play store app.
+    </string>
+    <string name="title_pro_already">The pro features are already activated</string>
+
+    <string-array name="themeNames">
+        <item>teal/orange</item>
+        <item>blue/orange</item>
+        <item>purple/red</item>
+        <item>amber/blue</item>
+        <item>orange/grey</item>
+        <item>green</item>
+    </string-array>
+
+    <string-array name="themeValues" translatable="false">
+        <item>teal</item>
+        <item>blue</item>
+        <item>purple</item>
+        <item>amber</item>
+        <item>orange</item>
+        <item>green</item>
+    </string-array>
+
+    <string-array name="logLevelNames" translatable="false">
+        <item>Verbose</item>
+        <item>Debug</item>
+        <item>Info</item>
+        <item>Warning</item>
+        <item>Error</item>
+    </string-array>
+
+    <string-array name="logLevelValues" translatable="false">
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+    </string-array>
+
+    <string-array name="protocolNames">
+        <item>UDP</item>
+        <item>TCP</item>
+    </string-array>
+
+    <string-array name="protocolValues" translatable="false">
+        <item>17</item>
+        <item>6</item>
+    </string-array>
+
+    <string name="fingerprint" translatable="false">ef46f813d2c8a064d72c936b9b96d1cccc989378</string>
+
+    <string name="setting_foreground">Foreground app only</string>
+    <string name="menu_foreground">Foreground app only</string>
+    <string name="setting_foreground_only">Foreground app only</string>
+    <string name="summary_foreground_only">Only the app you are using can access the internet. All other apps are cut off.</string>
+    <string name="setting_foreground_essential">Keep system and notifications online</string>
+    <string name="summary_foreground_essential">Always allow core system apps and Google Play services (push notifications), and apps marked &quot;Allow in lockdown mode&quot;.</string>
+    <string name="setting_foreground_screenoff">Stay on with the screen off</string>
+    <string name="summary_foreground_screenoff">Keep the last used app online while the screen is off (for example music streaming).</string>
+    <string name="setting_foreground_cut">Cut background connections</string>
+    <string name="summary_foreground_cut">Close the existing connections of an app as soon as it goes to the background.</string>
+    <string name="setting_foreground_debounce">Switch delay (seconds)</string>
+    <string name="summary_foreground_debounce">Wait this many seconds after switching apps before locking down, so quick switches do not cut connections.</string>
+    <string name="setting_foreground_usage">Usage access</string>
+    <string name="summary_foreground_usage_granted">Granted. Foreground app detection is active.</string>
+    <string name="summary_foreground_usage_denied">Not granted. Tap to allow usage access; it is needed to detect which app is on screen.</string>
+    <string name="setting_foreground_debounce_title">Switch delay: %s s</string>
+    <string name="msg_foreground_usage">Grant usage access to NetMoat, then turn on &quot;Foreground app only&quot; again</string>
+    <string name="msg_foreground_usage_short">Usage access is needed for foreground app only</string>
+    <string name="msg_foreground_enabled">Foreground app only: on</string>
+    <string name="msg_foreground_disabled">Foreground app only: off</string>
+    <string name="msg_foreground_filter">&quot;Foreground app only&quot; also turns on &quot;Filter traffic&quot; and &quot;Filter UDP traffic&quot; (needed to cut individual apps).</string>
+    <string name="notify_foreground_usage">Foreground app only is paused: grant usage access</string>
+    <string name="notify_foreground_usage_text">Tap to allow usage access so NetMoat can detect the app on screen.</string>
+
+    <string name="menu_data">Data usage</string>
+    <string name="data_title">Data usage</string>
+    <string name="data_period_today">Today</string>
+    <string name="data_period_7">7 days</string>
+    <string name="data_period_30">30 days</string>
+    <string name="data_period">Period</string>
+    <string-array name="data_periods">
+        <item>@string/data_period_today</item>
+        <item>@string/data_period_7</item>
+        <item>@string/data_period_30</item>
+    </string-array>
+    <string name="data_summary">%1$s mobile · %2$s Wi-Fi</string>
+    <string name="data_chart_title">Last 7 days</string>
+    <string name="data_top_title">Apps by data use</string>
+    <string name="data_suspicious_title">Unusual data use</string>
+    <string name="data_suspicious_summary">These apps send a lot of data, send in the background, or suddenly spike. Like spyware, they deserve a look.</string>
+    <string name="data_empty">No data usage recorded for this period.</string>
+    <string name="data_usage_access">Usage access is needed to read per-app data usage.</string>
+    <string name="data_grant">Grant usage access</string>
+    <string name="data_saver">Smart data saver</string>
+    <string name="data_saver_on">Active on mobile data</string>
+    <string name="data_saver_wifi">Wi-Fi — not limited</string>
+    <string name="data_saver_off">Off</string>
+    <string name="data_saver_no_access">Usage access needed</string>
+    <string name="data_stat_line">%1$s mobile · %2$s Wi-Fi</string>
+    <string name="data_detail">%1$s mobile · %2$s Wi-Fi\nSent %3$s · received %4$s\nLast used %5$s</string>
+    <string name="data_blocked">%1$s: mobile data blocked</string>
+    <string name="data_allowed">%1$s: mobile data allowed</string>
+    <string name="data_block_mobile">Block mobile data</string>
+    <string name="data_allow_mobile">Allow mobile data</string>
+    <string name="data_app_info">App info</string>
+    <string name="data_last_never">never</string>
+    <string name="data_last_days">%1$d days ago</string>
+    <string name="data_last_today">today</string>
+    <string name="data_last_hours">%1$d hours ago</string>
+    <string name="flag_spike">Sudden spike today: %1$s</string>
+    <string name="flag_upload">Sends much more than it receives (%1$d%% upload)</string>
+    <string name="flag_idle">Used %1$d days ago but still sent %2$s</string>
+    <string name="setting_data_saver">Smart data saver</string>
+    <string name="summary_data_saver">Only the app you are using — and apps used in the last few minutes — can use mobile data. Wi-Fi is never limited.</string>
+    <string name="setting_data_saver_recent">Recently used window (minutes)</string>
+    <string name="summary_data_saver_recent">Apps used within this many minutes keep mobile access while you switch between them.</string>
+    <string name="setting_data_saver_screenoff">Keep the last app online with the screen off</string>
+    <string name="summary_data_saver_screenoff">For example music streaming on mobile data. Other apps stay blocked.</string>
+    <string name="setting_data_saver_cut">Cut background connections</string>
+    <string name="summary_data_saver_cut">Close the connections of apps that are no longer allowed, as soon as you switch apps.</string>
+    <string name="setting_data_saver_recent_title">Recently used: %s min</string>
+    <string name="msg_data_saver_enabled">Smart data saver: on (mobile data only)</string>
+    <string name="msg_data_saver_disabled">Smart data saver: off</string>
+
+    <string name="plan_title">Data plan</string>
+    <string name="setting_plan">Data plan</string>
+    <string name="summary_plan">Daily, weekly and monthly mobile data limits with warnings and automatic blocking when a limit is reached.</string>
+    <string name="plan_enabled">Enable data plan management</string>
+    <string name="plan_daily">Daily limit (MB, 0 = off)</string>
+    <string name="plan_weekly">Weekly limit (MB, 0 = off)</string>
+    <string name="plan_monthly">Monthly limit (MB, 0 = off)</string>
+    <string name="plan_cycle_day">Monthly cycle start day (1-28)</string>
+    <string name="plan_warn">Warn at (% of limit)</string>
+    <string name="plan_grace">Grace over limit (MB)</string>
+    <string name="plan_action">When a limit is reached</string>
+    <string name="summary_plan_limits">Values are in MB. Set 0 to switch a limit off.</string>
+    <string name="plan_status_day">Today</string>
+    <string name="plan_status_week">This week</string>
+    <string name="plan_status_month">This month</string>
+    <string name="plan_status_line">%1$s: %2$s of %3$s (%4$d%%)</string>
+    <string name="plan_status_off">No data plan set. Tap to add daily, weekly or monthly limits.</string>
+    <string name="plan_no_access">Usage access is needed to track your data plan.</string>
+    <string name="plan_manage">Change limits</string>
+    <string name="plan_warn_title">Data plan warning</string>
+    <string name="plan_limit_title">Data plan limit reached</string>
+    <string name="plan_notify_text">%1$s of %2$s %3$s used (%4$d%%)</string>
+    <string name="plan_notify_manage">Manage</string>
+    <string name="notify_fg_none">No foreground app</string>
+    <string name="notify_fg_screen_off">Screen off</string>
+    <string name="notify_fg_screen_off_keep">Screen off · %1$s stays online</string>
+    <string name="notify_fg_many">%1$d apps in foreground</string>
+    <string name="notify_status_join">%1$s · %2$s</string>
+    <string-array name="plan_action_names">
+        <item>Notify only</item>
+        <item>Block background apps</item>
+        <item>Block all except whitelist</item>
+        <item>Foreground app + essentials only</item>
+    </string-array>
+    <string-array name="plan_action_values">
+        <item>notify</item>
+        <item>background</item>
+        <item>whitelist</item>
+        <item>strict</item>
+    </string-array>
+
+    <string name="setting_foreground_grace">Keep previous app online (seconds)</string>
+    <string name="summary_foreground_grace">Apps that were just in the foreground keep access for this many seconds, so quick app switches, calls and media control do not break. 0 = off.</string>
+    <string name="summary_plan_value">%1$s MB · 0 = off</string>
+    <string name="plan_card_title">Data plan · tap to change</string>
+    <string name="plan_card_off">No limits set</string>
+    <string name="plan_card_no_access">Usage access needed</string>
+    <string name="plan_card_line">%1$s: %2$s / %3$s</string>
+
+    <string name="flag_new">Installed recently and already using mobile data</string>
+    <string name="flag_sideload">Sideloaded app using mobile data</string>
+    <string name="flag_background">Only uses data in the background (last opened long ago)</string>
+    <string name="flag_hidden">No launcher icon but uses data</string>
+    <string name="alert_title">Unusual data use</string>
+    <string name="alert_text">%1$s · %2$s today</string>
+    <string name="alert_block">Block mobile</string>
+    <string name="alert_allow">Allow</string>
+    <string name="msg_alert_blocked">%1$s: mobile data blocked</string>
+    <string name="msg_alert_allowed">%1$s: mobile data allowed</string>
+    <string name="setting_alert">Notify about unusual data use</string>
+    <string name="summary_alert">Warn when an app sends much more than usual, uploads far more than it downloads, is sideloaded, new, hidden, or only active in the background.</string>
+    <string name="setting_ds_charge">Relax while charging</string>
+    <string name="summary_ds_charge">Do not limit apps while the phone is charging.</string>
+    <string name="setting_ds_sched">Schedule strict hours</string>
+    <string name="summary_ds_sched">Between the set hours only the foreground app, media, whitelisted apps and essentials may use mobile data.</string>
+    <string name="setting_ds_sched_start">Start hour (0-23)</string>
+    <string name="setting_ds_sched_end">End hour (0-23)</string>
+    <string name="setting_ds_hibernate">Hibernate unused apps (days, 0 = off)</string>
+    <string name="summary_ds_hibernate">Block mobile data for apps that were not opened in this many days, even if they are whitelisted in the data saver window.</string>
+    <string name="setting_fg_wifi">Apply on Wi-Fi</string>
+    <string name="setting_fg_mobile">Apply on mobile data</string>
+    <string name="setting_fg_roaming">Apply while roaming</string>
+    <string name="menu_panic">Panic: block everything</string>
+    <string name="msg_panic_on">Panic mode on: only whitelisted apps and essentials can go online</string>
+    <string name="msg_panic_off">Panic mode off</string>
+
+    <string name="cap_title">Daily mobile limit for %1$s</string>
+    <string name="cap_hint">Megabytes per day, 0 = no limit</string>
+    <string name="cap_set">Set limit</string>
+    <string name="cap_saved">%1$s: daily limit %2$s MB</string>
+    <string name="cap_reached">%1$s reached its daily limit of %2$s</string>
+    <string name="cap_today">Daily limit: %1$s of %2$s</string>
+    <string name="cap_none">No daily limit</string>
+    <string name="data_export">Share report (CSV)</string>
+    <string name="data_export_subject">NetMoat data usage</string>
+    <string name="data_export_empty">Nothing to export yet</string>
+    <string name="wizard_title">NetMoat setup</string>
+    <string name="wizard_text">1. Allow usage access so NetMoat can see which app is on screen and how much data each app uses.\n\n2. Turn NetMoat on with the switch at the top.\n\n3. Only the app on screen stays online. Media players, calls and a short grace period keep working.\n\n4. Open Usage to see which app used how much data, set a data plan, and block data-hungry or suspicious apps.\n\nIf any other VPN is active, turn it off first: Android allows only one VPN at a time.</string>
+    <string name="wizard_access">Usage access</string>
+    <string name="wizard_ok">Got it</string>
+
+    <string name="wizard_later">Later</string>
+
+    <!-- Network profiles -->
+    <string name="nm_title">Network profiles</string>
+    <string name="nm_mode_auto">Auto detect</string>
+    <string name="nm_mode_unlimited">True unlimited 5G</string>
+    <string name="nm_mode_capped">5G with fair-usage cap</string>
+    <string name="nm_mode_metered">Metered 4G saver</string>
+    <string name="nm_action_warn">Warn only</string>
+    <string name="nm_action_throttle">Throttle background data</string>
+    <string name="nm_action_metered">Fall back to metered saver</string>
+    <string name="nm_mode_label">Profile</string>
+    <string name="nm_cap_label">Monthly cap</string>
+    <string name="nm_cycle_label">Billing cycle reset day</string>
+    <string name="nm_alerts_label">Alerts</string>
+    <string name="nm_action_label">When the cap is reached</string>
+    <string name="nm_session_label">Allow background data for opened apps</string>
+    <string name="nm_session_summary">Apps you opened during the current session keep working when minimized, in split screen, in picture-in-picture or while you switch between apps. Closed or never-opened apps stay blocked.</string>
+    <string name="nm_hotspot_label">Allow hotspot on capped 5G profile</string>
+    <string name="nm_hotspot_summary">Off by default: some carriers prohibit sharing capped 5G data through hotspot or tethering. Turn on only if your plan allows it.</string>
+    <string name="nm_detect_5g">5G network detected</string>
+    <string name="nm_detect_4g">4G/LTE network</string>
+    <string name="nm_detect_wifi">Wi-Fi network</string>
+    <string name="nm_detect_metered">Metered connection</string>
+    <string name="nm_detect_unmetered">Unmetered connection</string>
+    <string name="nm_tether_on">Hotspot or tethering active</string>
+    <string name="nm_tether_off">No hotspot or tethering</string>
+    <string name="nm_usage_line">%1$s of %2$s used this cycle (%3$d%%)</string>
+    <string name="nm_no_cap">No cap set</string>
+    <string name="nm_hotspot_warn_title">Hotspot blocked by profile</string>
+    <string name="nm_hotspot_warn_text">Your capped 5G profile does not allow hotspot or tethering. Turn it off, or enable "Allow hotspot on capped 5G profile" if your carrier permits it.</string>
+    <string name="nm_cap_title">5G fair-usage cap</string>
+    <string name="nm_cap_presets">Presets</string>
+    <string name="nm_cap_custom">Custom GB</string>
+    <string name="nm_gb">%1$d GB</string>
+    <string name="nm_gb_decimal">%1$s GB</string>
+    <string name="nm_alerts_title">Cap alerts</string>
+    <string name="nm_alert_80">Warn at 80%</string>
+    <string name="nm_alert_95">Warn at 95%</string>
+    <string name="nm_alert_100">Warn at 100%</string>
+    <string name="nm_hotspot_settings">Open hotspot settings</string>
+    <string name="nm_cap_notify_title">5G fair-usage cap</string>
+    <string name="nm_cap_notify_text">%1$s of %2$s used (%3$d%%)</string>
+    <string name="nm_cap_reached">Cap reached: background data switched to metered saver</string>
+    <string name="nm_cap_throttled">Cap reached: background data throttled</string>
+    <string name="nm_cycle_hint">Day 1-31</string>
+    <string name="nm_cycle_invalid">Use a day between 1 and 31</string>
+    <string name="nm_cycle_clamped">Months with fewer days use the last day</string>
+    <string name="nm_ipv6_note">IPv6 endpoints are used when no IPv4 endpoint is available.</string>
+    <string name="nm_profile_note">Profiles are carrier-neutral. Select the one that matches your plan; nothing is tied to a specific operator or country.</string>
+
+    <!-- DNS -->
+    <string name="dns_title">DNS &amp; ad blocking</string>
+    <string name="dns_active">Active: %1$s</string>
+    <string name="dns_default">System DNS</string>
+    <string name="dns_use_system">Use system DNS</string>
+    <string name="dns_use">Use this resolver</string>
+    <string name="dns_benchmark_all">Benchmark all DNS</string>
+    <string name="dns_benchmark_running">Benchmarking…</string>
+    <string name="dns_benchmark_done">Benchmark finished</string>
+    <string name="dns_latency">%1$d ms</string>
+    <string name="dns_unreachable">unreachable</string>
+    <string name="dns_ms">%1$d ms</string>
+    <string name="dns_custom_title">Custom DNS servers</string>
+    <string name="dns_add_custom">Add custom DNS</string>
+    <string name="dns_label">Label</string>
+    <string name="dns_type">Type</string>
+    <string name="dns_value">Endpoint</string>
+    <string name="dns_value_hint">IP address, DoH URL, DoT or DoQ host</string>
+    <string name="dns_invalid">Enter a valid endpoint</string>
+    <string name="dns_remove">Remove</string>
+    <string name="dns_encrypted_note">Encrypted endpoints (DoH/DoT/DoQ) are shown with their addresses. The built-in VPN resolves over plain DNS to the selected IP; to use an encrypted endpoint system-wide, set it as Android Private DNS.</string>
+    <string name="dns_set_private">Open Private DNS settings</string>
+    <string name="dns_private_unsupported">Private DNS settings are not available on this device</string>
+    <string name="dns_applied">DNS set to %1$s</string>
+    <string name="dns_benchmark_note">Latency is measured from this phone on the current network. Lower is faster.</string>
+    <string name="dns_failover_note">If the selected resolver stops answering, the VPN falls back to the system resolvers automatically.</string>
+    <string name="dns_branches">Branches</string>
+
+    <!-- Power / process manager -->
+    <string name="pm_title">Battery &amp; processes</string>
+    <string name="pm_aggressive">Aggressive idle app isolation</string>
+    <string name="pm_aggressive_summary">Blocks network access for every app that is not on screen, not opened in this session, not whitelisted and not a core phone/SMS service. Works on Wi-Fi and mobile data.</string>
+    <string name="pm_aggressive_note">Calls, SMS/MMS, emergency alerts, the dialer and core connectivity are always exempt, so calls are never missed.</string>
+    <string name="pm_idle_title">Idle apps</string>
+    <string name="pm_idle_none">No idle apps found.</string>
+    <string name="pm_idle_line">%1$s · last used %2$s</string>
+    <string name="pm_never">never</string>
+    <string name="pm_minutes">%1$d min ago</string>
+    <string name="pm_hours">%1$d h ago</string>
+    <string name="pm_days">%1$d d ago</string>
+    <string name="pm_ram">%1$s of %2$s RAM free</string>
+    <string name="pm_block_idle">Restrict data for idle apps</string>
+    <string name="pm_blocked_idle">Restricted %1$d idle apps</string>
+    <string name="pm_force_stop">Force-stop idle apps (root)</string>
+    <string name="pm_force_stop_running">Force-stopping idle apps…</string>
+    <string name="pm_force_stop_done">Force-stopped %1$d apps</string>
+    <string name="pm_force_stop_failed">No root access. Use the restriction and battery optimization options instead.</string>
+    <string name="pm_force_stop_system">System apps are never force-stopped.</string>
+    <string name="pm_bloat">Block telemetry &amp; bloat apps</string>
+    <string name="pm_bloat_summary">Detects vendor analytics, telemetry, app-store promotions and background daemons, then blocks their network access.</string>
+    <string name="pm_bloat_none">No telemetry or bloat apps found.</string>
+    <string name="pm_bloat_found">Select apps to block</string>
+    <string name="pm_bloat_done">Blocked %1$d apps</string>
+    <string name="pm_battery_opt">Battery optimization exemption</string>
+    <string name="pm_battery_summary">MIUI/HyperOS may kill background apps. Exempt NetMoat so protection keeps running.</string>
+    <string name="pm_battery_unavailable">Battery optimization settings are not available</string>
+    <string name="pm_autostart">Autostart settings</string>
+    <string name="pm_autostart_summary">Open the vendor autostart screen to allow NetMoat to start after reboot.</string>
+    <string name="pm_autostart_unavailable">No autostart settings found on this device</string>
+    <string name="pm_essential">Always exempt: calls, SMS/MMS, emergency alerts, core connectivity</string>
+    <string name="pm_refresh">Refresh</string>
+    <string name="pm_open">Open</string>
+    <string name="pm_restrict">Restrict data</string>
+    <string name="pm_allow">Allow data</string>
+    <string name="pm_confirm_force">Force-stop all idle non-system apps? They will be closed now, but can be opened again normally.</string>
+
+    <!-- Keepalive / persistence -->
+    <string name="channel_protection">Protection status</string>
+    <string name="keepalive_section">Keep protection alive</string>
+    <string name="keepalive_toggle">Persistent protection</string>
+    <string name="keepalive_summary">Persistent notification, wake lock while traffic is active, battery optimization exemption and a reboot-safe watchdog. Recommended on MIUI/HyperOS and other aggressive battery managers.</string>
+    <string name="keepalive_note">The wake lock is released automatically when no traffic is flowing. Calls, SMS, MMS and emergency services are never affected.</string>
+    <string name="keepalive_battery">Battery optimization: %1$s</string>
+    <string name="keepalive_battery_exempt">exempt</string>
+    <string name="keepalive_battery_restricted">restricted, tap to allow</string>
+    <string name="keepalive_doze">Doze mode: %1$s</string>
+    <string name="keepalive_doze_active">device is sleeping</string>
+    <string name="keepalive_doze_inactive">device is awake</string>
+    <string name="keepalive_watchdog">Self-healing watchdog: %1$s</string>
+    <string name="keepalive_watchdog_on">scheduled every 15 minutes</string>
+    <string name="keepalive_watchdog_off">not scheduled, tap to fix</string>
+    <string name="keepalive_title">Keep NetMoat active</string>
+    <string name="keepalive_prompt">Android and MIUI/HyperOS can stop the VPN in the background. Allow NetMoat to ignore battery optimization so protection keeps running with the screen off and after a reboot. Battery use stays low: the wake lock is only held while traffic is flowing.</string>
+    <string name="keepalive_allow">Allow</string>
+    <string name="keepalive_later">Later</string>
+
+    <!-- Always-on VPN / lockdown / boot -->
+    <string name="ao_title">Always-on VPN &amp; lockdown</string>
+    <string name="ao_summary">System state: %1$s &#183; Block connections without VPN: %2$s</string>
+    <string name="ao_enabled">this app is the always-on VPN</string>
+    <string name="ao_disabled">not configured</string>
+    <string name="ao_other">another VPN is always-on</string>
+    <string name="ao_on">on</string>
+    <string name="ao_off">off</string>
+    <string name="ao_settings">Open Android VPN settings</string>
+    <string name="ao_settings_unavailable">VPN settings are not available on this device</string>
+    <string name="ao_note">Set NetMoat as Always-on VPN to keep the tunnel through Wi-Fi/mobile handovers, idle states and reboots. With &quot;Block connections without VPN&quot; enabled, all traffic is routed into the tunnel and filtered per app internally, without application exclusions.</string>
+    <string name="ao_filter_enabled">Lockdown detected: traffic is now filtered inside the tunnel</string>
+    <string name="ao_lockdown_unsupported">&quot;Block connections without VPN&quot; is enabled, but this build cannot inspect packets on this device, so per-app filtering cannot work in lockdown. Open Android VPN settings and turn &quot;Block connections without VPN&quot; off.</string>
+    <string name="ao_miui_title">Enable Autostart on MIUI/HyperOS</string>
+    <string name="ao_miui_text">Allow NetMoat to start automatically so protection survives a reboot. Tap to open Autostart settings and enable both Autostart and &quot;No restrictions&quot;.</string>
+</resources>
