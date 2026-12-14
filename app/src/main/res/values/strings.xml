@@ -315,6 +315,7 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="plans_choose">Choose %1$s</string>
     <string name="plans_active">Active</string>
     <string name="plans_have_key">I have a license key</string>
+    <string name="plans_restore">Restore Play purchases</string>
     <string name="plans_remove_key">Remove license key</string>
     <string name="plans_key_title">Activate license key</string>
     <string name="plans_key_hint">Paste your NM1… key</string>
@@ -381,7 +382,7 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="title_pro_already">The pro features are already activated</string>
 
     <string-array name="themeNames">
-        <item>teal/orange</item>
+        <item>NetMoat emerald/amber</item>
         <item>blue/orange</item>
         <item>purple/red</item>
         <item>amber/blue</item>
@@ -648,6 +649,16 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="dns_default">System DNS</string>
     <string name="dns_use_system">Use system DNS</string>
     <string name="dns_use">Use this resolver</string>
+    <string name="smartdns_mode_title">Smart DNS auto-switch</string>
+    <string name="smartdns_mode_off">Off (manual DNS)</string>
+    <string name="smartdns_mode_speed">Speed priority</string>
+    <string name="smartdns_mode_security">Security priority</string>
+    <string name="smartdns_mode_privacy">Privacy priority</string>
+    <string name="smartdns_switch_now">Switch now (re-benchmark)</string>
+    <string name="smartdns_captive_fallback">Fall back to carrier DNS in captive portal</string>
+    <string name="smartdns_mode_changed">Smart DNS mode: %1$s</string>
+    <string name="privdns_banner_text">Android Private DNS is ON. With Always-On VPN + "Block connections without VPN" this can stall or leak DNS. Set Private DNS to Off for reliable filtering.</string>
+    <string name="privdns_banner_button">Open network settings</string>
     <string name="dns_benchmark_all">Benchmark all DNS</string>
     <string name="dns_benchmark_running">Benchmarking…</string>
     <string name="dns_benchmark_done">Benchmark finished</string>

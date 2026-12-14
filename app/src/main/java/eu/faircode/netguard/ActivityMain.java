@@ -311,6 +311,19 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
         // Notification permissions
         TextView tvNotifications = findViewById(R.id.tvNotifications);
         tvNotifications.setVisibility(View.GONE);
+
+        android.view.View llPrivDns = findViewById(R.id.llPrivDns);
+        if (llPrivDns != null)
+            llPrivDns.setVisibility(Util.isPrivateDns(this) ? View.VISIBLE : View.GONE);
+        View btnPrivDns = findViewById(R.id.btnPrivDns);
+        if (btnPrivDns != null)
+            btnPrivDns.setOnClickListener(v -> {
+                try {
+                    startActivity(new Intent(android.provider.Settings.ACTION_WIRELESS_SETTINGS));
+                } catch (Throwable ex) {
+                    startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS));
+                }
+            });
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
             tvNotifications.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -511,6 +524,10 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
         TextView tvNotifications = findViewById(R.id.tvNotifications);
         if (tvNotifications != null)
             tvNotifications.setVisibility(canNotify ? View.GONE : View.VISIBLE);
+
+        View llPrivDns = findViewById(R.id.llPrivDns);
+        if (llPrivDns != null)
+            llPrivDns.setVisibility(Util.isPrivateDns(this) ? View.VISIBLE : View.GONE);
 
         super.onResume();
 

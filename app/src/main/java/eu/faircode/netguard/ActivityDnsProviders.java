@@ -20,6 +20,7 @@ package eu.faircode.netguard;
 */
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -33,6 +34,8 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.preference.PreferenceManager;
+import androidx.appcompat.widget.SwitchCompat;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -47,6 +50,7 @@ public class ActivityDnsProviders extends AppCompatActivity {
     private static final String TAG = "NetGuard.DnsProviders";
 
     private LinearLayout content;
+    private SharedPreferences prefs;
     private TextView tvActive;
     private TextView tvBenchmark;
 
@@ -63,6 +67,7 @@ public class ActivityDnsProviders extends AppCompatActivity {
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
         content = findViewById(R.id.llContent);
+        prefs = PreferenceManager.getDefaultSharedPreferences(this);
         build();
     }
 
@@ -80,6 +85,60 @@ public class ActivityDnsProviders extends AppCompatActivity {
         tvActive = addText(getString(R.string.dns_active,
                 active == null ? getString(R.string.dns_default) : active), false);
         tvActive.setTextAppearance(this, android.R.style.TextAppearance_Medium);
+
+        addText(DnsTelemetry.describeWithReason(this), true);
+
+        addText(getString(R.string.smartdns_mode_title), false).setTextAppearance(
+                this, android.R.style.TextAppearance_Medium);
+
+        final TextView tvMode = addText(smartModeLabel(SmartDnsEngine.getMode(this)), true);
+        LinearLayout smartActions = new LinearLayout(this);
+        smartActions.setOrientation(LinearLayout.HORIZONTAL);
+
+        android.widget.Button btnMode = new android.widget.Button(this);
+        btnMode.setText(R.string.smartdns_mode_title);
+        btnMode.setOnClickListener(v -> {
+            String[] modes = {SmartDnsEngine.MODE_OFF, SmartDnsEngine.MODE_SPEED,
+                    SmartDnsEngine.MODE_SECURITY, SmartDnsEngine.MODE_PRIVACY};
+            String current = SmartDnsEngine.getMode(ActivityDnsProviders.this);
+            int idx = 0;
+            for (int i = 0; i < modes.length; i++)
+                if (modes[i].equals(current))
+                    idx = i;
+            String next = modes[(idx + 1) % modes.length];
+            SmartDnsEngine.setMode(ActivityDnsProviders.this, next);
+            tvMode.setText(smartModeLabel(next));
+            Toast.makeText(ActivityDnsProviders.this,
+                    getString(R.string.smartdns_mode_changed, smartModeLabel(next)),
+                    Toast.LENGTH_SHORT).show();
+        });
+        smartActions.addView(btnMode);
+
+        android.widget.Button btnSwitch = new android.widget.Button(this);
+        btnSwitch.setText(R.string.smartdns_switch_now);
+        btnSwitch.setOnClickListener(v -> {
+            SmartDnsEngine.runAsync(ActivityDnsProviders.this, "manual switch now", true);
+            Toast.makeText(ActivityDnsProviders.this,
+                    R.string.dns_benchmark_running, Toast.LENGTH_SHORT).show();
+            content.postDelayed(() -> build(), 4000);
+        });
+        smartActions.addView(btnSwitch);
+        content.addView(smartActions);
+
+        LinearLayout captiveRow = new LinearLayout(this);
+        captiveRow.setOrientation(LinearLayout.HORIZONTAL);
+        android.widget.TextView tvCaptive = new android.widget.TextView(this);
+        tvCaptive.setText(R.string.smartdns_captive_fallback);
+        tvCaptive.setTextAppearance(this, android.R.style.TextAppearance_Small);
+        tvCaptive.setLayoutParams(new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        captiveRow.addView(tvCaptive);
+        SwitchCompat swCaptive = new SwitchCompat(this);
+        swCaptive.setChecked(prefs.getBoolean(SmartDnsEngine.PREF_CAPTIVE_FALLBACK, true));
+        swCaptive.setOnCheckedChangeListener((button, checked) ->
+                prefs.edit().putBoolean(SmartDnsEngine.PREF_CAPTIVE_FALLBACK, checked).apply());
+        captiveRow.addView(swCaptive);
+        content.addView(captiveRow);
 
         tvBenchmark = addText(getString(R.string.dns_benchmark_note), true);
 
@@ -397,6 +456,16 @@ public class ActivityDnsProviders extends AppCompatActivity {
                     tvBenchmark.setText(R.string.dns_benchmark_done);
             }
         }.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR);
+    }
+
+    private String smartModeLabel(String mode) {
+        if (SmartDnsEngine.MODE_SPEED.equals(mode))
+            return getString(R.string.smartdns_mode_speed);
+        if (SmartDnsEngine.MODE_SECURITY.equals(mode))
+            return getString(R.string.smartdns_mode_security);
+        if (SmartDnsEngine.MODE_PRIVACY.equals(mode))
+            return getString(R.string.smartdns_mode_privacy);
+        return getString(R.string.smartdns_mode_off);
     }
 
     private TextView addText(String text, boolean muted) {

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- https://www.materialpalette.com/teal/deep-orange -->
+    <!-- NetMoat identity palette (emerald/amber), distinct from upstream NetGuard teal/deep-orange -->
 
-    <color name="colorTealPrimary">#009688</color>
-    <color name="colorTealPrimaryDark">#00796B</color>
-    <color name="colorTealAccent">#FF5722</color>
-    <color name="colorTealOn">#009688</color>
-    <color name="colorTealOff">#FF5722</color>
+    <color name="colorTealPrimary">#0E7A5F</color>
+    <color name="colorTealPrimaryDark">#07332F</color>
+    <color name="colorTealAccent">#F59E0B</color>
+    <color name="colorTealOn">#0E7A5F</color>
+    <color name="colorTealOff">#F59E0B</color>
 
     <color name="colorBluePrimary">#2196F3</color>
     <color name="colorBluePrimaryDark">#1976D2</color>
@@ -38,8 +38,8 @@
     <color name="colorGreenOn">#8BC34A</color>
     <color name="colorGreenOff">#F44336</color>
 
-    <color name="colorSend">#FF0000</color>
-    <color name="colorReceive">#0000FF</color>
+    <color name="colorSend">#12B981</color>
+    <color name="colorReceive">#F59E0B</color>
 
     <color name="colorGrayed">#AAAAAA</color>
 </resources>

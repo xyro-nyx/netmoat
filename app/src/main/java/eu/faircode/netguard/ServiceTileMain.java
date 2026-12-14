@@ -49,7 +49,8 @@ public class ServiceTileMain extends TileService implements SharedPreferences.On
 
     @Override
     public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
-        if ("enabled".equals(key))
+        if ("enabled".equals(key) || DnsTelemetry.PREF_LABEL.equals(key) ||
+                DnsTelemetry.PREF_RTT.equals(key))
             update();
     }
 
@@ -60,6 +61,11 @@ public class ServiceTileMain extends TileService implements SharedPreferences.On
         if (tile != null) {
             tile.setState(enabled ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
             tile.setIcon(Icon.createWithResource(this, enabled ? R.drawable.ic_security_white_24dp : R.drawable.ic_security_white_24dp_60));
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
+                try {
+                    tile.setSubtitle(DnsTelemetry.describe(this));
+                } catch (Throwable ignored) {
+                }
             tile.updateTile();
         }
     }

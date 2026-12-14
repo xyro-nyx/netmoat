@@ -109,6 +109,21 @@ public class ActivityPlans extends AppCompatActivity {
             }
         });
 
+        if (BuildConfig.PLAY_STORE_RELEASE)
+            addButton(getString(R.string.plans_restore), new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    try {
+                        Class<?> billing = Class.forName("eu.faircode.netguard.BillingManager");
+                        billing.getMethod("restore", android.app.Activity.class)
+                                .invoke(null, ActivityPlans.this);
+                        content.postDelayed(() -> build(), 3000);
+                    } catch (Throwable ex) {
+                        Log.w(TAG, "restore " + ex);
+                    }
+                }
+            });
+
         if (tier != License.Tier.FREE)
             addButton(getString(R.string.plans_remove_key), new View.OnClickListener() {
                 @Override
@@ -192,6 +207,22 @@ public class ActivityPlans extends AppCompatActivity {
     }
 
     private void buy(License.Tier tier) {
+        // Google Play build: use Play Billing when available (reflective so
+        // the libre build never links billing code). Falls back to email.
+        if (BuildConfig.PLAY_STORE_RELEASE) {
+            try {
+                Class<?> billing = Class.forName("eu.faircode.netguard.BillingManager");
+                Object result = billing.getMethod("startPurchase",
+                        android.app.Activity.class, String.class)
+                        .invoke(null, this, tier.name());
+                if (Boolean.TRUE.equals(result)) {
+                    content.postDelayed(this::build, 3000);
+                    return;
+                }
+            } catch (Throwable ex) {
+                Log.w(TAG, "Play billing unavailable, email fallback " + ex);
+            }
+        }
         String name = tierName(tier);
         Intent intent = new Intent(Intent.ACTION_SENDTO,
                 Uri.parse("mailto:" + Uri.encode(CONTACT)));

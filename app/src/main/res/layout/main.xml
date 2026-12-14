@@ -41,6 +41,28 @@
             android:visibility="visible" />
 
         <LinearLayout
+            android:id="@+id/llPrivDns"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="8dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/privdns_banner_text"
+                android:textAppearance="@style/TextSmall"
+                android:textColor="?attr/colorError" />
+
+            <Button
+                android:id="@+id/btnPrivDns"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/privdns_banner_button" />
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/llUsage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

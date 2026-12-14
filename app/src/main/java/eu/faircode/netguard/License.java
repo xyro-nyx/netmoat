@@ -49,6 +49,7 @@ public class License {
 
     public static final String PRODUCT = "netmoat";
     public static final String PREF_LICENSE = "netmoat_license";
+    public static final String PREF_TIER_GRANT = "netmoat_tier_grant";
 
     // Public half of the offline license key. The private key is kept outside
     // the repository and never shipped. See tools/LicenseTool.java.
@@ -81,18 +82,47 @@ public class License {
     }
 
     public static Tier getTier(Context context) {
+        Tier signed = Tier.FREE;
         Info info = getInfo(context);
-        return (info == null ? Tier.FREE : info.tier);
+        if (info != null)
+            signed = info.tier;
+        Tier granted = Tier.FREE;
+        try {
+            String name = PreferenceManager.getDefaultSharedPreferences(context)
+                    .getString(PREF_TIER_GRANT, null);
+            if (name != null)
+                granted = Tier.valueOf(name);
+        } catch (Throwable ignored) {
+        }
+        return (granted.rank > signed.rank ? granted : signed);
     }
 
     public static Info getInfo(Context context) {
         try {
             SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-            return parse(prefs.getString(PREF_LICENSE, null));
+            Info info = parse(prefs.getString(PREF_LICENSE, null));
+            if (info != null)
+                return info;
+            String name = prefs.getString(PREF_TIER_GRANT, null);
+            if (name != null) {
+                Tier tier = Tier.valueOf(name);
+                if (tier != Tier.FREE)
+                    return new Info(tier, null, "play-billing", 0);
+            }
+            return null;
         } catch (Throwable ex) {
             Log.w(TAG, "getInfo " + ex);
             return null;
         }
+    }
+
+    /**
+     * Grants a tier from a verified store purchase (Google Play Billing).
+     * The signed offline key still wins if it grants a higher tier.
+     */
+    public static void grantTier(Context context, Tier tier) {
+        PreferenceManager.getDefaultSharedPreferences(context)
+                .edit().putString(PREF_TIER_GRANT, tier.name()).apply();
     }
 
     public static boolean activate(Context context, String license) {
@@ -106,7 +136,7 @@ public class License {
 
     public static void clear(Context context) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        prefs.edit().remove(PREF_LICENSE).apply();
+        prefs.edit().remove(PREF_LICENSE).remove(PREF_TIER_GRANT).apply();
     }
 
     /**

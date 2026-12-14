@@ -579,6 +579,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
 
                     case householding:
                         householding(intent);
+                        SmartDnsEngine.maybeRun(ServiceSinkhole.this, "householding");
                         break;
 
                     case watchdog:
@@ -1271,6 +1272,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
                 remoteViews.setTextViewText(R.id.tvSessions, "");
                 remoteViews.setTextViewText(R.id.tvFiles, "");
             }
+            remoteViews.setTextViewText(R.id.tvDns, DnsTelemetry.describe(ServiceSinkhole.this));
 
             // Show notification
             Intent main = new Intent(ServiceSinkhole.this, ActivityMain.class);
@@ -1473,6 +1475,31 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
                     Log.i(TAG, "Using DNS=" + dns);
                     builder.addDnsServer(dns);
                 }
+            }
+
+        // Synchronous fallback routes: established immediately with the TUN
+        // interface so "Block connections without VPN" (lockdown) never drops
+        // traffic while upstream resolvers initialize. The /32 and /128 dummy
+        // routes carry no real traffic; the 10.255.255.2 intercept address is
+        // only advertised as a DNS server in filtering mode, where the native
+        // engine answers/forwards DNS packets itself.
+        try {
+            builder.addRoute("10.255.255.1", 32);
+        } catch (Throwable ex) {
+            Log.w(TAG, "dummy route v4 " + ex);
+        }
+        if (ip6)
+            try {
+                builder.addRoute("fd00::1", 128);
+            } catch (Throwable ex) {
+                Log.w(TAG, "dummy route v6 " + ex);
+            }
+        if (filter)
+            try {
+                builder.addDnsServer(InetAddress.getByName("10.255.255.2"));
+                Log.i(TAG, "DNS intercept fallback 10.255.255.2 added");
+            } catch (Throwable ex) {
+                Log.w(TAG, "dns intercept " + ex);
             }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
@@ -3435,6 +3462,15 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
             PowerManager pm = (PowerManager) context.getSystemService(Context.POWER_SERVICE);
             Log.i(TAG, "device idle=" + pm.isDeviceIdleMode());
 
+            String action = intent.getAction();
+            if ("android.intent.action.DREAMING_STARTED".equals(action) ||
+                    "android.intent.action.DREAMING_STOPPED".equals(action)) {
+                // AOD/dreaming transitions: refresh DNS quickly (throttled)
+                // so resolution is healthy when the display wakes.
+                SmartDnsEngine.maybeRun(ServiceSinkhole.this, "dreaming transition");
+                return;
+            }
+
             // Reload rules when coming from idle mode
             if (!pm.isDeviceIdleMode())
                 reload("idle state changed", ServiceSinkhole.this, false);
@@ -3823,6 +3859,8 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             IntentFilter ifIdle = new IntentFilter();
             ifIdle.addAction(PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED);
+            ifIdle.addAction("android.intent.action.DREAMING_STARTED");
+            ifIdle.addAction("android.intent.action.DREAMING_STOPPED");
             ContextCompat.registerReceiver(this, idleStateReceiver, ifIdle, ContextCompat.RECEIVER_NOT_EXPORTED);
             registeredIdleState = true;
         }
@@ -3897,6 +3935,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
                 last_connected = Util.isConnected(ServiceSinkhole.this);
                 last_metered = Util.isMeteredNetwork(ServiceSinkhole.this);
                 reload("network available", ServiceSinkhole.this, false);
+                SmartDnsEngine.maybeRun(ServiceSinkhole.this, "network available");
             }
 
             @Override
