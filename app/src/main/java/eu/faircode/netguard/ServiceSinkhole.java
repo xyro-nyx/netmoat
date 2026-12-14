@@ -1468,21 +1468,34 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
             builder.addAddress(vpn6, 128);
         }
 
-        // DNS address
-        if (filter)
+        // DNS address. Always add DNS servers in filtering mode AND in
+        // lockdown mode: under "Block connections without VPN" Android only
+        // has the tunnel, so a builder without DNS servers breaks resolution
+        // completely. (A dummy 10.255.255.2 intercept server was tried here
+        // and REMOVED: the native engine does not answer queries addressed
+        // to it under lockdown, which caused total DNS failure with
+        // Always-On VPN. Real configured/carrier DNS servers are used.)
+        boolean useDns = filter || lockdown;
+        int dnsCount = 0;
+        if (useDns)
             for (InetAddress dns : getDns(ServiceSinkhole.this)) {
                 if (ip6 || dns instanceof Inet4Address) {
                     Log.i(TAG, "Using DNS=" + dns);
                     builder.addDnsServer(dns);
+                    dnsCount++;
                 }
             }
+        if (useDns && dnsCount == 0)
+            try {
+                builder.addDnsServer(InetAddress.getByName("1.1.1.1"));
+                Log.i(TAG, "Fallback DNS 1.1.1.1 added (none configured)");
+            } catch (Throwable ex) {
+                Log.w(TAG, "fallback dns " + ex);
+            }
 
-        // Synchronous fallback routes: established immediately with the TUN
-        // interface so "Block connections without VPN" (lockdown) never drops
-        // traffic while upstream resolvers initialize. The /32 and /128 dummy
-        // routes carry no real traffic; the 10.255.255.2 intercept address is
-        // only advertised as a DNS server in filtering mode, where the native
-        // engine answers/forwards DNS packets itself.
+        // Synchronous dummy fallback routes, established immediately with
+        // the TUN interface. They carry no real traffic; they only ensure
+        // the tunnel is fully established before resolver init completes.
         try {
             builder.addRoute("10.255.255.1", 32);
         } catch (Throwable ex) {
@@ -1493,13 +1506,6 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
                 builder.addRoute("fd00::1", 128);
             } catch (Throwable ex) {
                 Log.w(TAG, "dummy route v6 " + ex);
-            }
-        if (filter)
-            try {
-                builder.addDnsServer(InetAddress.getByName("10.255.255.2"));
-                Log.i(TAG, "DNS intercept fallback 10.255.255.2 added");
-            } catch (Throwable ex) {
-                Log.w(TAG, "dns intercept " + ex);
             }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
