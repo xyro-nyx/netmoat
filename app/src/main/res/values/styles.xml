@@ -122,6 +122,99 @@
         <item name="colorOff">@color/colorOrangeOff</item>
     </style>
 
+    <style name="AppThemeEmerald" parent="BaseThemeDark">
+        <item name="colorPrimary">@color/colorTealPrimary</item>
+        <item name="colorPrimaryDark">@color/colorTealPrimaryDark</item>
+        <item name="colorAccent">@color/colorTealAccent</item>
+        <item name="colorOn">@color/colorTealOn</item>
+        <item name="colorOff">@color/colorTealOff</item>
+    </style>
+
+    <style name="AppThemeEmeraldDark" parent="BaseThemeLight">
+        <item name="colorPrimary">@color/colorTealPrimary</item>
+        <item name="colorPrimaryDark">@color/colorTealPrimaryDark</item>
+        <item name="colorAccent">@color/colorTealAccent</item>
+        <item name="colorOn">@color/colorTealOn</item>
+        <item name="colorOff">@color/colorTealOff</item>
+    </style>
+
+    <style name="AppThemeMidnight" parent="BaseThemeLight">
+        <item name="colorPrimary">#000000</item>
+        <item name="colorPrimaryDark">#000000</item>
+        <item name="colorAccent">@color/colorMidnightAccent</item>
+        <item name="colorOn">@color/colorMidnightAccent</item>
+        <item name="colorOff">@color/colorMidnightOff</item>
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:colorBackground">@android:color/black</item>
+    </style>
+
+    <style name="AppThemeMidnightDark" parent="BaseThemeLight">
+        <item name="colorPrimary">#1A1A1A</item>
+        <item name="colorPrimaryDark">#121212</item>
+        <item name="colorAccent">@color/colorMidnightAccent</item>
+        <item name="colorOn">@color/colorMidnightAccent</item>
+        <item name="colorOff">@color/colorMidnightOff</item>
+        <item name="android:windowBackground">#000000</item>
+    </style>
+
+    <style name="AppThemeOcean" parent="BaseThemeDark">
+        <item name="colorPrimary">@color/colorBluePrimary</item>
+        <item name="colorPrimaryDark">@color/colorBluePrimaryDark</item>
+        <item name="colorAccent">@color/colorBlueAccent</item>
+        <item name="colorOn">@color/colorBlueOn</item>
+        <item name="colorOff">@color/colorBlueOff</item>
+    </style>
+
+    <style name="AppThemeOceanDark" parent="BaseThemeLight">
+        <item name="colorPrimary">@color/colorBluePrimary</item>
+        <item name="colorPrimaryDark">@color/colorBluePrimaryDark</item>
+        <item name="colorAccent">@color/colorBlueAccent</item>
+        <item name="colorOn">@color/colorBlueOn</item>
+        <item name="colorOff">@color/colorBlueOff</item>
+    </style>
+
+    <style name="AppThemeSunset" parent="BaseThemeDark">
+        <item name="colorPrimary">@color/colorOrangePrimary</item>
+        <item name="colorPrimaryDark">@color/colorOrangePrimaryDark</item>
+        <item name="colorAccent">@color/colorOrangeAccent</item>
+        <item name="colorOn">@color/colorOrangeOn</item>
+        <item name="colorOff">@color/colorOrangeOff</item>
+    </style>
+
+    <style name="AppThemeSunsetDark" parent="BaseThemeLight">
+        <item name="colorPrimary">@color/colorOrangePrimary</item>
+        <item name="colorPrimaryDark">@color/colorOrangePrimaryDark</item>
+        <item name="colorAccent">@color/colorOrangeAccent</item>
+        <item name="colorOn">@color/colorOrangeOn</item>
+        <item name="colorOff">@color/colorOrangeOff</item>
+    </style>
+
+    <style name="AppThemeForest" parent="BaseThemeDark">
+        <item name="colorPrimary">@color/colorGreenPrimary</item>
+        <item name="colorPrimaryDark">@color/colorGreenPrimaryDark</item>
+        <item name="colorAccent">@color/colorGreenAccent</item>
+        <item name="colorOn">@color/colorGreenOn</item>
+        <item name="colorOff">@color/colorGreenOff</item>
+    </style>
+
+    <style name="AppThemeForestDark" parent="BaseThemeLight">
+        <item name="colorPrimary">@color/colorGreenPrimary</item>
+        <item name="colorPrimaryDark">@color/colorGreenPrimaryDark</item>
+        <item name="colorAccent">@color/colorGreenAccent</item>
+        <item name="colorOn">@color/colorGreenOn</item>
+        <item name="colorOff">@color/colorGreenOff</item>
+    </style>
+
+    <!-- Material You-like theme (AppCompat-compatible; dynamic on v31 overlay) -->
+    <style name="AppThemeMaterialYou" parent="Theme.AppCompat.DayNight.DarkActionBar">
+        <item name="colorPrimary">@color/colorTealPrimary</item>
+        <item name="colorPrimaryDark">@color/colorTealPrimaryDark</item>
+        <item name="colorAccent">@color/colorTealAccent</item>
+        <item name="colorOn">@color/colorTealOn</item>
+        <item name="colorOff">@color/colorTealOff</item>
+        <item name="android:statusBarColor">@color/colorTealPrimaryDark</item>
+    </style>
+
     <style name="AppThemeGreen" parent="BaseThemeDark">
         <item name="colorPrimary">@color/colorGreenPrimary</item>
         <item name="colorPrimaryDark">@color/colorGreenPrimaryDark</item>

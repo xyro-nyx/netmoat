@@ -58,6 +58,9 @@ public class ApplicationEx extends Application {
         super.onCreate();
         Log.i(TAG, "Create version=" + Util.getSelfVersionName(this) + "/" + Util.getSelfVersionCode(this));
 
+        // Apply Theme mode (System/Light/Dark) before any activity is created
+        Util.applyNightMode(this);
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
             createNotificationChannels();
 
@@ -128,10 +131,18 @@ public class ApplicationEx extends Application {
                 ViewCompat.requestApplyInsets(statusBarBackground);
 
                 SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(activity);
-                boolean dark = prefs.getBoolean("dark_theme", false);
+                String mode = prefs.getString("theme_mode", prefs.getBoolean("dark_theme", false) ? "dark" : "light");
+                boolean dark;
+                if ("dark".equals(mode)) dark = true;
+                else if ("light".equals(mode)) dark = false;
+                else dark = (activity.getResources().getConfiguration().uiMode
+                        & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+                        == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+                String theme = prefs.getString("theme", "material_you");
+                boolean midnight = "midnight".equals(theme);
 
                 View content = activity.findViewById(android.R.id.content);
-                content.setBackgroundColor(dark ? Color.parseColor("#ff121212") : Color.WHITE);
+                content.setBackgroundColor(midnight ? Color.BLACK : (dark ? Color.parseColor("#ff121212") : Color.WHITE));
 
                 int initPadLeft = content.getPaddingLeft();
                 int initPadTop = content.getPaddingTop();

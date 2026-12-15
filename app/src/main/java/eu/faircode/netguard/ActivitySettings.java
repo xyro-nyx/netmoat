@@ -454,6 +454,39 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
         pref_technical_network.setOnPreferenceClickListener(listener);
         updateTechnicalInfo();
 
+        // Battery optimization / autostart
+        Preference pref_batt = screen.findPreference("battery_optimization");
+        if (pref_batt != null)
+            pref_batt.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+                @Override
+                public boolean onPreferenceClick(Preference preference) {
+                    try {
+                        startActivity(Keepalive.getBatteryOptimizationIntent(ActivitySettings.this));
+                    } catch (Throwable ex) {
+                        try {
+                            startActivity(new android.content.Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
+                        } catch (Throwable ignored) {}
+                    }
+                    return true;
+                }
+            });
+        Preference pref_auto = screen.findPreference("autostart_settings");
+        if (pref_auto != null)
+            pref_auto.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+                @Override
+                public boolean onPreferenceClick(Preference preference) {
+                    try {
+                        startActivity(Keepalive.getAutostartIntent(ActivitySettings.this));
+                    } catch (Throwable ex) {
+                        try {
+                            startActivity(new android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                    android.net.Uri.parse("package:" + getPackageName())));
+                        } catch (Throwable ignored) {}
+                    }
+                    return true;
+                }
+            });
+
         markPro(screen.findPreference("theme"), IAB.SKU_THEME);
         markPro(screen.findPreference("install"), IAB.SKU_NOTIFY);
         markPro(screen.findPreference("show_stats"), IAB.SKU_SPEED);
@@ -667,7 +700,13 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
         else if ("screen_delay".equals(name))
             getPreferenceScreen().findPreference(name).setTitle(getString(R.string.setting_delay, prefs.getString(name, "0")));
 
-        else if ("theme".equals(name) || "dark_theme".equals(name))
+        else if ("theme_mode".equals(name)) {
+            Util.applyNightMode(ActivitySettings.this);
+            recreate();
+        } else if ("theme".equals(name) || "dark_theme".equals(name))
+            recreate();
+
+        else if ("dark_mode".equals(name))
             recreate();
 
         else if ("subnet".equals(name))

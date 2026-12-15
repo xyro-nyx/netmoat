@@ -42,4 +42,14 @@
     <color name="colorReceive">#F59E0B</color>
 
     <color name="colorGrayed">#AAAAAA</color>
+
+    <color name="colorMidnightPrimary">#FF000000</color>
+    <color name="colorMidnightPrimaryDark">#FF000000</color>
+    <color name="colorMidnightAccent">#FF00C9A7</color>
+    <color name="colorMidnightOff">#FFB71C1C</color>
+    <color name="colorOceanPrimary">#FF0D47A1</color>
+    <color name="colorOceanPrimaryDark">#FF002171</color>
+    <color name="colorOceanAccent">#FF00B0FF</color>
+    <color name="colorOceanOn">#FF00E5FF</color>
+    <color name="colorOceanOff">#FFFF5252</color>
 </resources>

@@ -55,6 +55,7 @@ import android.view.View;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.app.ActivityCompat;
 import androidx.core.net.ConnectivityManagerCompat;
 import androidx.preference.PreferenceManager;
@@ -526,11 +527,61 @@ public class Util {
         return (calculated != null && calculated.equals(expected));
     }
 
+    public static boolean isDarkTheme(Context context) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        String mode = prefs.getString("theme_mode", prefs.getBoolean("dark_theme", false) ? "dark" : "light");
+        if ("dark".equals(mode)) return true;
+        if ("light".equals(mode)) return false;
+        return (context.getResources().getConfiguration().uiMode
+                & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+                == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    /**
+     * Sync AppCompat night mode with the Theme mode preference so DayNight /
+     * Material You themes resolve to the same light/dark side the rest of the
+     * app computes (avoids invisible text when preference and system differ).
+     */
+    public static void applyNightMode(Context context) {
+        try {
+            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+            String mode = prefs.getString("theme_mode", prefs.getBoolean("dark_theme", false) ? "dark" : "light");
+            int night;
+            if ("dark".equals(mode))
+                night = AppCompatDelegate.MODE_NIGHT_YES;
+            else if ("light".equals(mode))
+                night = AppCompatDelegate.MODE_NIGHT_NO;
+            else
+                night = AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM;
+            if (AppCompatDelegate.getDefaultNightMode() != night)
+                AppCompatDelegate.setDefaultNightMode(night);
+        } catch (Throwable ex) {
+            Log.w(TAG, "applyNightMode " + ex);
+        }
+    }
+
     public static void setTheme(Context context) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        boolean dark = prefs.getBoolean("dark_theme", false);
-        String theme = prefs.getString("theme", "teal");
-        if (theme.equals("teal"))
+        String mode = prefs.getString("theme_mode", prefs.getBoolean("dark_theme", false) ? "dark" : "light");
+        boolean dark;
+        if ("dark".equals(mode)) dark = true;
+        else if ("light".equals(mode)) dark = false;
+        else dark = (context.getResources().getConfiguration().uiMode
+                & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+                == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+
+        String theme = prefs.getString("theme", "material_you");
+        // default to material_you for upgraded users who never chose
+        if (theme == null || theme.isEmpty()) theme = "material_you";
+
+        if ("material_you".equals(theme)) {
+            context.setTheme(R.style.AppThemeMaterialYou);
+        } else if (theme.equals("midnight")) {
+            // AMOLED pure black; always dark
+            context.setTheme(R.style.AppThemeMidnight);
+        } else if (theme.equals("ocean")) {
+            context.setTheme(dark ? R.style.AppThemeOceanDark : R.style.AppThemeOcean);
+        } else if (theme.equals("teal"))
             context.setTheme(dark ? R.style.AppThemeTealDark : R.style.AppThemeTeal);
         else if (theme.equals("blue"))
             context.setTheme(dark ? R.style.AppThemeBlueDark : R.style.AppThemeBlue);
@@ -542,6 +593,8 @@ public class Util {
             context.setTheme(dark ? R.style.AppThemeOrangeDark : R.style.AppThemeOrange);
         else if (theme.equals("green"))
             context.setTheme(dark ? R.style.AppThemeGreenDark : R.style.AppThemeGreen);
+        else
+            context.setTheme(R.style.AppThemeMaterialYou);
 
         if (context instanceof Activity && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
             setTaskColor(context);

@@ -223,6 +223,43 @@ public class ActivityPlans extends AppCompatActivity {
                 Log.w(TAG, "Play billing unavailable, email fallback " + ex);
             }
         }
+        buyWithPayPal(tier);
+    }
+
+    private void buyWithPayPal(final License.Tier tier) {
+        final String name = tierName(tier);
+        new AlertDialog.Builder(this)
+                .setTitle(getString(R.string.plans_paypal_title, name))
+                .setMessage(getString(R.string.plans_paypal_body, name))
+                .setPositiveButton(R.string.plans_paypal_pay, (dialog, which) -> {
+                    if (KoFiLinks.configured() || true) {
+                        try {
+                            startActivity(new Intent(Intent.ACTION_VIEW,
+                                    Uri.parse(KoFiLinks.urlFor(tier))));
+                        } catch (ActivityNotFoundException ex) {
+                            Toast.makeText(this, CONTACT, Toast.LENGTH_LONG).show();
+                        }
+                    } else
+                        sendPlanEmail(tier);
+                })
+                .setNeutralButton(R.string.plans_paypal_email, (dialog, which) -> {
+                    Intent intent = new Intent(Intent.ACTION_SENDTO,
+                            Uri.parse("mailto:" + Uri.encode(CONTACT)));
+                    intent.putExtra(Intent.EXTRA_SUBJECT,
+                            getString(R.string.plans_paypal_subject, name));
+                    intent.putExtra(Intent.EXTRA_TEXT,
+                            getString(R.string.plans_paypal_mailbody, name));
+                    try {
+                        startActivity(intent);
+                    } catch (ActivityNotFoundException ex) {
+                        Toast.makeText(this, CONTACT, Toast.LENGTH_LONG).show();
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void sendPlanEmail(License.Tier tier) {
         String name = tierName(tier);
         Intent intent = new Intent(Intent.ACTION_SENDTO,
                 Uri.parse("mailto:" + Uri.encode(CONTACT)));

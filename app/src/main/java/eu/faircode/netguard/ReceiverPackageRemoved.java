@@ -45,6 +45,44 @@ public class ReceiverPackageRemoved extends BroadcastReceiver {
                 NotificationManagerCompat.from(context).cancel(uid); // installed notification
                 NotificationManagerCompat.from(context).cancel(uid + 10000); // access notification
             }
+        } else if (Intent.ACTION_PACKAGE_ADDED.equals(action)) {
+            boolean replacing = intent.getBooleanExtra(Intent.EXTRA_REPLACING, false);
+            if (replacing) return;
+            int uid = intent.getIntExtra(Intent.EXTRA_UID, 0);
+            String pkg = intent.getData() == null ? null : intent.getData().getSchemeSpecificPart();
+            Log.i(TAG, "New app installed uid=" + uid + " pkg=" + pkg);
+            try {
+                android.content.SharedPreferences prefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(context);
+                if (!prefs.getBoolean("enabled", false)) return;
+                // notify user so they can review rules; default is block-new if configured
+                String label = pkg;
+                try {
+                    android.content.pm.PackageManager pm = context.getPackageManager();
+                    android.content.pm.ApplicationInfo ai = pm.getApplicationInfo(pkg, 0);
+                    label = pm.getApplicationLabel(ai).toString();
+                } catch (Throwable ignored) {}
+                android.app.NotificationManager nm = (android.app.NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+                if (nm == null) return;
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                    android.app.NotificationChannel ch = new android.app.NotificationChannel("new_app", "New apps", android.app.NotificationManager.IMPORTANCE_DEFAULT);
+                    nm.createNotificationChannel(ch);
+                }
+                android.content.Intent main = new android.content.Intent(context, ActivityMain.class);
+                main.putExtra(ActivityMain.EXTRA_SEARCH, label);
+                main.setFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK | android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                android.app.PendingIntent pi = android.app.PendingIntent.getActivity(context, uid, main,
+                        android.app.PendingIntent.FLAG_UPDATE_CURRENT | (android.os.Build.VERSION.SDK_INT >= 23 ? android.app.PendingIntent.FLAG_IMMUTABLE : 0));
+                androidx.core.app.NotificationCompat.Builder b = new androidx.core.app.NotificationCompat.Builder(context, "new_app")
+                        .setSmallIcon(R.drawable.ic_nm_shield_color)
+                        .setContentTitle("New app installed")
+                        .setContentText(label + " installed. Tap to review firewall rules.")
+                        .setAutoCancel(true)
+                        .setContentIntent(pi)
+                        .setPriority(androidx.core.app.NotificationCompat.PRIORITY_DEFAULT);
+                NotificationManagerCompat.from(context).notify(20000 + Math.abs(uid), b.build());
+            } catch (Throwable ex) {
+                Log.e(TAG, ex.toString());
+            }
         }
     }
 }

@@ -455,23 +455,7 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
         // Fill application list
         updateApplicationList(getIntent().getStringExtra(EXTRA_SEARCH));
 
-        // NetMoat uses offline supporter licenses instead of Play billing.
-        // See License.java and ActivityPlans.java.
-
-        // Support
-        LinearLayout llSupport = findViewById(R.id.llSupport);
-        TextView tvSupport = findViewById(R.id.tvSupport);
-
-        SpannableString content = new SpannableString(getString(R.string.app_support));
-        content.setSpan(new UnderlineSpan(), 0, content.length(), 0);
-        tvSupport.setText(content);
-
-        llSupport.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                startActivity(getIntentPro(ActivityMain.this));
-            }
-        });
+        // NetMoat uses Ko-fi/PayPal supporter flow (ActivityPlans). No promo banner.
 
         // Handle intent
         checkExtras(getIntent());
@@ -511,11 +495,7 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
             adapter.notifyDataSetChanged();
 
         PackageManager pm = getPackageManager();
-        LinearLayout llSupport = findViewById(R.id.llSupport);
-        llSupport.setVisibility(
-                License.isSupporter(this) || getIntentPro(this).resolveActivity(pm) == null
-                        ? View.GONE : View.VISIBLE);
-
+        
         boolean canNotify =
                 (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
                         (ContextCompat.checkSelfPermission(this,
@@ -752,6 +732,9 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
             boolean hint = prefs.getBoolean("hint_system", true);
             llSystem.setVisibility(!system && hint ? View.VISIBLE : View.GONE);
 
+        } else if ("theme_mode".equals(name)) {
+            Util.applyNightMode(ActivityMain.this);
+            recreate();
         } else if ("theme".equals(name) || "dark_theme".equals(name))
             recreate();
     }

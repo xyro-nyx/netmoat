@@ -243,14 +243,16 @@
             android:key="category_options"
             android:title="@string/setting_options">
             <ListPreference
-                android:defaultValue="teal"
+                android:entries="@array/themeModeNames"
+                android:entryValues="@array/themeModeValues"
+                android:key="theme_mode"
+                android:title="@string/setting_theme_mode" />
+            <ListPreference
+                android:defaultValue="material_you"
                 android:entries="@array/themeNames"
                 android:entryValues="@array/themeValues"
-                android:key="theme" />
-            <eu.faircode.netguard.SwitchPreference
-                android:defaultValue="false"
-                android:key="dark_theme"
-                android:title="@string/setting_dark" />
+                android:key="theme"
+                android:title="@string/setting_theme" />
             <eu.faircode.netguard.SwitchPreference
                 android:defaultValue="true"
                 android:key="install"
@@ -271,6 +273,14 @@
                 android:key="update_check"
                 android:summary="@string/summary_update"
                 android:title="@string/setting_update" />
+            <Preference
+                android:key="battery_optimization"
+                android:summary="@string/summary_battery_opt"
+                android:title="@string/setting_battery_opt" />
+            <Preference
+                android:key="autostart_settings"
+                android:summary="@string/summary_autostart"
+                android:title="@string/setting_autostart" />
         </PreferenceCategory>
     </PreferenceScreen>
 

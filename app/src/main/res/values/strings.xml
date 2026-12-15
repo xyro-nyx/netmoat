@@ -80,6 +80,11 @@
     <string name="setting_options">Options</string>
     <string name="setting_theme">Theme: %1$s</string>
     <string name="setting_dark">Use dark theme</string>
+    <string name="setting_theme_mode">Theme mode</string>
+    <string name="setting_battery_opt">Disable battery optimization</string>
+    <string name="summary_battery_opt">Allow NetGuard to run reliably in background (recommended for Always-On VPN)</string>
+    <string name="setting_autostart">Autostart / MIUI setup</string>
+    <string name="summary_autostart">Open device autostart or app settings to prevent the OEM from stopping the firewall</string>
     <string name="setting_install">Notify on new install</string>
     <string name="setting_screen_on">Apply \'when screen on\' rules</string>
     <string name="setting_auto">Auto enable after %1$s minutes</string>
@@ -323,6 +328,12 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="plans_key_invalid">That key is not valid for NetMoat</string>
     <string name="plans_key_active">%1$s activated. Thank you!</string>
     <string name="plans_key_removed">License key removed</string>
+    <string name="plans_paypal_title">Buy %1$s on Ko-fi</string>
+    <string name="plans_paypal_body">Secure checkout on Ko-fi (PayPal or card). Choose the %1$s plan in the shop.\n\nAfter payment, tap "Email my Ko-fi order" below with the email you used on Ko-fi. Your license key will be emailed to you, usually within a day.</string>
+    <string name="plans_paypal_pay">Buy on Ko-fi</string>
+    <string name="plans_paypal_email">Email my Ko-fi order</string>
+    <string name="plans_paypal_subject">NetMoat %1$s - Ko-fi order</string>
+    <string name="plans_paypal_mailbody">Hello,\n\nI bought the NetMoat %1$s plan on Ko-fi.\n\nKo-fi order email: \n\nThank you.</string>
     <string name="plans_email_subject">NetMoat %1$s license</string>
     <string name="plans_email_body">Hello,\n\nI would like to buy the NetMoat %1$s plan. Please send me payment details and my license key.\n\nThank you.</string>
     <string name="plans_gpl">NetMoat is GPLv3 software: the complete source is at %1$s. Licenses are signed offline and checked on the device. No account, no server, no tracking.</string>
@@ -382,21 +393,39 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="title_pro_already">The pro features are already activated</string>
 
     <string-array name="themeNames">
-        <item>NetMoat emerald/amber</item>
-        <item>blue/orange</item>
-        <item>purple/red</item>
-        <item>amber/blue</item>
-        <item>orange/grey</item>
-        <item>green</item>
+        <item>Material You (dynamic)</item>
+        <item>Emerald / amber</item>
+        <item>Midnight (AMOLED)</item>
+        <item>Ocean</item>
+        <item>Blue / orange</item>
+        <item>Purple / red</item>
+        <item>Amber / blue</item>
+        <item>Orange / grey</item>
+        <item>Green</item>
     </string-array>
 
     <string-array name="themeValues" translatable="false">
+        <item>material_you</item>
         <item>teal</item>
+        <item>midnight</item>
+        <item>ocean</item>
         <item>blue</item>
         <item>purple</item>
         <item>amber</item>
         <item>orange</item>
         <item>green</item>
+    </string-array>
+
+    <string-array name="themeModeNames">
+        <item>System default</item>
+        <item>Light</item>
+        <item>Dark</item>
+    </string-array>
+
+    <string-array name="themeModeValues" translatable="false">
+        <item>system</item>
+        <item>light</item>
+        <item>dark</item>
     </string-array>
 
     <string-array name="logLevelNames" translatable="false">
@@ -405,6 +434,20 @@ Your internet traffic is not being sent to a remote VPN server.</string>
         <item>Info</item>
         <item>Warning</item>
         <item>Error</item>
+    </string-array>
+
+    <string-array name="darkModeNames" translatable="false">
+        <item>System</item>
+        <item>Light</item>
+        <item>Dark</item>
+        <item>Auto by battery</item>
+    </string-array>
+
+    <string-array name="darkModeValues" translatable="false">
+        <item>system</item>
+        <item>light</item>
+        <item>dark</item>
+        <item>auto_battery</item>
     </string-array>
 
     <string-array name="logLevelValues" translatable="false">
