@@ -200,8 +200,6 @@
     <string name="msg_vpn_cancelled">VPN कनेक्शन रद्द\nक्या आपने किसी अन्य VPN को हमेशा चलने पर कॉन्फ़िगर किया है?</string>
     <string name="msg_on">NetGuard के साथ अपने डिवाइस को बंद करने पर, आपके डिवाइस के शुरू होने के साथ NetGuard स्वचालित रूप से शुरू होगा।</string>
     <string name="msg_unavailable">यह सुविधा इस एंड्रॉइड संस्करण पर उपलब्ध नहीं है</string>
-    <string name="msg_always_on">अन्य VPN हमेशा चालू रहने लिए निर्धारित हैं</string>
-    <string name="msg_always_on_lockdown">फ़िल्टरिंग मोड में NetGuard का उपयोग करने के लिए Android VPN सेटिंग्स में \"VPN के बिना ब्लॉक कनेक्शन\" को बंद करें</string>
     <string name="msg_private_dns">फ़िल्टरिंग मोड में नेटगार्ड का उपयोग करने के लिए Android नेटवर्क सेटिंग्स में \"प्राइवेट DNS\" बंद करें</string>
     <string name="title_lockdown_enabled">आवागमन बंद है</string>
     <string name="title_unmetered_allowed">Unmetered यातायात की अनुमति है</string>

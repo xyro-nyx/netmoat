@@ -56,6 +56,9 @@
         android:checkable="true"
         android:title="@string/menu_foreground"/>
     <item
+        android:id="@+id/menu_cooldown"
+        android:title="@string/screen_cooldown"/>
+    <item
         android:id="@+id/menu_malware"
         android:checkable="true"
         android:title="@string/setting_malware"/>

@@ -211,8 +211,6 @@ Il tuo traffico internet non è inviato a un server VPN remoto.</string>
     <string name="msg_vpn_cancelled">Connessione VPN annullata\nHai configurato un\'altra VPN affinché resti sempre attiva?</string>
     <string name="msg_on">Spegnere il tuo dispositivo con NetGuard abilitato, lo avvierà automaticamente all\'avvio del tuo dispositivo</string>
     <string name="msg_unavailable">Questa funzionalità non è disponibile su questa versione di Android</string>
-    <string name="msg_always_on">Un\'altra VPN è impostata come Sempre Attiva</string>
-    <string name="msg_always_on_lockdown">Disattiva \"Blocca le connessioni senza VPN\" nelle impostazioni della VPN di Android per usare NetGuard in modalità filtraggio</string>
     <string name="msg_private_dns">Disattiva \"DNS Privato\" nelle impostazioni di rete di Android per usare NetGuard in modalità filtraggio</string>
     <string name="title_lockdown_enabled">Il traffico è limitato</string>
     <string name="title_unmetered_allowed">Il traffico non a consumo è consentito</string>

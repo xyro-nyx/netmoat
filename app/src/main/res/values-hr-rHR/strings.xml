@@ -208,8 +208,6 @@
     <string name="msg_vpn_cancelled">VPN veza je prekinuta\nJeste li konfigurirali da je VPN uvijek aktivan VPN?</string>
     <string name="msg_on">Ako isključite uređaj s omogućenom značajkom NetGuard, automatski će se pokrenuti kada ponovno uključite uređaj</string>
     <string name="msg_unavailable">Ova značajka nije dostupna na ovoj verziji Androida</string>
-    <string name="msg_always_on">Drugi VPN definiran je kao stalni VPN</string>
-    <string name="msg_always_on_lockdown">Isključi \"Blokiraj veze bez VPN-a\" u postavkama VPN-a Android uređaja da biste koristili NetGuard u načinu filtriranja</string>
     <string name="msg_private_dns">Isključite \"Privatni DNS\" u mrežnim postavkama Android uređaja mreže da biste koristili NetGuard u načinu filtriranja</string>
     <string name="title_lockdown_enabled">Promet je zaključan</string>
     <string name="title_unmetered_allowed">Neograničeni promet je dopušten</string>

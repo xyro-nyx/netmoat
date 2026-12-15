@@ -203,8 +203,6 @@ Je internetverkeer wordt niet naar een externe VPN-server gestuurd.</string>
     <string name="msg_vpn_cancelled">VPN-verbinding geannuleerd \nHeb je een andere VPN geconfigureerd als een always-on VPN?</string>
     <string name="msg_on">Als je het apparaat uitschakelt terwijl NetGuard is ingeschakeld, wordt NetGuard automatisch gestart bij het opstarten van je apparaat</string>
     <string name="msg_unavailable">Deze functie is niet beschikbaar op deze Android-versie</string>
-    <string name="msg_always_on">Een andere VPN is ingesteld als een always-on VPN</string>
-    <string name="msg_always_on_lockdown">Schakel \"Verbindingen zonder VPN blokkeren\" uit in de Android VPN-instellingen om NetGuard in filtermodus te gebruiken</string>
     <string name="msg_private_dns">Schakel \"Private DNS\" uit in de Android-netwerkinstellingen om NetGuard in filtermodus te gebruiken</string>
     <string name="title_lockdown_enabled">Dataverkeer is vergrendeld</string>
     <string name="title_unmetered_allowed">Ongelimiteerde verkeer is toegestaan</string>

@@ -82,7 +82,7 @@
     <string name="setting_dark">Use dark theme</string>
     <string name="setting_theme_mode">Theme mode</string>
     <string name="setting_battery_opt">Disable battery optimization</string>
-    <string name="summary_battery_opt">Allow NetGuard to run reliably in background (recommended for Always-On VPN)</string>
+    <string name="summary_battery_opt">Allow NetGuard to run reliably in background (recommended for protection after reboot and with the screen off)</string>
     <string name="setting_autostart">Autostart / MIUI setup</string>
     <string name="summary_autostart">Open device autostart or app settings to prevent the OEM from stopping the firewall</string>
     <string name="setting_install">Notify on new install</string>
@@ -245,11 +245,9 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="msg_push">Incoming (push) messages are mostly handled by the system component Play services, which is allowed internet access by default</string>
     <string name="msg_system">Managing all (system) apps can be enabled in the settings</string>
     <string name="msg_issue">Please describe the problem and indicate the time of the problem:</string>
-    <string name="msg_vpn_cancelled">VPN connection cancelled\nDid you configure another VPN to be an always-on VPN?</string>
+    <string name="msg_vpn_cancelled">VPN connection cancelled\nAnother VPN app may be active - check your VPN settings and try again.</string>
     <string name="msg_on">Powering down your device with NetMoat enabled, will automatically start NetMoat on powering up your device</string>
     <string name="msg_unavailable">This feature is not available on this Android version</string>
-    <string name="msg_always_on">Another VPN is set as Always-on VPN</string>
-    <string name="msg_always_on_lockdown">Turn off "Block connections without VPN" in Android VPN settings to use NetMoat in filtering mode</string>
     <string name="msg_private_dns">Turn off "Private DNS" in Android network settings to use NetMoat in filtering mode</string>
 
     <string name="title_lockdown_enabled">Traffic is locked down</string>
@@ -342,7 +340,7 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string-array name="plans_free_features">
         <item>Foreground-app firewall and per-app rules</item>
         <item>Local DNS filtering and ad blocking</item>
-        <item>Always-on VPN, lockdown and boot restart</item>
+        <item>Boot restart and thermal cooldown</item>
         <item>7-day usage history</item>
         <item>No ads, no tracking</item>
     </string-array>
@@ -700,7 +698,7 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="smartdns_switch_now">Switch now (re-benchmark)</string>
     <string name="smartdns_captive_fallback">Fall back to carrier DNS in captive portal</string>
     <string name="smartdns_mode_changed">Smart DNS mode: %1$s</string>
-    <string name="privdns_banner_text">Android Private DNS is ON. With Always-On VPN + "Block connections without VPN" this can stall or leak DNS. Set Private DNS to Off for reliable filtering.</string>
+    <string name="privdns_banner_text">Android Private DNS is ON. This can interfere with filtering. Set Private DNS to Off for reliable filtering.</string>
     <string name="privdns_banner_button">Open network settings</string>
     <string name="dns_benchmark_all">Benchmark all DNS</string>
     <string name="dns_benchmark_running">Benchmarking…</string>
@@ -782,19 +780,7 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="keepalive_allow">Allow</string>
     <string name="keepalive_later">Later</string>
 
-    <!-- Always-on VPN / lockdown / boot -->
-    <string name="ao_title">Always-on VPN &amp; lockdown</string>
-    <string name="ao_summary">System state: %1$s &#183; Block connections without VPN: %2$s</string>
-    <string name="ao_enabled">this app is the always-on VPN</string>
-    <string name="ao_disabled">not configured</string>
-    <string name="ao_other">another VPN is always-on</string>
-    <string name="ao_on">on</string>
-    <string name="ao_off">off</string>
-    <string name="ao_settings">Open Android VPN settings</string>
-    <string name="ao_settings_unavailable">VPN settings are not available on this device</string>
-    <string name="ao_note">Set NetMoat as Always-on VPN to keep the tunnel through Wi-Fi/mobile handovers, idle states and reboots. With &quot;Block connections without VPN&quot; enabled, all traffic is routed into the tunnel and filtered per app internally, without application exclusions.</string>
-    <string name="ao_filter_enabled">Lockdown detected: traffic is now filtered inside the tunnel</string>
-    <string name="ao_lockdown_unsupported">&quot;Block connections without VPN&quot; is enabled, but this build cannot inspect packets on this device, so per-app filtering cannot work in lockdown. Open Android VPN settings and turn &quot;Block connections without VPN&quot; off.</string>
+    <!-- MIUI / boot autostart -->
     <string name="ao_miui_title">Enable Autostart on MIUI/HyperOS</string>
     <string name="ao_miui_text">Allow NetMoat to start automatically so protection survives a reboot. Tap to open Autostart settings and enable both Autostart and &quot;No restrictions&quot;.</string>
     <string name="screen_cooldown">Thermal cooldown</string>

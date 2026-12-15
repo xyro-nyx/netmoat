@@ -43,7 +43,6 @@ public class ActivityNetwork extends AppCompatActivity {
     private LinearLayout content;
     private TextView tvStatus;
     private TextView tvUsage;
-    private TextView tvAlwaysOn;
 
     private SharedPreferences prefs;
 
@@ -69,32 +68,9 @@ public class ActivityNetwork extends AppCompatActivity {
         return true;
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (tvAlwaysOn != null)
-            tvAlwaysOn.setText(AlwaysOnVpn.describe(this));
-    }
-
     private void build() {
         content.removeAllViews();
         prefs = PreferenceManager.getDefaultSharedPreferences(this);
-
-        addText(getString(R.string.ao_title), false).setTextAppearance(
-                this, android.R.style.TextAppearance_Medium);
-        tvAlwaysOn = addText(AlwaysOnVpn.describe(this), true);
-        addButton(getString(R.string.ao_settings), v -> {
-            try {
-                startActivity(AlwaysOnVpn.getSettingsIntent());
-            } catch (Throwable ex) {
-                Toast.makeText(this, R.string.ao_settings_unavailable, Toast.LENGTH_LONG).show();
-            }
-        });
-        if (AlwaysOnVpn.needsLockdownPrompt(this))
-            addText(getString(R.string.ao_lockdown_unsupported), true);
-        else
-            addText(getString(R.string.ao_note), true);
-        addSpace();
 
         tvStatus = addText("", false);
         tvStatus.setTextAppearance(this, android.R.style.TextAppearance_Medium);

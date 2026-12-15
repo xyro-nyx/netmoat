@@ -200,8 +200,6 @@
     <string name="msg_vpn_cancelled">Đã hủy kết nối VPN \nBạn đã đặt cấu hình VPN thành luôn bật chưa?</string>
     <string name="msg_on">NetGuard sẽ tự động khởi động khi bật nguồn thiết bị</string>
     <string name="msg_unavailable">Tính năng này không được cung cấp trong phiên bản này.</string>
-    <string name="msg_always_on">Một VPN khác đã được bật, vui lòng tắt đi</string>
-    <string name="msg_always_on_lockdown">Tắt \"Chặn các kết nối mà không cần VPN\" trong cài đặt Android VPN sử dụng NetGuard của chế độ lọc</string>
     <string name="msg_private_dns">Tắt \"DNS riêng\" trong cài đặt mạng Android để sử dụng NetGuard ở chế độ lọc</string>
     <string name="title_lockdown_enabled">Lưu lượng bị khóa</string>
     <string name="title_unmetered_allowed">Lưu lượng truy cập không trả phí được cho phép</string>

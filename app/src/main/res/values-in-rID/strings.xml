@@ -204,8 +204,6 @@ Lalu lintas internet Anda tidak akan dikirim ke server VPN eksternal.</string>
     <string name="msg_vpn_cancelled">Koneksi VPN dibatalkan\nApakah Anda mengonfigurasi VPN lain untuk tetap nyala?</string>
     <string name="msg_on">Mematikan perangkat Anda dengan NetGuard aktif, akan secara otomatis memulai NetGuard saat menyalakan perangkat Anda</string>
     <string name="msg_unavailable">Fitur ini tidak tersedia pada versi Android ini</string>
-    <string name="msg_always_on">VPN lain diatur untuk tetap nyala</string>
-    <string name="msg_always_on_lockdown">Nonaktifkan \"Blokir koneksi tanpa VPN\" di pengaturan VPN Android untuk menggunakan NetGuard dalam mode penyaringan</string>
     <string name="msg_private_dns">Nonaktifkan \"DNS Pribadi\" di pengaturan jaringan Android untuk menggunakan NetGuard dalam mode penyaringan</string>
     <string name="title_lockdown_enabled">Lalu lintas dikunci</string>
     <string name="title_unmetered_allowed">Lalu lintas tak terukur diizinkan</string>

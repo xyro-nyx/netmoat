@@ -68,7 +68,7 @@ public class ApplicationEx extends Application {
         // Before the first unlock the credential protected preferences are not
         // available yet; the boot receiver only records the boot in device
         // protected storage and the watchdog is scheduled after unlock.
-        if (AlwaysOnVpn.isUserUnlocked(this))
+        if (Util.isUserUnlocked(this))
             Keepalive.ensure(this);
 
         mPrevHandler = Thread.getDefaultUncaughtExceptionHandler();

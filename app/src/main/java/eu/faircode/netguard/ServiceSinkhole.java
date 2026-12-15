@@ -285,7 +285,6 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
     private static final int NOTIFY_ENFORCING = 1;
     private static final int NOTIFY_WAITING = 2;
     private static final int NOTIFY_DISABLED = 3;
-    private static final int NOTIFY_LOCKDOWN = 4;
     private static final int NOTIFY_AUTOSTART = 5;
     private static final int NOTIFY_ERROR = 6;
     private static final int NOTIFY_TRAFFIC = 7;
@@ -475,24 +474,6 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
                 return;
             }
 
-            // Always-on VPN / lockdown compatibility.
-            // In lockdown mode Android rejects per-app exclusions, so switch to
-            // a full tunnel filtered internally by UID before building.
-            if (cmd == Command.start || cmd == Command.reload) {
-                boolean lockdown = AlwaysOnVpn.isLockdown(ServiceSinkhole.this);
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
-                    try {
-                        // Authoritative for this VPN instance
-                        lockdown = lockdown || isLockdownEnabled();
-                    } catch (Throwable ex) {
-                        Log.w(TAG, "Lockdown state " + ex);
-                    }
-                if (lockdown) {
-                    Log.i(TAG, "Lockdown mode active");
-                    AlwaysOnVpn.apply(ServiceSinkhole.this, prefs, true);
-                }
-            }
-
             // Optionally listen for interactive state changes
             if (prefs.getBoolean("screen_on", true)) {
                 if (!registeredInteractiveState) {
@@ -598,16 +579,6 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
                         Log.e(TAG, "Unknown command=" + cmd);
                 }
 
-                if (cmd == Command.start || cmd == Command.reload) {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                        boolean filter = prefs.getBoolean("filter", false);
-                        if (isLockdownEnabled() && !(filter && Util.canFilter(ServiceSinkhole.this)))
-                            showLockdownNotification();
-                        else
-                            removeLockdownNotification();
-                    }
-                }
-
                 if (cmd == Command.start || cmd == Command.reload || cmd == Command.stop) {
                     // Update main view
                     Intent ruleset = new Intent(ActivityMain.ACTION_RULES_CHANGED);
@@ -697,7 +668,6 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
                 removeWarningNotifications();
                 updateEnforcingNotification(listAllowed.size(), listRule.size());
                 Keepalive.ensure(ServiceSinkhole.this);
-                AlwaysOnVpn.saveState(ServiceSinkhole.this);
             }
         }
 
@@ -809,7 +779,6 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
 
         private void stop(boolean temporary) {
             Keepalive.release();
-            AlwaysOnVpn.saveState(ServiceSinkhole.this);
             if (vpn != null) {
                 stopNative(vpn);
                 stopVPN(vpn);
@@ -4373,32 +4342,9 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
         Log.i(TAG, "Revoke");
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
-        boolean alwaysOn = AlwaysOnVpn.isAlwaysOn(this);
-        boolean lockdown = false;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
-            try {
-                lockdown = isLockdownEnabled();
-            } catch (Throwable ignored) {
-            }
-
-        if ((alwaysOn || lockdown) && prefs.getBoolean("enabled", false)) {
-            // The system revoked the tunnel (handover, reboot, VPN settings).
-            // Always-on VPN is restarted by Android; keep the firewall enabled
-            // and add a fast local retry as well.
-            Log.i(TAG, "Revoke in always-on/lockdown: rebuilding the tunnel");
-            // The file descriptor of the revoked tunnel is dead. Tear the
-            // native side down without leaving the foreground state, then
-            // rebuild immediately. A delayed alarm stays as a second chance.
-            stop("revoke", this, true);
-            start("revoke", this);
-            Keepalive.scheduleRestart(this, 15000);
-            super.onRevoke();
-            return;
-        }
 
         // Disable firewall (will result in stop command)
         prefs.edit().putBoolean("enabled", false).apply();
-        AlwaysOnVpn.saveState(this);
 
         // Feedback
         showDisabledNotification();
@@ -4665,37 +4611,6 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
 
         if (Util.canNotify(this))
             NotificationManagerCompat.from(this).notify(NOTIFY_DISABLED, notification.build());
-    }
-
-    private void showLockdownNotification() {
-        Intent intent = new Intent(Settings.ACTION_VPN_SETTINGS);
-        PendingIntent pi = PendingIntentCompat.getActivity(this, NOTIFY_LOCKDOWN, intent, PendingIntent.FLAG_UPDATE_CURRENT);
-
-        TypedValue tv = new TypedValue();
-        getTheme().resolveAttribute(R.attr.colorOff, tv, true);
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "notify");
-        builder.setSmallIcon(R.drawable.ic_error_white_24dp)
-                .setContentTitle(getString(R.string.app_name))
-                .setContentText(getString(R.string.msg_always_on_lockdown))
-                .setContentIntent(pi)
-                .setPriority(NotificationCompat.PRIORITY_HIGH)
-                .setColor(tv.data)
-                .setOngoing(false)
-                .setAutoCancel(true);
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-            builder.setCategory(NotificationCompat.CATEGORY_STATUS)
-                    .setVisibility(NotificationCompat.VISIBILITY_SECRET);
-
-        NotificationCompat.BigTextStyle notification = new NotificationCompat.BigTextStyle(builder);
-        notification.bigText(getString(R.string.msg_always_on_lockdown));
-
-        if (Util.canNotify(this))
-            NotificationManagerCompat.from(this).notify(NOTIFY_LOCKDOWN, notification.build());
-    }
-
-    private void removeLockdownNotification() {
-        NotificationManagerCompat.from(this).cancel(NOTIFY_LOCKDOWN);
     }
 
     private void showAutoStartNotification() {

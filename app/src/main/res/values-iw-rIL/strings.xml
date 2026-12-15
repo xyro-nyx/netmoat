@@ -203,8 +203,6 @@
     <string name="msg_vpn_cancelled">חיבור VPN בוטל, האם הגדרת חיבור VPN נוסף אחר שיפעל תמיד?</string>
     <string name="msg_on">כיבוי המכשיר שלך כאשר NetGuard פעיל, יפעיל את NetGuard אוטומטית בהדלקת המכשיר</string>
     <string name="msg_unavailable">תכונה זו אינו זמינה בגרסת האנדרואיד הנוכחית</string>
-    <string name="msg_always_on">חיבור VPN אחר מוגדר כ\'VPN מופעל תמיד\'</string>
-    <string name="msg_always_on_lockdown">בכדי להשתמש בNetGuard במצב סינון אליך לבטל את ההגדרה, חסום חיבור ללא VPN הנמצא בהגדרות VPN של אנדרואיד</string>
     <string name="msg_private_dns">בכדי להשתמש בNetGuard במצב סינון אליך לבטל את ההגדרה, DNS פרטי בהגדרות הרשת של אנדרואיד</string>
     <string name="title_lockdown_enabled">תעבורה נעולה</string>
     <string name="title_unmetered_allowed">תעבורה חופשית מאופשרת</string>

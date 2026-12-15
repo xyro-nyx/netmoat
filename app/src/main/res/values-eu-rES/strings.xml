@@ -204,8 +204,6 @@ Zure internet trafikoa ez da kanpo VPN zerbitzari batera bidaltzen.</string>
     <string name="msg_vpn_cancelled">VPN konexioa ezeztatuta\nBeste VPN bat ezarri duzu beti gaituta dagoen VPN gisa?</string>
     <string name="msg_on">NetGuard gaituta dagoela gailua itzaltzen baduzu, NetGuard automatikoki abiatuko da gailua berriro piztean</string>
     <string name="msg_unavailable">Ezaugarri hau ez dago eskuragarri Android bertsio honetan</string>
-    <string name="msg_always_on">Beste VPN bat ezarri da beti gaituta dagoen VPN gisa</string>
-    <string name="msg_always_on_lockdown">Itzali \'Blokeatu VPN gabeko konexioak\' Android VPN ezarpenetan NetGuard iragazte moduan erabiltzeko</string>
     <string name="msg_private_dns">Itzali \'DNS pribatua\' Android sare ezarpenetan NetGuard iragazte moduan erabiltzeko</string>
     <string name="title_lockdown_enabled">Trafikoa blokeatuta dago</string>
     <string name="title_unmetered_allowed">Neurtu gabeko trafikoa onartzen da</string>

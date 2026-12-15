@@ -205,8 +205,6 @@ Váš internetový provoz není odesílán žádnému vzdálenému VPN serveru.<
     <string name="msg_vpn_cancelled">VPN spojení ukončeno\nNenastavili jste jinou VPN jako trvalou síť VPN?</string>
     <string name="msg_on">Při vypnutí zařízení s povoleným NetGuardem bude NetGuard při zapnutí automaticky spuštěn</string>
     <string name="msg_unavailable">Tato funkce není na této verzi Androidu k dispozici</string>
-    <string name="msg_always_on">Jiná VPN je nastavena jako Trvalá síť VPN</string>
-    <string name="msg_always_on_lockdown">Vypněte \"Blokovat připojení bez VPN\" v Android VPN nastavení pro použití NetGuard filtrovacího režimu</string>
     <string name="msg_private_dns">Vypněte \"Soukromé DNS\" v nastavení sítě androidu pro použití NetGuardu v režimu filtrování</string>
     <string name="title_lockdown_enabled">Veškeré přenosy jsou blokovány</string>
     <string name="title_unmetered_allowed">Neomezené přenosy jsou povoleny</string>

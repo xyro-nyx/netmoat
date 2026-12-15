@@ -204,8 +204,6 @@ Din internettrafik skickas inte till en avlägsen VPN-server.</string>
     <string name="msg_vpn_cancelled">VPN-anslutning annulleras\nHar du konfigurerat en annan VPN för att vara en alltid-på VPN?</string>
     <string name="msg_on">Stänga av enheten med NetGuard aktiverat, startar automatiskt NetGuard när du startar enheten</string>
     <string name="msg_unavailable">Denna funktion är tillgänglig för denna Android-version</string>
-    <string name="msg_always_on">En annan VPN är inställd som alltid-på VPN</string>
-    <string name="msg_always_on_lockdown">Stäng av \"blockera anslutningar utan VPN\" i Android VPN-inställningar för att använda NetGuard i filtreringsläge</string>
     <string name="msg_private_dns">Stäng av \"Private DNS\" i Android-nätverksinställningar för att använda NetGuard i filtreringsläge</string>
     <string name="title_lockdown_enabled">Trafiken är låst</string>
     <string name="title_unmetered_allowed">Ouppmätt trafik är tillåten</string>

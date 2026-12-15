@@ -191,8 +191,6 @@
     <string name="msg_issue">لطفاً مشکل را شرح داده و به زمان مشکل نیز اشاره کنید:</string>
     <string name="msg_vpn_cancelled">اتصال VPN لغو شد\n آیا شما یک VPN دیگر را به عنوان همیشه-روشن پیکربندی کرده‌اید؟</string>
     <string name="msg_unavailable">این ویژگی در این نسخه اندروید در دسترس نیست</string>
-    <string name="msg_always_on">VPN دیگری به عنوان VPN همیشه-فعال تنظیم شده است</string>
-    <string name="msg_always_on_lockdown">\"اتصال اتصالات بدون VPN\" را در تنظیمات VPN اندروید خاموش کنید تا از NetGuard در حالت فیلتر استفاده کنید</string>
     <string name="msg_private_dns">\"DNS خصوصی\" را در تنظیمات شبکه اندروید خاموش کنید تا از NetGuard در حالت فیلتر استفاده کنید</string>
     <string name="title_lockdown_enabled">ترافیک قفل شد</string>
     <string name="title_unmetered_allowed">ترافیکِ اندازه‌گیری نشده مجاز شد</string>

@@ -204,8 +204,6 @@
     <string name="msg_vpn_cancelled">ВПН веза је отказана\nДа ли сте подесили други ВПН који је стално активан?</string>
     <string name="msg_on">Искљичивањем уређаја док је Нетгард активан, обезбеђујете да се Нетгард покрене и при паљењу уређаја</string>
     <string name="msg_unavailable">Ова могућност није доступна на овој верзији Андроида</string>
-    <string name="msg_always_on">Други ВПН је постављен као увек активан ВПН</string>
-    <string name="msg_always_on_lockdown">Искључите „Блокирај везе без ВПН“ у Андроид подешавањима да бисте користили режим филтрирања</string>
     <string name="msg_private_dns">Искључите „Лични ДНС“ у мрежним подешавањима да бисте користили режим филтрирања</string>
     <string name="title_lockdown_enabled">Саобраћај је онемогућен</string>
     <string name="title_unmetered_allowed">Немерени саобраћај је дозвољен</string>

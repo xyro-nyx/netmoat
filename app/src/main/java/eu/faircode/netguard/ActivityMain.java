@@ -39,7 +39,6 @@ import android.provider.Settings;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
-import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ImageSpan;
 import android.text.style.UnderlineSpan;
@@ -198,39 +197,7 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
                 Log.i(TAG, "Switch=" + isChecked);
                 prefs.edit().putBoolean("enabled", isChecked).apply();
 
-                AlwaysOnVpn.saveState(ActivityMain.this);
                 if (isChecked) {
-                    try {
-                        String alwaysOn = Settings.Secure.getString(getContentResolver(), "always_on_vpn_app");
-                        Log.i(TAG, "Always-on=" + alwaysOn);
-                        if (!TextUtils.isEmpty(alwaysOn))
-                            if (getPackageName().equals(alwaysOn)) {
-                                // Lockdown is handled internally with a full tunnel.
-                                // Only when packets cannot be filtered is the user asked
-                                // to turn "Block connections without VPN" off.
-                                if (AlwaysOnVpn.isLockdown(ActivityMain.this) &&
-                                        !AlwaysOnVpn.canRunLockdown(ActivityMain.this)) {
-                                    prefs.edit().putBoolean("enabled", false).apply();
-                                    swEnabled.setChecked(false);
-                                    showLockdownDialog();
-                                    return;
-                                }
-                                if (AlwaysOnVpn.isLockdown(ActivityMain.this) &&
-                                        !prefs.getBoolean("filter", false)) {
-                                    Log.i(TAG, "Lockdown: switching to internal filtering");
-                                    prefs.edit().putBoolean("filter", true).apply();
-                                    Toast.makeText(ActivityMain.this,
-                                            R.string.ao_filter_enabled, Toast.LENGTH_LONG).show();
-                                }
-                            } else {
-                                swEnabled.setChecked(false);
-                                Toast.makeText(ActivityMain.this, R.string.msg_always_on, Toast.LENGTH_LONG).show();
-                                return;
-                            }
-                    } catch (Throwable ex) {
-                        Log.e(TAG, ex.toString() + "\n" + Log.getStackTraceString(ex));
-                    }
-
                     boolean filter = prefs.getBoolean("filter", false);
                     if (filter && Util.isPrivateDns(ActivityMain.this))
                         Toast.makeText(ActivityMain.this, R.string.msg_private_dns, Toast.LENGTH_LONG).show();
@@ -529,21 +496,6 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
         }
 
         maybePromptKeepalive();
-    }
-
-    private void showLockdownDialog() {
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.ao_title)
-                .setMessage(R.string.ao_lockdown_unsupported)
-                .setPositiveButton(R.string.ao_settings, (dialog, which) -> {
-                    try {
-                        startActivity(AlwaysOnVpn.getSettingsIntent());
-                    } catch (Throwable ex) {
-                        Log.e(TAG, ex.toString() + "\n" + Log.getStackTraceString(ex));
-                    }
-                })
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
     }
 
     private void maybePromptKeepalive() {
@@ -958,6 +910,11 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
 
             case R.id.menu_foreground:
                 menu_foreground(item);
+                return true;
+
+            case R.id.menu_cooldown:
+                startActivity(new Intent(this, ActivitySettings.class)
+                        .putExtra(ActivitySettings.EXTRA_SCREEN, "screen_cooldown"));
                 return true;
 
             case R.id.menu_panic:

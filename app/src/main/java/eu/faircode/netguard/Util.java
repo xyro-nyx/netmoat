@@ -43,6 +43,7 @@ import android.net.NetworkInfo;
 import android.net.Uri;
 import android.net.wifi.WifiManager;
 import android.os.Build;
+import android.os.UserManager;
 import android.os.Bundle;
 import android.os.PowerManager;
 import android.provider.Settings;
@@ -977,5 +978,19 @@ public class Util {
         }
 
         return sb;
+    }
+
+    /**
+     * True after the first unlock (always true before Android 7).
+     */
+    public static boolean isUserUnlocked(Context context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N)
+            return true;
+        try {
+            UserManager um = (UserManager) context.getSystemService(Context.USER_SERVICE);
+            return (um == null || um.isUserUnlocked());
+        } catch (Throwable ex) {
+            return false;
+        }
     }
 }

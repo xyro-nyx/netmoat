@@ -53,13 +53,8 @@ public class ReceiverAutostart extends BroadcastReceiver {
                 // BOOT_COMPLETED/USER_UNLOCKED arrives milliseconds later.
                 if (!isUserUnlocked(context)) {
                     Log.i(TAG, "Locked boot: deferring start until unlock");
-                    AlwaysOnVpn.markBootPending(context);
                     return;
                 }
-
-                // Re-apply the last always-on configuration when preferences were
-                // lost (reinstall/restore), without overwriting newer values.
-                AlwaysOnVpn.restoreState(context);
 
                 // Upgrade settings
                 upgrade(true, context);
@@ -76,9 +71,6 @@ public class ReceiverAutostart extends BroadcastReceiver {
                 } else if (prefs.getBoolean("show_stats", false))
                     ServiceSinkhole.run("receiver", context);
 
-                AlwaysOnVpn.clearBootPending(context);
-                AlwaysOnVpn.saveState(context);
-
                 if (Util.isInteractive(context))
                     ServiceSinkhole.reloadStats("receiver", context);
             } catch (Throwable ex) {
@@ -87,7 +79,7 @@ public class ReceiverAutostart extends BroadcastReceiver {
     }
 
     private static boolean isUserUnlocked(Context context) {
-        return AlwaysOnVpn.isUserUnlocked(context);
+        return Util.isUserUnlocked(context);
     }
 
     public static void upgrade(boolean initialized, Context context) {

@@ -202,8 +202,6 @@
     <string name="msg_vpn_cancelled">VPN-yhteys on peruttu\n Oletko asettanut toisen VPN-yhteyden aina käytössä olevaksi?</string>
     <string name="msg_on">Laitteen sammuttaminen, kun NetGuard on käytössä, käynnistää NetGuardin automaattisesti laitteen käynnistyksen yhteydessä</string>
     <string name="msg_unavailable">Tämä ominaisuus ei ole saatavilla tässä Android-versiossa</string>
-    <string name="msg_always_on">Toinen VPN on asetettu aina käytössä olevaksi</string>
-    <string name="msg_always_on_lockdown">Kytke Androidin VPN-asetuksissa pois \"Estä yhteydet, jotka eivät käytä VPN:ää\" käyttääksesi NetGuardin suodatustilaa</string>
     <string name="msg_private_dns">Kytke pois \"Yksityinen DNS\" Androidin verkkoasetuksissa käyttääksesi NetGuardin suodatustilaa</string>
     <string name="title_lockdown_enabled">Liikenne on lukittu</string>
     <string name="title_unmetered_allowed">Liikenne, joka ei ole käytön mukaan laskutettava, on sallittu</string>

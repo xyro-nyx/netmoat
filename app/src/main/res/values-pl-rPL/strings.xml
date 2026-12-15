@@ -202,8 +202,6 @@
     <string name="msg_vpn_cancelled">Połączenie do sieci VPN anulowane\n Czy ustawiłeś inne połączenie VPN, w trybie zawsze włączone?</string>
     <string name="msg_on">Wyłączenie urządzenia z już uruchomioną aplikacją, spowoduje automatyczne uruchomienie aplikacji NetGuard po włączeniu urządzenia</string>
     <string name="msg_unavailable">Ta funkcja nie jest dostępna w tej wersji</string>
-    <string name="msg_always_on">Inny usługa VPN jest ustawiona jako \"Włączony zawsze\" </string>
-    <string name="msg_always_on_lockdown">Wyłącz „Blokuj połączenie bez VPN” w ustawieniach VPN systemu Android, aby korzystać z trybu filtrowania NetGuard</string>
     <string name="msg_private_dns">Wyłącz „Prywatny DNS” w ustawieniach sieci Androida, aby używać NetGuard w trybie filtrowania</string>
     <string name="title_lockdown_enabled">Ruch sieciowy zablokowany</string>
     <string name="title_unmetered_allowed">Połączenia nietaryfowe są dozwolone</string>

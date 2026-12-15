@@ -204,8 +204,6 @@ Jūsų interneto duomenų srautas nėra siunčiamas į jokį nuotolinį VPN serv
     <string name="msg_vpn_cancelled">VPN ryšys atšauktas\nGal kita VPN programa nustatyta būti visada įjungta VPN?</string>
     <string name="msg_on">Išjungus įrenginį esant aktyviai NetGuard, kitą kartą įjungus įrenginį automatiškai bus paleista NetGuard</string>
     <string name="msg_unavailable">Ši Android versija nepalaiko šios funkcijos</string>
-    <string name="msg_always_on">Kita VPN programa nustatyta kaip „Visada įjungtas VPN“</string>
-    <string name="msg_always_on_lockdown">Norint naudoti NetGuard filtravimo režimą išjunkite „Blokuoti ryšius be VPN“ Android VPN nustatymuose</string>
     <string name="msg_private_dns">Norint naudoti NetGuard filtravimo režimą išjunkite „Privatus DNS“ Android tinklo nustatymuose</string>
     <string name="title_lockdown_enabled">Duomenų srautas yra blokuojamas</string>
     <string name="title_unmetered_allowed">Nestebimas duomenų srautas yra leidžiamas</string>

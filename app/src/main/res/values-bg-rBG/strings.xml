@@ -204,8 +204,6 @@
     <string name="msg_vpn_cancelled">VPN връзката е отменена\nКонфигурирали ли сте друга VPN услуга като \"Винаги включена VPN услуга\"?</string>
     <string name="msg_on">Ако изключите устройството докато NetGuard е включен, когато го включите NetGuard автоматично ще стартира</string>
     <string name="msg_unavailable">Тази възможност не се поддържа от това издание на Андроид</string>
-    <string name="msg_always_on">Друга VPN услуга е настроена като \"Винаги включена VPN услуга\"</string>
-    <string name="msg_always_on_lockdown">Изключете \"Блокиране на връзки без VPN\" в настройките на Android VPN, за да използвате NetGuard в режим на филтриране</string>
     <string name="msg_private_dns">Изключете \"Private DNS\" в мрежовите настройки на Android, за да използвате NetGuard в режим на филтриране</string>
     <string name="title_lockdown_enabled">Трафикът е заключен</string>
     <string name="title_unmetered_allowed">Неограниченият трафик е разрешен</string>

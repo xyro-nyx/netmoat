@@ -204,8 +204,6 @@ Tava interneta datu plūsma netiks sūtīta uz kādu ārējo VPN serveri.</strin
     <string name="msg_vpn_cancelled">VPN savienojums atcelts\nVai vēlies iestatīt vēl vienu VPN, kas vienmēr būs ieslēgts?</string>
     <string name="msg_on">Izslēdzot savu ierīci ar iespējotu NetGuard, nākamajā ierīces startēšanas reizē NetGuard tiks palaists automātiski</string>
     <string name="msg_unavailable">Šī funkcija nav pieejama šai Android versijai</string>
-    <string name="msg_always_on">Vēl viens VPN ir iestatīts kā \"Vienmēr ieslēgts VPN\"</string>
-    <string name="msg_always_on_lockdown">Lai lietotu NetGuard filtrēšanas režīmā, Android VPN iestatījumos izslēdz iestatījumu \"Bloķēt savienojumus bez VPN\"</string>
     <string name="msg_private_dns">Lai lietotu NetGuard filtrēšanas režīmā, Android VPN iestatījumos izslēdz iestatījumu \"Privātais DNS\"</string>
     <string name="title_lockdown_enabled">Dataplūsma ir slēgta</string>
     <string name="title_unmetered_allowed">Nemērītā datu plūsma ir atļauta</string>

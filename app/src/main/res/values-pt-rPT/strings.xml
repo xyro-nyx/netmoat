@@ -208,8 +208,6 @@
     <string name="msg_vpn_cancelled">Ligação VPN cancelada\nConfigurou outra VPN para estar sempre ligada?</string>
     <string name="msg_on">Ao desligar o seu dispositivo com o NetGuard ativado, este será iniciado automaticamente ao ligar o dispositivo</string>
     <string name="msg_unavailable">Este recurso não está disponível nesta versão do Android</string>
-    <string name="msg_always_on">Outra VPN está definida como VPN sempre ligada</string>
-    <string name="msg_always_on_lockdown">Desligar \"Bloquear conexões sem VPN\" nas configurações de VPN do Android para utilizar o modo de filtragem do NetGuard</string>
     <string name="msg_private_dns">Desligar \"VPN Privada\" nas configurações de rede do Android para utilizar o modo de filtragem do NetGuard</string>
     <string name="title_lockdown_enabled">Tráfego está bloqueado</string>
     <string name="title_unmetered_allowed">Tráfego ilimitado é permitido</string>

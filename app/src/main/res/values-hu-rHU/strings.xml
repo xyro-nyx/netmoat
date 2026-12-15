@@ -202,8 +202,6 @@ Az internetes forgalom nem érkezik meg a távoli VPN kiszolgálóhoz.</string>
     <string name="msg_vpn_cancelled">VPN kapcsolat megszüntetve\nBeállít másik VPN kapcsolatot, hogy állandó legyen a VPN?</string>
     <string name="msg_on">A készülék kikapcsolásakor a NetGuard engedélyezve van, akkor automatikusan elindul a NetGuard a készülék bekapcsolásakor</string>
     <string name="msg_unavailable">Ez a funkció nem érhető el ezen az Android verzión</string>
-    <string name="msg_always_on">Másik VPN beállítása állandóra</string>
-    <string name="msg_always_on_lockdown">Kapcsold ki a \"A VPN nélküli kapcsolatok blokkolása\"-t az Android VPN beállításaiban hogy a NetGuard-ot használhasd szűrés módban</string>
     <string name="msg_private_dns">Kapcsold ki a \"Privát DNS\"-t az Android Hálózati beállításaiban hogy a NetGuard-ot használhasd szűrés módban</string>
     <string name="title_lockdown_enabled">A forgalom lezárva</string>
     <string name="title_unmetered_allowed">Méretlen forgalom engedélyezve</string>

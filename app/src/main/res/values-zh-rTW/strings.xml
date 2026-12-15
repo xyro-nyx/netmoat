@@ -213,8 +213,6 @@
     <string name="msg_vpn_cancelled">VPN 連接已取消\n您是否把另一個 VPN 連線配置為「永遠連線的 VPN」？</string>
     <string name="msg_on">若您在執行 NetGuard 時關機，當您重新開機後，NetGuard 將會自動執行。</string>
     <string name="msg_unavailable">此功能無法在這個版本的 Android 上執行。</string>
-    <string name="msg_always_on">另一個 VPN 連線被設定成 \"永遠連線的 VPN\"</string>
-    <string name="msg_always_on_lockdown">在 Android 的 VPN 設定中關閉 \"永遠連線的 VPN\"  以使用 NetGuard 的過濾模式</string>
     <string name="msg_private_dns">在 Android 的網路設定中關閉 “Private DNS” 以使用 NetGuard 的過濾模式。</string>
     <string name="title_lockdown_enabled">網路流量已全面封鎖</string>
     <string name="title_unmetered_allowed">已允許非計量型網路流量</string>

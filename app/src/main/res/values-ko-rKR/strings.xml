@@ -205,8 +205,6 @@
     <string name="msg_vpn_cancelled">VPN 연결 취소됨\n다른 VPN을 연결 유지 VPN으로 설정하셨습니까?</string>
     <string name="msg_on">NetGuard가 켜진 채로 기기의 전원을 끄면, 기기를 켰을 때 NetGuard도 자동으로 실행됩니다</string>
     <string name="msg_unavailable">이 안드로이드 버전에서는 지원하지 않는 기능입니다.</string>
-    <string name="msg_always_on">다른 VPN이 항상 켜져 있는 VPN으로 설정되어 있습니다</string>
-    <string name="msg_always_on_lockdown">필터링 모드로 NetGuard를 사용하려면 안드로이드 VPN 설정에서 \"VPN 제외 연결 차단\" 설정을 끄십시오</string>
     <string name="msg_private_dns">필터링 모드로 NetGuard를 사용하려면 안드로이드 네트워크 설정에서 \"사설 DNS\" 설정을 끄십시오</string>
     <string name="title_lockdown_enabled">트래픽이 차단되었습니다</string>
     <string name="title_unmetered_allowed">비과금 트래픽 허용됨</string>

@@ -204,8 +204,6 @@ Bu yüzden bir sonraki diyalogda lütfen VPN bağlantısına izin verin.
     <string name="msg_vpn_cancelled">VPN bağlantısı iptal edildi\nFarklı bir VPN\'i daima açık olarak ayarlamış olabilir misiniz?</string>
     <string name="msg_on">Netguard etkinken cihazınızı kapatırsanız,, cihazınız açılırken NetGuard otomatik olarak başlayacaktır</string>
     <string name="msg_unavailable">Bu özellik, bu Android sürümünde mevcut değil</string>
-    <string name="msg_always_on">Farklı bir VPN daima açık olarak ayarlanmış</string>
-    <string name="msg_always_on_lockdown">NetGuard filtrelemesini kullanmak için Android VPN ayarlarından \"VPN olmadığında bağlantıları engelle\" seçeneğini kapatın</string>
     <string name="msg_private_dns">NetGuard filtrelemesini kullanmak için Android ağ ayarlarından \"Özel DNS\" seçeneğini kapatın</string>
     <string name="title_lockdown_enabled">Trafik durduruldu</string>
     <string name="title_unmetered_allowed">Kotasız trafiğe izin veriliyor</string>

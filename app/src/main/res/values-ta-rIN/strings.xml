@@ -205,8 +205,6 @@
     <string name="msg_vpn_cancelled">VPN இணைப்பு ரத்துசெய்யப்பட்டது. \nமற்றொரு VPN ஐ எப்போதும் இயங்கும் VPN ஆக உள்ளமைக்கிறீர்களா?</string>
     <string name="msg_on">நெட்கார்ட் இயக்கப்பட்ட நிலையில் உங்கள் சாதனத்தை இயக்குவது, உங்கள் சாதனத்தை இயக்குவதில் தானாகவே நெட்கார்டைத் தொடங்கும்</string>
     <string name="msg_unavailable">இந்த அம்சம் இந்த Android பதிப்பில் இல்லை</string>
-    <string name="msg_always_on">மற்றொரு VPN எப்போதும் இயங்கும் VPN ஆக அமைக்கப்பட்டுள்ளது</string>
-    <string name="msg_always_on_lockdown">வடிகட்டுதல் பயன்முறையில் நெட்கார்டைப் பயன்படுத்த Android VPN அமைப்புகளில் \"VPN இல்லாமல் இணைப்புகளைத் தடு\" என்பதை முடக்கு</string>
     <string name="msg_private_dns">வடிகட்டுதல் பயன்முறையில் நெட்கார்டைப் பயன்படுத்த Android பிணைய அமைப்புகளில் \"தனியார் டிஎன்எஸ்\" ஐ முடக்கு</string>
     <string name="title_lockdown_enabled">போக்குவரத்து பூட்டப்பட்டுள்ளது</string>
     <string name="title_unmetered_allowed">Unmetered போக்குவரத்து அனுமதிக்கப்படும்</string>
