@@ -712,6 +712,7 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="dns_type">Type</string>
     <string name="dns_value">Endpoint</string>
     <string name="dns_value_hint">IP address, DoH URL, DoT or DoQ host</string>
+    <string name="dns_profile_prompt">This resolver only offers encrypted endpoints. Enter your profile endpoint (DoH URL or DoT hostname) so all DNS is routed through it.</string>
     <string name="dns_invalid">Enter a valid endpoint</string>
     <string name="dns_remove">Remove</string>
     <string name="dns_encrypted_note">Encrypted endpoints (DoH/DoT/DoQ) are shown with their addresses. The built-in VPN resolves over plain DNS to the selected IP; to use an encrypted endpoint system-wide, set it as Android Private DNS.</string>

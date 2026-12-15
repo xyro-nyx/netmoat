@@ -268,6 +268,11 @@ public class ActivityDnsProviders extends AppCompatActivity {
     }
 
     private void showBranch(final DnsCatalog.Branch branch) {
+        if (branch.ip4.length == 0 && branch.ip6.length == 0 &&
+                (branch.doh != null || branch.dot != null || branch.doq != null)) {
+            showUpstreamPrompt(branch);
+            return;
+        }
         new AlertDialog.Builder(this)
                 .setTitle(branch.provider)
                 .setMessage(branch.detail())
@@ -279,6 +284,45 @@ public class ActivityDnsProviders extends AppCompatActivity {
                             Toast.LENGTH_SHORT).show();
                 })
                 .setNeutralButton(R.string.dns_benchmark_all, (dialog, which) -> benchmarkBranch(branch))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void showUpstreamPrompt(final DnsCatalog.Branch branch) {
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        int pad = Math.round(16 * getResources().getDisplayMetrics().density);
+        layout.setPadding(pad, pad, pad, pad);
+
+        final EditText value = new EditText(this);
+        value.setHint(R.string.dns_value_hint);
+        value.setInputType(InputType.TYPE_CLASS_TEXT);
+        value.setText(branch.doh != null ? branch.doh : (branch.dot != null ? branch.dot : branch.doq));
+        layout.addView(value);
+
+        new AlertDialog.Builder(this)
+                .setTitle(branch.provider + " · " + branch.name)
+                .setMessage(R.string.dns_profile_prompt)
+                .setView(layout)
+                .setPositiveButton(R.string.dns_use, (dialog, which) -> {
+                    String endpoint = value.getText().toString().trim();
+                    if (endpoint.length() == 0) {
+                        Toast.makeText(this, R.string.dns_invalid, Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    String type;
+                    if (endpoint.startsWith("https://") || endpoint.startsWith("http://"))
+                        type = "doh";
+                    else if (endpoint.startsWith("quic://"))
+                        type = "doq";
+                    else
+                        type = "dot";
+                    DnsCatalog.applyUpstream(this, branch.provider, branch.name, type, endpoint);
+                    build();
+                    Toast.makeText(this,
+                            getString(R.string.dns_applied, branch.provider + " · " + branch.name),
+                            Toast.LENGTH_SHORT).show();
+                })
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }

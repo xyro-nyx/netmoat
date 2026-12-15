@@ -52,6 +52,12 @@ public class DnsCatalog {
     public static final String PREF_PROVIDER = "dns_provider";
     public static final String PREF_BRANCH = "dns_branch";
     public static final String PREF_CUSTOM = "dns_custom";
+    public static final String PREF_UPSTREAM_TYPE = "dns_upstream_type";
+    public static final String PREF_UPSTREAM_VALUE = "dns_upstream_value";
+
+    // Dummy resolvers: every DNS query is intercepted and routed to the local proxy
+    public static final String UPSTREAM_DNS1 = "192.0.2.1";
+    public static final String UPSTREAM_DNS2 = "192.0.2.2";
 
     public static class Branch {
         public final String provider;
@@ -213,6 +219,30 @@ public class DnsCatalog {
         if (dns2 == null && branch.ip6.length > 1)
             dns2 = branch.ip6[1];
 
+        if (dns1 == null) {
+            // Branch without plain IPs (e.g. NextDNS): use its encrypted endpoint
+            String type = null;
+            String value = null;
+            if (branch.doh != null) {
+                type = "doh";
+                value = branch.doh;
+            } else if (branch.dot != null) {
+                type = "dot";
+                value = branch.dot;
+            } else if (branch.doq != null) {
+                type = "doq";
+                value = branch.doq;
+            }
+            if (type != null) {
+                editor.apply();
+                applyUpstream(context, branch.provider, branch.name, type, value);
+                return;
+            }
+        }
+
+        // Plain resolver: drop any encrypted upstream
+        editor.remove(PREF_UPSTREAM_TYPE);
+        editor.remove(PREF_UPSTREAM_VALUE);
         editor.putString("dns", dns1);
         editor.putString("dns2", dns2);
         editor.apply();
@@ -220,11 +250,33 @@ public class DnsCatalog {
         ServiceSinkhole.reload("dns branch", context, false);
     }
 
+    public static void applyUpstream(Context context, String provider, String label,
+                                     String type, String value) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        prefs.edit()
+                .putString(PREF_PROVIDER, provider)
+                .putString(PREF_BRANCH, label)
+                .putString("dns", UPSTREAM_DNS1)
+                .putString("dns2", UPSTREAM_DNS2)
+                .putString(PREF_UPSTREAM_TYPE, type)
+                .putString(PREF_UPSTREAM_VALUE, value)
+                .apply();
+        ServiceSinkhole.reload("dns upstream", context, false);
+    }
+
+    public static boolean hasUpstream(Context context) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        String type = prefs.getString(PREF_UPSTREAM_TYPE, null);
+        return (type != null && type.length() > 0);
+    }
+
     public static void clear(Context context) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         prefs.edit()
                 .remove("dns")
                 .remove("dns2")
+                .remove(PREF_UPSTREAM_TYPE)
+                .remove(PREF_UPSTREAM_VALUE)
                 .putString(PREF_PROVIDER, "")
                 .putString(PREF_BRANCH, "")
                 .apply();
@@ -237,6 +289,9 @@ public class DnsCatalog {
         String branch = prefs.getString(PREF_BRANCH, "");
         if (provider == null || provider.length() == 0)
             return null;
+        String type = prefs.getString(PREF_UPSTREAM_TYPE, null);
+        if (type != null && type.length() > 0)
+            return provider + " · " + branch + " (" + type.toUpperCase(Locale.getDefault()) + ")";
         return provider + " · " + branch;
     }
 
@@ -454,15 +509,17 @@ public class DnsCatalog {
         editor.putString(PREF_BRANCH, custom.label);
 
         if ("ip4".equals(custom.type) || "ip6".equals(custom.type)) {
+            editor.remove(PREF_UPSTREAM_TYPE);
+            editor.remove(PREF_UPSTREAM_VALUE);
             editor.putString("dns", custom.value);
             editor.putString("dns2", null);
+            editor.apply();
+            ServiceSinkhole.reload("dns custom", context, false);
         } else {
-            // Encrypted endpoints need Android Private DNS; keep the plain DNS
-            editor.putString("dns", "1.1.1.1");
-            editor.putString("dns2", "1.0.0.1");
+            // Encrypted endpoint: all DNS is routed to the local DoH/DoT proxy
+            editor.apply();
+            applyUpstream(context, "Custom", custom.label, custom.type, custom.value);
         }
-        editor.apply();
-        ServiceSinkhole.reload("dns custom", context, false);
     }
 
     public static boolean isValidIp(String value) {

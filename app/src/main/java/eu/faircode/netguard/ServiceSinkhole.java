@@ -166,6 +166,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
     private Map<Integer, Integer> mapUidKnown = new HashMap<>();
     private final Map<IPKey, Map<InetAddress, IPRule>> mapUidIPFilters = new HashMap<>();
     private Map<Integer, Forward> mapForward = new HashMap<>();
+    private DnsProxy dnsProxy;
     private Map<Integer, Boolean> mapNotify = new HashMap<>();
     private ReentrantReadWriteLock lock = new ReentrantReadWriteLock(true);
 
@@ -1297,6 +1298,12 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
         boolean filter = prefs.getBoolean("filter", false);
         String vpnDns1 = prefs.getString("dns", null);
         String vpnDns2 = prefs.getString("dns2", null);
+        // Encrypted upstream intercept: dummy addresses only work with the proxy up
+        if (!DnsProxy.isRunning() && DnsCatalog.hasUpstream(context)) {
+            Log.w(TAG, "DNS proxy not running, using system DNS");
+            vpnDns1 = null;
+            vpnDns2 = null;
+        }
         Log.i(TAG, "DNS system=" + TextUtils.join(",", sysDns) + " config=" + vpnDns1 + "," + vpnDns2);
 
         if (vpnDns1 != null)
@@ -1452,7 +1459,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
         // and REMOVED: the native engine does not answer queries addressed
         // to it under lockdown, which caused total DNS failure with
         // Always-On VPN. Real configured/carrier DNS servers are used.)
-        boolean useDns = filter || lockdown;
+        boolean useDns = filter || lockdown || DnsCatalog.hasUpstream(this);
         int dnsCount = 0;
         if (useDns)
             for (InetAddress dns : getDns(ServiceSinkhole.this)) {
@@ -1550,9 +1557,10 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
             }
 
             if (!filter) {
-                for (InetAddress dns : getDns(ServiceSinkhole.this))
-                    if (dns instanceof Inet4Address)
-                        listExclude.add(new IPUtil.CIDR(dns.getHostAddress(), 32));
+                if (!DnsCatalog.hasUpstream(this))
+                    for (InetAddress dns : getDns(ServiceSinkhole.this))
+                        if (dns instanceof Inet4Address)
+                            listExclude.add(new IPUtil.CIDR(dns.getHostAddress(), 32));
 
                 String dns_specifier = Util.getPrivateDnsSpecifier(ServiceSinkhole.this);
                 if (!TextUtils.isEmpty(dns_specifier))
@@ -3122,6 +3130,22 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
                 }
             }
         }
+
+        // Encrypted upstream (DoH/DoT): redirect all DNS to the local proxy
+        String upstream = prefs.getString("dns_upstream_type", null);
+        if (upstream != null && upstream.length() > 0 &&
+                !mapForward.containsKey(53) && DnsProxy.isRunning()) {
+            Forward fwd = new Forward();
+            fwd.protocol = -1;
+            fwd.dport = 53;
+            fwd.raddr = DnsProxy.HOST;
+            fwd.rport = DnsProxy.PORT;
+            fwd.ruid = Integer.MIN_VALUE;
+            mapForward.put(53, fwd);
+            Log.i(TAG, "Encrypted DNS upstream " + upstream + " " +
+                    prefs.getString("dns_upstream_value", "") + " -> " + fwd.raddr + "/" + fwd.rport);
+        }
+
         lock.writeLock().unlock();
     }
 
@@ -3949,6 +3973,10 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
         // Persistent protection: wake lock helper, reboot-safe watchdog job
         Keepalive.ensure(this);
 
+        // Local DNS proxy for encrypted (DoH/DoT) upstream resolvers
+        dnsProxy = new DnsProxy(this);
+        dnsProxy.start();
+
         if (jni_context != 0) {
             Log.w(TAG, "Create with context=" + jni_context);
             jni_stop(jni_context);
@@ -4386,6 +4414,10 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
     @Override
     public void onDestroy() {
         service_running = false;
+        if (dnsProxy != null) {
+            dnsProxy.stop();
+            dnsProxy = null;
+        }
         synchronized (this) {
             Log.i(TAG, "Destroy");
             if (fgHandler != null) {

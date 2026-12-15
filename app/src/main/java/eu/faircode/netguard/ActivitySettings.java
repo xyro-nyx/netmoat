@@ -267,7 +267,14 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
         EditTextPreference pref_dns2 = (EditTextPreference) screen.findPreference("dns2");
         EditTextPreference pref_validate = (EditTextPreference) screen.findPreference("validate");
         EditTextPreference pref_ttl = (EditTextPreference) screen.findPreference("ttl");
-        pref_dns1.setTitle(getString(R.string.setting_dns, prefs.getString("dns", "-")));
+        String upstream = prefs.getString("dns_upstream_type", null);
+        if (upstream != null && upstream.length() > 0) {
+            String kind = ("doh".equals(upstream) ? "DoH" : "dot".equals(upstream) ? "DoT" :
+                    "doq".equals(upstream) ? "DoQ" : upstream);
+            pref_dns1.setTitle(getString(R.string.setting_dns,
+                    kind + " " + prefs.getString("dns_upstream_value", "")));
+        } else
+            pref_dns1.setTitle(getString(R.string.setting_dns, prefs.getString("dns", "-")));
         pref_dns2.setTitle(getString(R.string.setting_dns, prefs.getString("dns2", "-")));
         pref_validate.setTitle(getString(R.string.setting_validate, prefs.getString("validate", "www.google.com")));
         pref_ttl.setTitle(getString(R.string.setting_ttl, prefs.getString("ttl", "259200")));
