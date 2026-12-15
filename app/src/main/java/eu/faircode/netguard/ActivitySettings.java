@@ -158,6 +158,7 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
             }
         });
         updateForegroundPreferences();
+        updateCooldownPreferences();
 
         // Handle theme
         Preference pref_screen_theme = screen.findPreference("theme");
@@ -583,6 +584,27 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
             action.setSummary(action.getEntry());
     }
 
+    private void updateCooldownPreferences() {
+        PreferenceScreen screen = getPreferenceScreen();
+        if (screen == null)
+            return;
+
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+        String mode = prefs.getString("cooldown_mode", "auto");
+
+        Preference threshold = screen.findPreference("cooldown_threshold");
+        if (threshold != null)
+            threshold.setEnabled("auto".equals(mode));
+
+        Preference status = screen.findPreference("cooldown_status");
+        if (status != null) {
+            float temp = CooldownManager.getBatteryTempC(this);
+            status.setSummary(getString(R.string.summary_cooldown_status,
+                    temp < 0 ? "?" : String.valueOf(temp),
+                    CooldownManager.getThermalStatus(this)));
+        }
+    }
+
     @Override
     @TargetApi(Build.VERSION_CODES.M)
     public void onSharedPreferenceChanged(SharedPreferences prefs, String name) {
@@ -640,6 +662,14 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
 
         else if ("fg_debounce".equals(name))
             updateForegroundPreferences();
+
+        else if ("cooldown_mode".equals(name) ||
+                "cooldown_threshold".equals(name) ||
+                "cooldown_kill".equals(name) ||
+                "cooldown_notify".equals(name)) {
+            updateCooldownPreferences();
+            ServiceSinkhole.reload("changed " + name, this, false);
+        }
 
         else if ("ds_enabled".equals(name)) {
             if (prefs.getBoolean(name, false)) {

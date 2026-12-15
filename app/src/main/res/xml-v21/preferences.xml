@@ -105,6 +105,43 @@
     </PreferenceScreen>
 
     <PreferenceScreen
+        android:key="screen_cooldown"
+        android:title="@string/screen_cooldown">
+        <eu.faircode.netguard.InsetPreference
+            android:key="top_inset" />
+        <PreferenceCategory
+            android:key="category_cooldown"
+            android:title="@string/setting_cooldown_title">
+            <ListPreference
+                android:defaultValue="auto"
+                android:entries="@array/cooldownModeNames"
+                android:entryValues="@array/cooldownModeValues"
+                android:key="cooldown_mode"
+                android:summary="@string/setting_cooldown_mode"
+                android:title="@string/setting_cooldown_mode_title" />
+            <ListPreference
+                android:defaultValue="42"
+                android:entries="@array/cooldownThresholdNames"
+                android:entryValues="@array/cooldownThresholdValues"
+                android:key="cooldown_threshold"
+                android:title="@string/setting_cooldown_threshold" />
+            <eu.faircode.netguard.SwitchPreference
+                android:defaultValue="true"
+                android:key="cooldown_kill"
+                android:summary="@string/setting_cooldown_kill_summary"
+                android:title="@string/setting_cooldown_kill" />
+            <eu.faircode.netguard.SwitchPreference
+                android:defaultValue="true"
+                android:key="cooldown_notify"
+                android:title="@string/setting_cooldown_notify" />
+            <Preference
+                android:key="cooldown_status"
+                android:summary="@string/summary_cooldown_off"
+                android:title="@string/setting_cooldown_status" />
+        </PreferenceCategory>
+    </PreferenceScreen>
+
+    <PreferenceScreen
         android:key="screen_data_saver"
         android:title="@string/setting_data_saver">
         <eu.faircode.netguard.InsetPreference

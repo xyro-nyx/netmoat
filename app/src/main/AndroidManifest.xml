@@ -309,6 +309,8 @@
                 <action android:name="eu.faircode.netguard.ACTION_BLOCK" />
                 <action android:name="eu.faircode.netguard.ACTION_ALLOW" />
                 <action android:name="eu.faircode.netguard.ACTION_PANIC" />
+                <action android:name="eu.faircode.netguard.ACTION_COOLDOWN_SNOOZE" />
+                <action android:name="eu.faircode.netguard.ACTION_COOLDOWN_OFF" />
             </intent-filter>
         </receiver>
 

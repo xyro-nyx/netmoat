@@ -212,6 +212,13 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
     private long fg_hold_until = 0;
     private volatile int fg_media_uid = -1;
 
+    // Thermal cooldown (see CooldownManager)
+    private volatile boolean cd_active = false;
+    private volatile int cd_uid = -1;
+    private long cd_decide_last = 0;
+    private boolean cd_auto = false;
+    private long cd_kill_last = 0;
+
     // Hibernation, schedules, network profiles, panic
     private volatile long hibernate_ms = 0;
     private final Map<Integer, Long> mapLastUsedUid = new HashMap<>();
@@ -288,6 +295,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
     private static final int NOTIFY_FOREGROUND = 11;
     private static final int NOTIFY_PLAN = 12;
     private static final int NOTIFY_NM = 13;
+    private static final int NOTIFY_COOLDOWN = 15;
 
     public static final String EXTRA_COMMAND = "Command";
     private static final String EXTRA_REASON = "Reason";
@@ -2040,7 +2048,8 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
             Keepalive.tick(this, state == State.enforcing && hasActiveSessions());
         }
 
-        boolean any = (strict || ds || window || pm_enabled);
+        boolean cd_on = !"off".equals(prefs.getString("cooldown_mode", "auto"));
+        boolean any = (strict || ds || window || pm_enabled || cd_on);
         if (!any) {
             if (fg_enabled) {
                 fg_enabled = false;
@@ -2050,6 +2059,12 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
                 ds_ready = false;
                 mapRecentUids = Collections.emptyMap();
                 NotificationManagerCompat.from(this).cancel(NOTIFY_FOREGROUND);
+                if (cd_active) {
+                    cd_active = false;
+                    cd_uid = -1;
+                    NotificationManagerCompat.from(this).cancel(CooldownManager.NOTIFY_COOLDOWN);
+                    Log.i(TAG, "Cooldown disabled");
+                }
                 Log.i(TAG, "Foreground and data saver disabled");
                 if (vpn != null)
                     ServiceSinkhole.reload("foreground disabled", ServiceSinkhole.this, false);
@@ -2069,6 +2084,14 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
             Log.i(TAG, "Data saver enabled filter");
             if (vpn != null)
                 ServiceSinkhole.reload("data saver filter", ServiceSinkhole.this, false);
+        }
+
+        // Cooldown needs per-app filtering to cut individual apps
+        if (cd_on && !prefs.getBoolean("filter", false)) {
+            prefs.edit().putBoolean("filter", true).putBoolean("filter_udp", true).apply();
+            Log.i(TAG, "Cooldown enabled filter");
+            if (vpn != null)
+                ServiceSinkhole.reload("cooldown filter", ServiceSinkhole.this, false);
         }
 
         // Both features need usage access to see which app is in use
@@ -2104,6 +2127,9 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
 
         // Count visible apps (split screen, picture in picture)
         updateVisibleForeground();
+
+        // Thermal cooldown: decide whether to cool down, keep only the app on screen online
+        updateCooldown(prefs);
 
         // Refresh the recently used apps
         if ((ds || hibernate_ms > 0) && now - ds_last_scan >= 15000)
@@ -2756,6 +2782,138 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
         }
     }
 
+    private void updateCooldown(SharedPreferences prefs) {
+        String mode = prefs.getString("cooldown_mode", "auto");
+        boolean engage;
+
+        if ("off".equals(mode)) {
+            engage = false;
+            cd_auto = false;
+        } else if ("manual".equals(mode)) {
+            engage = true;
+        } else {
+            // Smart mode: re-decide at most every two seconds
+            long now = SystemClock.elapsedRealtime();
+            if (now - cd_decide_last >= 2000) {
+                cd_decide_last = now;
+                cd_auto = decideCooldown(prefs);
+            }
+            engage = cd_auto;
+        }
+
+        // The app on screen stays online, nothing while the screen is off
+        int want = (fg_interactive && fg_uid >= 0) ? fg_uid : -1;
+
+        if (engage) {
+            boolean starting = !cd_active;
+            cd_active = true;
+            cd_uid = want;
+
+            long now = SystemClock.elapsedRealtime();
+            if (starting) {
+                float temp = CooldownManager.getBatteryTempC(this);
+                int thermal = CooldownManager.getThermalStatus(this);
+                Log.i(TAG, "Cooldown engaged temp=" + temp + " thermal=" + thermal + " allowed=" + cd_uid);
+                if (prefs.getBoolean("cooldown_notify", true))
+                    showCooldownNotification(temp, thermal);
+                if (prefs.getBoolean("cooldown_kill", true)) {
+                    cd_kill_last = now;
+                    closeBackgroundApps();
+                }
+            } else if (prefs.getBoolean("cooldown_kill", true) &&
+                    now - cd_kill_last >= 5 * 60 * 1000L) {
+                cd_kill_last = now;
+                closeBackgroundApps();
+            }
+        } else if (cd_active) {
+            cd_active = false;
+            cd_uid = -1;
+            Log.i(TAG, "Cooldown released");
+            NotificationManagerCompat.from(this).cancel(CooldownManager.NOTIFY_COOLDOWN);
+        }
+    }
+
+    private boolean decideCooldown(SharedPreferences prefs) {
+        // Snoozed from the notification: leave the phone alone for a while
+        if (System.currentTimeMillis() < prefs.getLong("cooldown_snooze_until", 0))
+            return false;
+
+        float temp = CooldownManager.getBatteryTempC(this);
+        int thermal = CooldownManager.getThermalStatus(this);
+        int threshold;
+        try {
+            threshold = Integer.parseInt(prefs.getString("cooldown_threshold", "42"));
+        } catch (NumberFormatException ex) {
+            threshold = 42;
+        }
+
+        // Charging adds heat, so trigger a little earlier
+        if (CooldownManager.isCharging(this))
+            threshold -= 2;
+
+        // Hysteresis: release a few degrees below the trigger point
+        if (cd_active)
+            return (temp < 0 || temp >= threshold - 4) || thermal >= 2;
+        return (temp >= 0 && temp >= threshold) || thermal >= 3;
+    }
+
+    private void closeBackgroundApps() {
+        final Set<Integer> keep = new HashSet<>(essentialUids);
+        if (cd_uid >= 0)
+            keep.add(cd_uid);
+        if (fg_media_uid >= 0)
+            keep.add(fg_media_uid);
+        keep.add(Process.myUid());
+        executor.submit(new Runnable() {
+            @Override
+            public void run() {
+                CooldownManager.killBackgroundApps(ServiceSinkhole.this, keep);
+            }
+        });
+    }
+
+    private void showCooldownNotification(float temp, int thermal) {
+        try {
+            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+            boolean auto = "auto".equals(prefs.getString("cooldown_mode", "auto"));
+            String app = (cd_uid >= 0 && fg_package != null ? getLabel(fg_package) : null);
+            String text = (app == null
+                    ? getString(R.string.notify_cooldown_all, temp)
+                    : getString(R.string.notify_cooldown_app, temp, app));
+
+            Intent main = new Intent(this, ActivitySettings.class)
+                    .putExtra(ActivitySettings.EXTRA_SCREEN, "screen_cooldown");
+            PendingIntent pi = PendingIntentCompat.getActivity(
+                    this, CooldownManager.NOTIFY_COOLDOWN + 100, main, PendingIntent.FLAG_UPDATE_CURRENT);
+
+            NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "notify")
+                    .setSmallIcon(R.drawable.ic_nm_shield_white)
+                    .setContentTitle(getString(R.string.notify_cooldown_title))
+                    .setContentText(text)
+                    .setStyle(new NotificationCompat.BigTextStyle().bigText(text))
+                    .setContentIntent(pi)
+                    .setPriority(NotificationCompat.PRIORITY_HIGH);
+
+            if (auto) {
+                Intent snooze = new Intent(this, ActionReceiver.class)
+                        .setAction(ActionReceiver.ACTION_COOLDOWN_SNOOZE);
+                builder.addAction(0, getString(R.string.action_cooldown_snooze),
+                        PendingIntentCompat.getBroadcast(this, CooldownManager.NOTIFY_COOLDOWN + 101,
+                                snooze, PendingIntent.FLAG_UPDATE_CURRENT));
+            }
+
+            Intent off = new Intent(this, ActionReceiver.class)
+                    .setAction(ActionReceiver.ACTION_COOLDOWN_OFF);
+            builder.addAction(0, getString(R.string.action_cooldown_off),
+                    PendingIntentCompat.getBroadcast(this, CooldownManager.NOTIFY_COOLDOWN + 102,
+                            off, PendingIntent.FLAG_UPDATE_CURRENT));
+
+            NotificationManagerCompat.from(this).notify(CooldownManager.NOTIFY_COOLDOWN, builder.build());
+        } catch (Throwable ex) {
+            Log.e(TAG, "Cooldown notification " + ex + "\n" + Log.getStackTraceString(ex));
+        }
+    }
+
     private void showForegroundUsageNotification() {
         try {
             Intent intent = Util.getUsageAccessIntent(this);
@@ -3200,7 +3358,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
         packet.allowed = false;
         if (prefs.getBoolean("filter", false)) {
             // https://android.googlesource.com/platform/system/core/+/master/include/private/android_filesystem_config.h
-            if (packet.protocol == 17 /* UDP */ && !prefs.getBoolean("filter_udp", false) && !fg_enforce && !ds_enabled) {
+            if (packet.protocol == 17 /* UDP */ && !prefs.getBoolean("filter_udp", false) && !fg_enforce && !cd_active && !ds_enabled) {
                 // Allow unfiltered UDP
                 packet.allowed = true;
                 Log.i(TAG, "Allowing UDP " + packet);
@@ -3259,6 +3417,19 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
                     !(packet.uid == fg_hold_uid && SystemClock.elapsedRealtime() < fg_hold_until)) {
                 packet.allowed = false;
                 Log.i(TAG, "Foreground only blocked uid=" + packet.uid + " foreground=" + fg_uid);
+            }
+
+            // Thermal cooldown: only the app on screen (and essentials) stay online
+            if (packet.allowed && cd_active &&
+                    packet.uid != cd_uid &&
+                    packet.uid != fg_media_uid &&
+                    packet.uid != Process.myUid() &&
+                    packet.uid >= 2000 &&
+                    !mapForegroundAllow.containsKey(packet.uid) &&
+                    !essentialUids.contains(packet.uid) &&
+                    !(nm_session && isSessionUid(packet.uid))) {
+                packet.allowed = false;
+                Log.i(TAG, "Cooldown blocked uid=" + packet.uid + " allowed=" + cd_uid);
             }
 
             // Smart data saver: on mobile data allow only active and recent apps

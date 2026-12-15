@@ -35,6 +35,8 @@ public class ActionReceiver extends BroadcastReceiver {
     public static final String ACTION_BLOCK = "eu.faircode.netguard.ACTION_BLOCK";
     public static final String ACTION_ALLOW = "eu.faircode.netguard.ACTION_ALLOW";
     public static final String ACTION_PANIC = "eu.faircode.netguard.ACTION_PANIC";
+    public static final String ACTION_COOLDOWN_SNOOZE = "eu.faircode.netguard.ACTION_COOLDOWN_SNOOZE";
+    public static final String ACTION_COOLDOWN_OFF = "eu.faircode.netguard.ACTION_COOLDOWN_OFF";
 
     public static final String EXTRA_PACKAGE = "package";
 
@@ -56,6 +58,22 @@ public class ActionReceiver extends BroadcastReceiver {
                 Toast.makeText(context,
                         context.getString(panic ? R.string.msg_panic_on : R.string.msg_panic_off),
                         Toast.LENGTH_LONG).show();
+                return;
+            }
+
+            if (ACTION_COOLDOWN_SNOOZE.equals(action)) {
+                androidx.preference.PreferenceManager.getDefaultSharedPreferences(context).edit()
+                        .putLong("cooldown_snooze_until", System.currentTimeMillis() + 30 * 60 * 1000L)
+                        .apply();
+                Toast.makeText(context, R.string.msg_cooldown_snoozed, Toast.LENGTH_LONG).show();
+                return;
+            }
+
+            if (ACTION_COOLDOWN_OFF.equals(action)) {
+                androidx.preference.PreferenceManager.getDefaultSharedPreferences(context).edit()
+                        .putString("cooldown_mode", "off")
+                        .apply();
+                Toast.makeText(context, R.string.msg_cooldown_off, Toast.LENGTH_LONG).show();
                 return;
             }
 

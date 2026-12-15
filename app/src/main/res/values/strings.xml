@@ -797,4 +797,52 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="ao_lockdown_unsupported">&quot;Block connections without VPN&quot; is enabled, but this build cannot inspect packets on this device, so per-app filtering cannot work in lockdown. Open Android VPN settings and turn &quot;Block connections without VPN&quot; off.</string>
     <string name="ao_miui_title">Enable Autostart on MIUI/HyperOS</string>
     <string name="ao_miui_text">Allow NetMoat to start automatically so protection survives a reboot. Tap to open Autostart settings and enable both Autostart and &quot;No restrictions&quot;.</string>
+    <string name="screen_cooldown">Thermal cooldown</string>
+    <string name="setting_cooldown_title">Cool down when the phone heats up</string>
+    <string name="setting_cooldown_mode_title">Cooldown mode</string>
+    <string name="setting_cooldown_mode">Block the network of background apps and keep only the app on screen online while the phone is hot</string>
+    <string name="setting_cooldown_threshold">Trigger temperature</string>
+    <string name="setting_cooldown_kill">Close background apps</string>
+    <string name="setting_cooldown_kill_summary">Close background apps while cooling so the phone sheds heat faster</string>
+    <string name="setting_cooldown_notify">Notify me</string>
+    <string name="setting_cooldown_status">Conditions now</string>
+    <string name="summary_cooldown_status">%1$s°C · thermal status %2$d</string>
+    <string name="summary_cooldown_off">Monitoring temperature</string>
+    <string name="notify_cooldown_title">Phone heating up: cooling down</string>
+    <string name="notify_cooldown_app">%1$s°C: only %2$s stays online until it cools</string>
+    <string name="notify_cooldown_all">%1$s°C: only essential apps stay online until it cools</string>
+    <string name="action_cooldown_snooze">Ignore 30 min</string>
+    <string name="action_cooldown_off">Turn off</string>
+    <string name="msg_cooldown_snoozed">Cooldown snoozed for 30 minutes</string>
+    <string name="msg_cooldown_off">Thermal cooldown turned off</string>
+
+    <string-array name="cooldownModeNames">
+        <item>Off</item>
+        <item>Smart (auto)</item>
+        <item>Manual</item>
+    </string-array>
+
+    <string-array name="cooldownModeValues" translatable="false">
+        <item>off</item>
+        <item>auto</item>
+        <item>manual</item>
+    </string-array>
+
+    <string-array name="cooldownThresholdNames">
+        <item>38°C</item>
+        <item>40°C</item>
+        <item>42°C</item>
+        <item>44°C</item>
+        <item>46°C</item>
+        <item>48°C</item>
+    </string-array>
+
+    <string-array name="cooldownThresholdValues" translatable="false">
+        <item>38</item>
+        <item>40</item>
+        <item>42</item>
+        <item>44</item>
+        <item>46</item>
+        <item>48</item>
+    </string-array>
 </resources>
