@@ -9,10 +9,10 @@ android {
 
     defaultConfig {
         applicationId = "io.github.xyronyx.netmoat"
-        versionName = "1.0.0-beta7"
+        versionName = "1.0.0-beta8"
         minSdkVersion 23
         targetSdkVersion 36
-        versionCode = 1000008
+        versionCode = 1000009
         archivesBaseName = "NetMoat-v$versionName"
         // During beta the paywall is off: BuildConfig.PAYWALL=false makes
         // License.feature() return true for every tier. Flipping this to

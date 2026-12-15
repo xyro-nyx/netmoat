@@ -20,9 +20,7 @@ package eu.faircode.netguard;
 */
 
 import android.os.Bundle;
-import android.preference.Preference;
 import android.preference.PreferenceFragment;
-import android.preference.PreferenceScreen;
 
 public class FragmentSettings extends PreferenceFragment {
 
@@ -31,13 +29,10 @@ public class FragmentSettings extends PreferenceFragment {
         super.onCreate(savedInstanceState);
         addPreferencesFromResource(R.xml.preferences);
 
-        if (getActivity() != null && getActivity().getIntent() != null) {
-            String key = getActivity().getIntent().getStringExtra(ActivitySettings.EXTRA_SCREEN);
-            if (key != null) {
-                Preference preference = findPreference(key);
-                if (preference instanceof PreferenceScreen)
-                    setPreferenceScreen((PreferenceScreen) preference);
-            }
-        }
+        // A sub-screen requested via ActivitySettings.EXTRA_SCREEN is opened by
+        // ActivitySettings.onPostCreate after every preference has been wired:
+        // findPreference() does not search the parent hierarchy, so switching
+        // screens here made all root-only lookups in onPostCreate return null
+        // (NullPointerException -> silent exit -> black screen on launch).
     }
 }

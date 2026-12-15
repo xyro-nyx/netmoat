@@ -491,6 +491,18 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
         markPro(screen.findPreference("theme"), IAB.SKU_THEME);
         markPro(screen.findPreference("install"), IAB.SKU_NOTIFY);
         markPro(screen.findPreference("show_stats"), IAB.SKU_SPEED);
+
+        // Open the sub-screen requested via EXTRA_SCREEN only now, after all
+        // preferences above are wired. findPreference() never searches the
+        // parent hierarchy, so switching screens earlier (FragmentSettings)
+        // made every root-only lookup return null and crashed onPostCreate.
+        String screenKey = getIntent().getStringExtra(EXTRA_SCREEN);
+        if (screenKey != null) {
+            Preference target = screen.findPreference(screenKey);
+            if (target instanceof PreferenceScreen)
+                ((PreferenceFragment) getFragmentManager().findFragmentById(android.R.id.content))
+                        .setPreferenceScreen((PreferenceScreen) target);
+        }
     }
 
     @Override
@@ -977,7 +989,9 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
         if ((name == null || "disable_on_call".equals(name)) && prefs.getBoolean("disable_on_call", false))
             if (!Util.hasPhoneStatePermission(this)) {
                 prefs.edit().putBoolean("disable_on_call", false).apply();
-                ((TwoStatePreference) screen.findPreference("disable_on_call")).setChecked(false);
+                Preference disable_on_call = screen.findPreference("disable_on_call");
+                if (disable_on_call != null)
+                    ((TwoStatePreference) disable_on_call).setChecked(false);
 
                 requestPermissions(new String[]{Manifest.permission.READ_PHONE_STATE}, REQUEST_CALL);
 
@@ -997,7 +1011,9 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
 
         if (requestCode == REQUEST_CALL) {
             prefs.edit().putBoolean("disable_on_call", granted).apply();
-            ((TwoStatePreference) screen.findPreference("disable_on_call")).setChecked(granted);
+            Preference disable_on_call = screen.findPreference("disable_on_call");
+            if (disable_on_call != null)
+                ((TwoStatePreference) disable_on_call).setChecked(granted);
         }
 
         if (granted)
