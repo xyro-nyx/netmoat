@@ -730,6 +730,9 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="pm_aggressive_note">Calls, SMS/MMS, emergency alerts, the dialer and core connectivity are always exempt, so calls are never missed.</string>
     <string name="pm_idle_title">Idle apps</string>
     <string name="pm_idle_none">No idle apps found.</string>
+    <string name="pm_unrestricted">%1$s: background data allowed</string>
+    <string name="pm_restricted">%1$s: background data restricted</string>
+    <string name="pm_usage_required">Usage access is needed to find idle apps and restrict them. Tap OK, then allow usage access for this app.</string>
     <string name="pm_idle_line">%1$s · last used %2$s</string>
     <string name="pm_never">never</string>
     <string name="pm_minutes">%1$d min ago</string>

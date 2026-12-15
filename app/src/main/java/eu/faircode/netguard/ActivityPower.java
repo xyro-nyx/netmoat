@@ -82,6 +82,7 @@ public class ActivityPower extends AppCompatActivity {
 
     private SharedPreferences prefs;
     private boolean loading = false;
+    private boolean usageAsked = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -109,6 +110,7 @@ public class ActivityPower extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         updateKeepaliveStatus();
+        loadIdle();
     }
 
     private void build() {
@@ -138,12 +140,12 @@ public class ActivityPower extends AppCompatActivity {
 
         tvMemory = addText("", true);
 
+        addText(getString(R.string.pm_idle_title), false).setTextAppearance(
+                this, android.R.style.TextAppearance_Medium);
+
         llIdle = new LinearLayout(this);
         llIdle.setOrientation(LinearLayout.VERTICAL);
         content.addView(llIdle);
-
-        addText(getString(R.string.pm_idle_title), false).setTextAppearance(
-                this, android.R.style.TextAppearance_Medium);
 
         android.widget.Button restrict = new android.widget.Button(this);
         restrict.setText(R.string.pm_block_idle);
@@ -255,6 +257,29 @@ public class ActivityPower extends AppCompatActivity {
     private void loadIdle() {
         if (loading)
             return;
+
+        // Without usage access UsageStats returns nothing: the whole screen
+        // would silently show an empty list (off by default on MIUI)
+        if (!Util.hasUsageAccess(this)) {
+            llIdle.removeAllViews();
+            addRowText(llIdle, getString(R.string.pm_usage_required));
+            if (!usageAsked) {
+                usageAsked = true;
+                new AlertDialog.Builder(this)
+                        .setTitle(R.string.pm_title)
+                        .setMessage(R.string.pm_usage_required)
+                        .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                            try {
+                                startActivity(Util.getUsageAccessIntent(this));
+                            } catch (Throwable ex) {
+                                Toast.makeText(this, ex.toString(), Toast.LENGTH_LONG).show();
+                            }
+                        })
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show();
+            }
+            return;
+        }
         loading = true;
 
         new AsyncTask<Void, Void, List<AppUsage>>() {
@@ -339,7 +364,9 @@ public class ActivityPower extends AppCompatActivity {
 
     private void showApp(final AppUsage app) {
         boolean blocked = getSharedPreferences("other", MODE_PRIVATE)
-                .getBoolean(app.packageName, false);
+                .getBoolean(app.packageName, false) ||
+                getSharedPreferences("wifi", MODE_PRIVATE)
+                        .getBoolean(app.packageName, false);
         String[] actions = {
                 getString(R.string.pm_restrict),
                 getString(R.string.pm_allow),
@@ -349,7 +376,7 @@ public class ActivityPower extends AppCompatActivity {
         new AlertDialog.Builder(this)
                 .setTitle(app.label)
                 .setMessage(app.packageName + " · " + lastUsedText(app.lastUsed) +
-                        (blocked ? "\n" + getString(R.string.data_blocked, app.label) : ""))
+                        (blocked ? "\n" + getString(R.string.pm_restricted, app.label) : ""))
                 .setItems(actions, (dialog, which) -> {
                     if (which == 2) {
                         try {
@@ -369,25 +396,43 @@ public class ActivityPower extends AppCompatActivity {
 
     private void setMobileBlocked(AppUsage app, boolean blocked) {
         SharedPreferences other = getSharedPreferences("other", MODE_PRIVATE);
+        SharedPreferences wifi = getSharedPreferences("wifi", MODE_PRIVATE);
         other.edit().putBoolean(app.packageName, blocked).apply();
+        wifi.edit().putBoolean(app.packageName, blocked).apply();
         ServiceSinkhole.reload("power rule", this, false);
         Toast.makeText(this,
-                getString(blocked ? R.string.data_blocked : R.string.data_allowed, app.label),
+                getString(blocked ? R.string.pm_restricted : R.string.pm_unrestricted, app.label),
                 Toast.LENGTH_SHORT).show();
     }
 
     private void restrictIdle() {
-        List<AppUsage> apps = getIdleApps(this);
-        SharedPreferences other = getSharedPreferences("other", MODE_PRIVATE);
-        SharedPreferences.Editor editor = other.edit();
-        int count = 0;
-        for (AppUsage app : apps) {
-            editor.putBoolean(app.packageName, true);
-            count++;
-        }
-        editor.apply();
-        ServiceSinkhole.reload("restrict idle", this, false);
-        Toast.makeText(this, getString(R.string.pm_blocked_idle, count), Toast.LENGTH_SHORT).show();
+        new AsyncTask<Void, Void, Integer>() {
+            @Override
+            protected Integer doInBackground(Void... voids) {
+                List<AppUsage> apps = getIdleApps(ActivityPower.this);
+                SharedPreferences other = getSharedPreferences("other", MODE_PRIVATE);
+                SharedPreferences wifi = getSharedPreferences("wifi", MODE_PRIVATE);
+                SharedPreferences.Editor eo = other.edit();
+                SharedPreferences.Editor ew = wifi.edit();
+                for (AppUsage app : apps) {
+                    eo.putBoolean(app.packageName, true);
+                    ew.putBoolean(app.packageName, true);
+                }
+                eo.apply();
+                ew.apply();
+                ServiceSinkhole.reload("restrict idle", ActivityPower.this, false);
+                return apps.size();
+            }
+
+            @Override
+            protected void onPostExecute(Integer count) {
+                if (isFinishing() || isDestroyed())
+                    return;
+                Toast.makeText(ActivityPower.this,
+                        getString(R.string.pm_blocked_idle, count), Toast.LENGTH_SHORT).show();
+                loadIdle();
+            }
+        }.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR);
     }
 
     private void confirmForceStop() {
@@ -399,7 +444,6 @@ public class ActivityPower extends AppCompatActivity {
     }
 
     private void forceStopIdle() {
-        final List<AppUsage> apps = getIdleApps(this);
         Toast.makeText(this, R.string.pm_force_stop_running, Toast.LENGTH_SHORT).show();
 
         new AsyncTask<Void, Void, Integer>() {
@@ -407,6 +451,7 @@ public class ActivityPower extends AppCompatActivity {
             protected Integer doInBackground(Void... voids) {
                 if (!hasRoot())
                     return -1;
+                List<AppUsage> apps = getIdleApps(ActivityPower.this);
                 int count = 0;
                 for (AppUsage app : apps) {
                     if (app.system)
@@ -458,40 +503,56 @@ public class ActivityPower extends AppCompatActivity {
     }
 
     private void showBloat() {
-        final List<ApplicationInfo> bloat = getBloatApps(this);
-        if (bloat.isEmpty()) {
-            Toast.makeText(this, R.string.pm_bloat_none, Toast.LENGTH_SHORT).show();
-            return;
-        }
+        new AsyncTask<Void, Void, List<ApplicationInfo>>() {
+            @Override
+            protected List<ApplicationInfo> doInBackground(Void... voids) {
+                return getBloatApps(ActivityPower.this);
+            }
 
-        final PackageManager pm = getPackageManager();
-        final String[] labels = new String[bloat.size()];
-        final boolean[] checked = new boolean[bloat.size()];
-        SharedPreferences other = getSharedPreferences("other", MODE_PRIVATE);
-        for (int i = 0; i < bloat.size(); i++) {
-            labels[i] = bloat.get(i).loadLabel(pm).toString();
-            checked[i] = !other.getBoolean(bloat.get(i).packageName, false);
-        }
+            @Override
+            protected void onPostExecute(final List<ApplicationInfo> bloat) {
+                if (isFinishing() || isDestroyed())
+                    return;
+                if (bloat.isEmpty()) {
+                    Toast.makeText(ActivityPower.this, R.string.pm_bloat_none, Toast.LENGTH_SHORT).show();
+                    return;
+                }
 
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.pm_bloat_found)
-                .setMultiChoiceItems(labels, checked, (dialog, which, isChecked) -> checked[which] = isChecked)
-                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
-                    SharedPreferences.Editor editor = getSharedPreferences("other", MODE_PRIVATE).edit();
-                    int count = 0;
-                    for (int i = 0; i < bloat.size(); i++) {
-                        if (!checked[i])
-                            continue;
-                        editor.putBoolean(bloat.get(i).packageName, true);
-                        count++;
-                    }
-                    editor.apply();
-                    ServiceSinkhole.reload("bloat block", this, false);
-                    Toast.makeText(this, getString(R.string.pm_bloat_done, count),
-                            Toast.LENGTH_SHORT).show();
-                })
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+                final PackageManager pm = getPackageManager();
+                final String[] labels = new String[bloat.size()];
+                final boolean[] checked = new boolean[bloat.size()];
+                SharedPreferences other = getSharedPreferences("other", MODE_PRIVATE);
+                SharedPreferences wifi = getSharedPreferences("wifi", MODE_PRIVATE);
+                for (int i = 0; i < bloat.size(); i++) {
+                    labels[i] = bloat.get(i).loadLabel(pm).toString();
+                    checked[i] = !other.getBoolean(bloat.get(i).packageName, false) &&
+                            !wifi.getBoolean(bloat.get(i).packageName, false);
+                }
+
+                new AlertDialog.Builder(ActivityPower.this)
+                        .setTitle(R.string.pm_bloat_found)
+                        .setMultiChoiceItems(labels, checked, (dialog, which, isChecked) -> checked[which] = isChecked)
+                        .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                            SharedPreferences.Editor eo = getSharedPreferences("other", MODE_PRIVATE).edit();
+                            SharedPreferences.Editor ew = getSharedPreferences("wifi", MODE_PRIVATE).edit();
+                            int count = 0;
+                            for (int i = 0; i < bloat.size(); i++) {
+                                if (!checked[i])
+                                    continue;
+                                eo.putBoolean(bloat.get(i).packageName, true);
+                                ew.putBoolean(bloat.get(i).packageName, true);
+                                count++;
+                            }
+                            eo.apply();
+                            ew.apply();
+                            ServiceSinkhole.reload("bloat block", ActivityPower.this, false);
+                            Toast.makeText(ActivityPower.this, getString(R.string.pm_bloat_done, count),
+                                    Toast.LENGTH_SHORT).show();
+                        })
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show();
+            }
+        }.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR);
     }
 
     private void requestBattery() {
