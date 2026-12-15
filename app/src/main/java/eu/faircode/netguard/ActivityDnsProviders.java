@@ -140,6 +140,26 @@ public class ActivityDnsProviders extends AppCompatActivity {
         captiveRow.addView(swCaptive);
         content.addView(captiveRow);
 
+        LinearLayout fpRow = new LinearLayout(this);
+        fpRow.setOrientation(LinearLayout.HORIZONTAL);
+        android.widget.TextView tvFp = new android.widget.TextView(this);
+        tvFp.setText(R.string.dns_fingerprint_block);
+        tvFp.setTextAppearance(this, android.R.style.TextAppearance_Small);
+        tvFp.setLayoutParams(new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        fpRow.addView(tvFp);
+        SwitchCompat swFp = new SwitchCompat(this);
+        swFp.setChecked(prefs.getBoolean("use_fingerprint", false));
+        swFp.setOnCheckedChangeListener((button, checked) -> {
+            prefs.edit().putBoolean("use_fingerprint", checked).apply();
+            ServiceSinkhole.reload("fingerprint " + checked, ActivityDnsProviders.this, false);
+            Toast.makeText(ActivityDnsProviders.this,
+                    checked ? R.string.dns_fingerprint_on : R.string.dns_fingerprint_off,
+                    Toast.LENGTH_SHORT).show();
+        });
+        fpRow.addView(swFp);
+        content.addView(fpRow);
+
         tvBenchmark = addText(getString(R.string.dns_benchmark_note), true);
 
         LinearLayout actions = new LinearLayout(this);

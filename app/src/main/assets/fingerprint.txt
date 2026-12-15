@@ -1,0 +1,100 @@
+# NetMoat / NetGuard++ bundled fingerprint & telemetry blocklist
+# One domain per line. Subdomains of listed domains are blocked too.
+# Loaded only when the "Block fingerprint & telemetry domains" switch is on.
+
+# Fingerprinting SDKs
+api.fingerprintjs.com
+fp.fingerprintjs.com
+api.fpjs.io
+cdn.fpjs.io
+online-metrix.net
+
+# Analytics & telemetry
+google-analytics.com
+googletagmanager.com
+app-measurement.com
+api.mixpanel.com
+decide.mixpanel.com
+api.amplitude.com
+api2.amplitude.com
+api.segment.io
+cdn.segment.com
+heapanalytics.com
+fullstory.com
+hotjar.com
+clarity.matomo.cloud
+matomo.cloud
+nr-data.net
+newrelic.com
+ingest.sentry.io
+appcenter.ms
+instabug.com
+bugsnag.com
+rollbar.com
+
+# Install attribution / tracking
+app.appsflyer.com
+onelink.me
+app.adjust.com
+api2.branch.io
+singular.net
+kochava.com
+
+# Ads & tracking pixels
+doubleclick.net
+googlesyndication.com
+adservice.google.com
+scorecardresearch.com
+quantserve.com
+bluekai.com
+krxd.net
+demdex.net
+omtrdc.net
+everesttech.net
+2o7.net
+adnxs.com
+pubmatic.com
+rubiconproject.com
+openx.net
+casalemedia.com
+smartadserver.com
+taboola.com
+outbrain.com
+criteo.com
+criteo.net
+amazon-adsystem.com
+media.net
+yieldmo.com
+teads.tv
+
+# Social & platform tracking
+pixel.facebook.com
+analytics.facebook.com
+snap.licdn.com
+px.ads.linkedin.com
+analytics.twitter.com
+sc-static.net
+analytics.tiktok.com
+analytics-api.tiktok.com
+ads.tiktok.com
+iadsdk.apple.com
+ads.yahoo.com
+bat.bing.com
+
+# Mobile ad SDKs
+unityads.unity3d.com
+vungle.com
+applovin.com
+inmobi.com
+chartboost.com
+startappservice.com
+supersonicads.com
+adcolony.com
+appnext.com
+
+# Regional telemetry
+umeng.com
+umeng.cn
+bugly.qq.com
+gdt.qq.com
+mmstat.com

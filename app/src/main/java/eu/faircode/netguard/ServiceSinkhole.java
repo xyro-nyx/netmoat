@@ -115,6 +115,7 @@ import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -162,11 +163,14 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
     private long last_malware_modified = 0;
     private Map<String, Boolean> mapHostsBlocked = new HashMap<>();
     private Map<String, Boolean> mapMalware = new HashMap<>();
+    private Map<String, Boolean> mapFingerprint = new HashMap<>();
     private Map<Integer, Boolean> mapUidAllowed = new HashMap<>();
     private Map<Integer, Integer> mapUidKnown = new HashMap<>();
     private final Map<IPKey, Map<InetAddress, IPRule>> mapUidIPFilters = new HashMap<>();
     private Map<Integer, Forward> mapForward = new HashMap<>();
+    private Set<Integer> httpsExempt = Collections.emptySet();
     private DnsProxy dnsProxy;
+    private TlsFilter tlsFilter;
     private Map<Integer, Boolean> mapNotify = new HashMap<>();
     private ReentrantReadWriteLock lock = new ReentrantReadWriteLock(true);
 
@@ -1731,8 +1735,10 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
         if (filter) {
             prepareUidAllowed(listAllowed, listRule);
             prepareHostsBlocked();
+            prepareFingerprintBlocked();
             prepareMalwareList();
             prepareUidIPFilters(null);
+            startTlsFilter(prefs);
             prepareForwarding();
         } else {
             lock.writeLock().lock();
@@ -1740,8 +1746,10 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
             mapUidKnown.clear();
             mapHostsBlocked.clear();
             mapMalware.clear();
+            mapFingerprint.clear();
             mapUidIPFilters.clear();
             mapForward.clear();
+            stopTlsFilter();
             lock.writeLock().unlock();
         }
 
@@ -1819,8 +1827,10 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
         mapForegroundAllow.clear();
         mapHostsBlocked.clear();
         mapMalware.clear();
+        mapFingerprint.clear();
         mapUidIPFilters.clear();
         mapForward.clear();
+        stopTlsFilter();
         mapNotify.clear();
         lock.writeLock().unlock();
     }
@@ -2946,7 +2956,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
                     String[] words = line.split("\\s+");
                     if (words.length == 2) {
                         count++;
-                        mapHostsBlocked.put(words[1], true);
+                        mapHostsBlocked.put(words[1].toLowerCase(Locale.ROOT), true);
                     } else
                         Log.i(TAG, "Invalid hosts file line: " + line);
                 }
@@ -2964,6 +2974,49 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
                 }
         }
 
+        lock.writeLock().unlock();
+    }
+
+    private void prepareFingerprintBlocked() {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(ServiceSinkhole.this);
+        boolean use_fp = prefs.getBoolean("filter", false) && prefs.getBoolean("use_fingerprint", false);
+        if (!use_fp) {
+            Log.i(TAG, "Fingerprint list use=false");
+            lock.writeLock().lock();
+            mapFingerprint.clear();
+            lock.writeLock().unlock();
+            return;
+        }
+
+        lock.writeLock().lock();
+        mapFingerprint.clear();
+        int count = 0;
+        BufferedReader br = null;
+        try {
+            br = new BufferedReader(new InputStreamReader(getAssets().open("fingerprint.txt")));
+            String line;
+            while ((line = br.readLine()) != null) {
+                int hash = line.indexOf('#');
+                if (hash >= 0)
+                    line = line.substring(0, hash);
+                line = line.trim().toLowerCase(Locale.ROOT);
+                if (line.length() > 0) {
+                    String[] words = line.split("\\s+");
+                    mapFingerprint.put(words[words.length - 1], true);
+                    count++;
+                }
+            }
+            Log.i(TAG, count + " fingerprint hosts read");
+        } catch (IOException ex) {
+            Log.e(TAG, ex.toString() + "\n" + Log.getStackTraceString(ex));
+        } finally {
+            if (br != null)
+                try {
+                    br.close();
+                } catch (IOException exex) {
+                    Log.e(TAG, exex.toString() + "\n" + Log.getStackTraceString(exex));
+                }
+        }
         lock.writeLock().unlock();
     }
 
@@ -3106,6 +3159,29 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
         lock.writeLock().unlock();
     }
 
+    private void startTlsFilter(SharedPreferences prefs) {
+        boolean want = prefs.getBoolean("https_filter", false) &&
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.N;
+        if (want) {
+            if (tlsFilter == null || !tlsFilter.isRunning()) {
+                stopTlsFilter();
+                tlsFilter = new TlsFilter(this);
+                if (!tlsFilter.start()) {
+                    Log.e(TAG, "HTTPS filter failed to start");
+                    tlsFilter = null;
+                }
+            }
+        } else
+            stopTlsFilter();
+    }
+
+    private void stopTlsFilter() {
+        if (tlsFilter != null) {
+            tlsFilter.stop();
+            tlsFilter = null;
+        }
+    }
+
     private void prepareForwarding() {
         lock.writeLock().lock();
         mapForward.clear();
@@ -3144,6 +3220,32 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
             mapForward.put(53, fwd);
             Log.i(TAG, "Encrypted DNS upstream " + upstream + " " +
                     prefs.getString("dns_upstream_value", "") + " -> " + fwd.raddr + "/" + fwd.rport);
+        }
+
+        // Apps exempted from HTTPS interception (uids)
+        Set<String> https_apps = prefs.getStringSet("https_filter_apps", Collections.<String>emptySet());
+        Set<Integer> https_uids = new HashSet<>();
+        for (String uid : https_apps)
+            try {
+                https_uids.add(Integer.parseInt(uid));
+            } catch (NumberFormatException ignored) {
+            }
+        httpsExempt = https_uids;
+
+        // Local HTTPS filter: redirect TCP 443 to the TLS-terminating proxy
+        if (prefs.getBoolean("https_filter", false) &&
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.N &&
+                tlsFilter != null && tlsFilter.isRunning() &&
+                !mapForward.containsKey(443)) {
+            Forward fwd = new Forward();
+            fwd.protocol = 6;
+            fwd.dport = 443;
+            fwd.raddr = TlsFilter.HOST;
+            fwd.rport = TlsFilter.PORT;
+            fwd.ruid = Process.myUid(); // never intercept our own connections
+            mapForward.put(443, fwd);
+            Log.i(TAG, "HTTPS filter " + fwd.raddr + "/" + fwd.rport +
+                    " exempt=" + https_uids.size());
         }
 
         lock.writeLock().unlock();
@@ -3309,10 +3411,29 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
 
     // Called from native code
     private boolean isDomainBlocked(String name) {
+        if (name == null)
+            return false;
+        name = name.toLowerCase(Locale.ROOT);
         lock.readLock().lock();
-        boolean blocked = (mapHostsBlocked.containsKey(name) && mapHostsBlocked.get(name));
-        lock.readLock().unlock();
-        return blocked;
+        try {
+            boolean blocked = isDomainListed(name);
+            // Block subdomains of listed domains, but never single-label (TLD) names
+            while (!blocked) {
+                int dot = name.indexOf('.');
+                if (dot < 0 || name.indexOf('.', dot + 1) < 0)
+                    break;
+                name = name.substring(dot + 1);
+                blocked = isDomainListed(name);
+            }
+            return blocked;
+        } finally {
+            lock.readLock().unlock();
+        }
+    }
+
+    private boolean isDomainListed(String name) {
+        return (mapHostsBlocked.containsKey(name) && mapHostsBlocked.get(name)) ||
+                (mapFingerprint.containsKey(name) && mapFingerprint.get(name));
     }
 
     // Called from native code
@@ -3515,7 +3636,11 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
         if (packet.allowed) {
             if (mapForward.containsKey(packet.dport)) {
                 Forward fwd = mapForward.get(packet.dport);
-                if (fwd.ruid == packet.uid) {
+                boolean https = (fwd.dport == 443 && fwd.rport == TlsFilter.PORT);
+                if (https && packet.protocol == 17 /* UDP */) {
+                    // QUIC would bypass the HTTPS filter: block it so apps fall back to TCP
+                    Log.i(TAG, "HTTPS filter blocked QUIC uid=" + packet.uid);
+                } else if (fwd.ruid == packet.uid || (https && httpsExempt.contains(packet.uid))) {
                     allowed = new Allowed();
                 } else {
                     allowed = new Allowed(fwd.raddr, fwd.rport);
@@ -4418,6 +4543,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
             dnsProxy.stop();
             dnsProxy = null;
         }
+        stopTlsFilter();
         synchronized (this) {
             Log.i(TAG, "Destroy");
             if (fgHandler != null) {
