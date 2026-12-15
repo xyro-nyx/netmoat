@@ -617,6 +617,19 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
         }
     }
 
+    private void armThemeGuard() {
+        // If recreating the UI with the new theme crashes before it is stable
+        // again, ApplicationEx resets the theme so the app can always start
+        final SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+        prefs.edit().putBoolean("theme_guard", true).apply();
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                prefs.edit().putBoolean("theme_guard", false).apply();
+            }
+        }, 3000);
+    }
+
     @Override
     @TargetApi(Build.VERSION_CODES.M)
     public void onSharedPreferenceChanged(SharedPreferences prefs, String name) {
@@ -744,9 +757,12 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
 
         else if ("theme_mode".equals(name)) {
             Util.applyNightMode(ActivitySettings.this);
+            armThemeGuard();
             recreate();
-        } else if ("theme".equals(name) || "dark_theme".equals(name))
+        } else if ("theme".equals(name) || "dark_theme".equals(name)) {
+            armThemeGuard();
             recreate();
+        }
 
         else if ("dark_mode".equals(name))
             recreate();

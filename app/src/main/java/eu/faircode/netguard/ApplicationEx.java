@@ -61,6 +61,18 @@ public class ApplicationEx extends Application {
         // Apply Theme mode (System/Light/Dark) before any activity is created
         Util.applyNightMode(this);
 
+        // Theme safety guard: if the process dies before the UI has been up
+        // for 3 seconds, the crash handler resets the theme (see below), so a
+        // broken theme value can never brick the app on every launch
+        final SharedPreferences guardPrefs = PreferenceManager.getDefaultSharedPreferences(this);
+        guardPrefs.edit().putBoolean("theme_guard", true).apply();
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                guardPrefs.edit().putBoolean("theme_guard", false).apply();
+            }
+        }, 3000);
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
             createNotificationChannels();
 
@@ -75,6 +87,20 @@ public class ApplicationEx extends Application {
         Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
             @Override
             public void uncaughtException(Thread thread, Throwable ex) {
+                // Reset the theme when the UI never became stable (launch
+                // crash or crash right after a theme change) and leave the
+                // stack trace in Downloads for diagnosis
+                try {
+                    SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(ApplicationEx.this);
+                    if (prefs.getBoolean("theme_guard", false)) {
+                        Log.w(TAG, "Launch crash, resetting theme: " + ex);
+                        prefs.edit().putString("theme", "teal").putBoolean("theme_guard", false).commit();
+                    }
+                    dumpCrash(ex);
+                } catch (Throwable ignored) {
+                    Log.w(TAG, "Crash handling failed " + ignored);
+                }
+
                 if (Util.ownFault(ApplicationEx.this, ex)
                         && Util.isPlayStoreInstall(ApplicationEx.this)) {
                     Log.e(TAG, ex.toString() + "\n" + Log.getStackTraceString(ex));
@@ -138,7 +164,7 @@ public class ApplicationEx extends Application {
                 else dark = (activity.getResources().getConfiguration().uiMode
                         & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
                         == android.content.res.Configuration.UI_MODE_NIGHT_YES;
-                String theme = prefs.getString("theme", "material_you");
+                String theme = prefs.getString("theme", "teal");
                 boolean midnight = "midnight".equals(theme);
 
                 View content = activity.findViewById(android.R.id.content);
@@ -187,7 +213,41 @@ public class ApplicationEx extends Application {
     }
 
     @TargetApi(Build.VERSION_CODES.O)
+    private void dumpCrash(Throwable ex) {
+        try {
+            String name = "netguard-crash-" + System.currentTimeMillis() + ".txt";
+            String text = "Version " + Util.getSelfVersionName(this) + "/" + Util.getSelfVersionCode(this) +
+                    "\n" + new java.util.Date() + "\n\n" + Log.getStackTraceString(ex);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                android.content.ContentValues values = new android.content.ContentValues();
+                values.put(android.provider.MediaStore.Downloads.DISPLAY_NAME, name);
+                values.put(android.provider.MediaStore.Downloads.MIME_TYPE, "text/plain");
+                values.put(android.provider.MediaStore.Downloads.IS_PENDING, 1);
+                android.net.Uri uri = getContentResolver().insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+                if (uri != null) {
+                    java.io.OutputStream os = getContentResolver().openOutputStream(uri);
+                    if (os != null) {
+                        os.write(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                        os.close();
+                        values.clear();
+                        values.put(android.provider.MediaStore.Downloads.IS_PENDING, 0);
+                        getContentResolver().update(uri, values, null, null);
+                    }
+                }
+            } else {
+                java.io.File dir = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS);
+                java.io.FileWriter w = new java.io.FileWriter(new java.io.File(dir, name));
+                w.write(text);
+                w.close();
+            }
+            Log.w(TAG, "Crash dump written to Downloads/" + name);
+        } catch (Throwable ex2) {
+            Log.w(TAG, "Crash dump failed " + ex2);
+        }
+    }
+
     private void createNotificationChannels() {
+
         NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
 
         NotificationChannel foreground = new NotificationChannel("foreground", getString(R.string.channel_foreground), NotificationManager.IMPORTANCE_MIN);

@@ -571,9 +571,9 @@ public class Util {
                 & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
                 == android.content.res.Configuration.UI_MODE_NIGHT_YES;
 
-        String theme = prefs.getString("theme", "material_you");
-        // default to material_you for upgraded users who never chose
-        if (theme == null || theme.isEmpty()) theme = "material_you";
+        String theme = prefs.getString("theme", "teal");
+        // safe default: a broken theme must never brick the launch
+        if (theme == null || theme.isEmpty()) theme = "teal";
 
         if ("material_you".equals(theme)) {
             context.setTheme(R.style.AppThemeMaterialYou);
