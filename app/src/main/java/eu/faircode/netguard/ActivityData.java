@@ -53,6 +53,8 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import eu.faircode.netguard.License;
+import eu.faircode.netguard.License.Tier;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.preference.PreferenceManager;
 
@@ -236,6 +238,10 @@ public class ActivityData extends AppCompatActivity {
             return true;
         }
         if (item.getItemId() == R.id.menu_data_export) {
+            if (!License.feature(this, Tier.LITE)) {
+                Toast.makeText(this, R.string.upgrade_required, Toast.LENGTH_LONG).show();
+                return true;
+            }
             exportCsv();
             return true;
         }
@@ -687,6 +693,10 @@ public class ActivityData extends AppCompatActivity {
     }
 
     private void showCap(final AppUsage app) {
+        if (!License.feature(this, Tier.BUDGET)) {
+            Toast.makeText(this, R.string.upgrade_required, Toast.LENGTH_LONG).show();
+            return;
+        }
         final EditText input = new EditText(this);
         input.setInputType(InputType.TYPE_CLASS_NUMBER);
         input.setHint(R.string.cap_hint);

@@ -83,6 +83,7 @@ android {
             buildConfigField "boolean", "PLAY_STORE_RELEASE", "true"
             buildConfigField "String", "HOSTS_FILE_URI", "\"\""
             buildConfigField "String", "GITHUB_LATEST_API", "\"\""
+            buildConfigField "boolean", "PAYWALL", "true"
         }
         debug {
             minifyEnabled = false
@@ -90,6 +91,7 @@ android {
             buildConfigField "boolean", "PLAY_STORE_RELEASE", "false"
             buildConfigField "String", "HOSTS_FILE_URI", "\"https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts\""
             buildConfigField "String", "GITHUB_LATEST_API", "\"https://api.github.com/repos/xyro-nyx/netmoat/releases/latest\""
+            buildConfigField "boolean", "PAYWALL", "true"
         }
     }
 

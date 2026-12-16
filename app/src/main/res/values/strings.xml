@@ -292,6 +292,7 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="title_enable_help2">Enabling logging (less) or filtering (more) might increase battery usage and might affect network speed</string>
 
     <string name="title_rate">Rate</string>
+    <string name="enter_license">Enter license key</string>
     <string name="title_allow">Allow</string>
     <string name="title_block">Block</string>
     <string name="title_allow_wifi">Allow Wi-Fi</string>
@@ -847,5 +848,6 @@ Your internet traffic is not being sent to a remote VPN server.</string>
         <item>44</item>
         <item>46</item>
         <item>48</item>
+    <string name="upgrade_required">This feature requires a NetMoat supporter tier (Lite or higher). <a href="https://ko-fi.com/xyronyx">Upgrade here</a>.</string>
     </string-array>
 </resources>

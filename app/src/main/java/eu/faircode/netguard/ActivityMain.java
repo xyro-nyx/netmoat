@@ -41,6 +41,7 @@ import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ImageSpan;
+import android.text.InputType;
 import android.text.style.UnderlineSpan;
 import android.util.Log;
 import android.util.TypedValue;
@@ -1383,6 +1384,15 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
             }
         });
 
+        // Handle enter license
+        Button btnEnterLicense = view.findViewById(R.id.btnEnterLicense);
+        btnEnterLicense.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                showEnterLicenseDialog();
+            }
+        });
+
         // Show dialog
         dialogAbout = new AlertDialog.Builder(this)
                 .setView(view)
@@ -1395,6 +1405,28 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
                 })
                 .create();
         dialogAbout.show();
+    }
+
+    private void showEnterLicenseDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        final EditText input = new EditText(this);
+        input.setHint("NM1.....");
+        input.setInputType(InputType.TYPE_CLASS_TEXT);
+
+        builder.setTitle("Enter license key")
+                .setView(input)
+                .setPositiveButton("Activate", (dialog, which) -> {
+                    String license = input.getText().toString().trim();
+                    if (License.activate(this, license)) {
+                        Toast.makeText(this, "License activated!", Toast.LENGTH_LONG).show();
+                        // Refresh the about screen to show new tier
+                        recreate();
+                    } else {
+                        Toast.makeText(this, "Invalid license key", Toast.LENGTH_LONG).show();
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 
     private void menu_apps() {
