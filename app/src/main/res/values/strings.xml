@@ -553,7 +553,7 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="plan_weekly">Weekly limit (MB, 0 = off)</string>
     <string name="plan_monthly">Monthly limit (MB, 0 = off)</string>
     <string name="plan_cycle_day">Monthly cycle start day (1-28)</string>
-    <string name="plan_warn">Warn at (% of limit)</string>
+    <string name="plan_warn" formatted="false">Warn at (% of limit)</string>
     <string name="plan_grace">Grace over limit (MB)</string>
     <string name="plan_action">When a limit is reached</string>
     <string name="summary_plan_limits">Values are in MB. Set 0 to switch a limit off.</string>
@@ -673,9 +673,9 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="nm_gb">%1$d GB</string>
     <string name="nm_gb_decimal">%1$s GB</string>
     <string name="nm_alerts_title">Cap alerts</string>
-    <string name="nm_alert_80">Warn at 80%</string>
-    <string name="nm_alert_95">Warn at 95%</string>
-    <string name="nm_alert_100">Warn at 100%</string>
+    <string name="nm_alert_80" formatted="false">Warn at 80%</string>
+    <string name="nm_alert_95" formatted="false">Warn at 95%</string>
+    <string name="nm_alert_100" formatted="false">Warn at 100%</string>
     <string name="nm_hotspot_settings">Open hotspot settings</string>
     <string name="nm_cap_notify_title">5G fair-usage cap</string>
     <string name="nm_cap_notify_text">%1$s of %2$s used (%3$d%%)</string>
@@ -850,6 +850,7 @@ Your internet traffic is not being sent to a remote VPN server.</string>
         <item>44</item>
         <item>46</item>
         <item>48</item>
-    <string name="upgrade_required">This feature requires a NetMoat supporter tier (Lite or higher). <a href="https://ko-fi.com/xyronyx">Upgrade here</a>.</string>
     </string-array>
+
+    <string name="upgrade_required">This feature requires a NetMoat supporter tier (Lite or higher). <a href="https://ko-fi.com/xyronyx">Upgrade here</a>.</string>
 </resources>
