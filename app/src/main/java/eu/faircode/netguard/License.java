@@ -149,9 +149,8 @@ public class License {
     }
 
     /**
-     * Feature gates. During beta BuildConfig.PAYWALL is false, so everything is
-     * free. When the paid plans go live, set PAYWALL to true: the same code
-     * then unlocks extras per tier without touching the security features.
+     * Feature gates. BuildConfig.PAYWALL is true in shipped builds: only the
+     * purchased tier unlocks its extras; the firewall itself stays free.
      */
     public static boolean feature(Context context, Tier required) {
         return !BuildConfig.PAYWALL || getTier(context).rank >= required.rank;
