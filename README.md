@@ -81,8 +81,15 @@ want **real control without giving up privacy**:
 | Ko-fi shop | **Live** — supporter licenses | [Get a plan](https://ko-fi.com/xyronyx/shop) |
 | F-Droid | In preparation — metadata in `fastlane/` | [F-Droid](https://f-droid.org/) |
 | IzzyOnDroid | In preparation | repo metadata ready |
+| PhonePe Appstore | Ready to submit — accepts our APK, no Play listing needed | [Developer console](https://developer.phonepeappstore.com/) |
+| Samsung Galaxy Store | Planned — Seller Portal | [Developer portal](https://developer.samsung.com/galaxy-store) |
+| Xiaomi GetApps (global) | Planned — VPN permission review | GetApps developer portal |
+| OPPO / realme / OnePlus / iQOO | Planned — global HeyTap stores | [OPPO developer](https://developer.oppo.com/) |
+| Vivo App Store | Planned | [Vivo developer](https://developer.vivo.com/) |
+| Transsion (Infinix / Tecno / itel) | Planned | developer.transsion.com |
 | APKMirror | In preparation | [APKMirror](https://www.apkmirror.com/) |
 | Uptodown | In preparation | [Uptodown](https://www.uptodown.com/android) |
+| Xiaomi / OPPO / Vivo China stores | Not planned — local entity and VPN regulations | — |
 | Google Play | Not planned (no developer fee for now) | — |
 
 Requires Android 6.0 (API 23) or later. After install, open the app and flip
