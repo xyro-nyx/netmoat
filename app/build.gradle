@@ -2,17 +2,19 @@ apply plugin: 'com.android.application'
 
 def keystorePropertiesFile = rootProject.file("keystore.properties")
 def keystoreProperties = new Properties()
-keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+// F-Droid and other CI builds have no keystore; they build unsigned.
+if (keystorePropertiesFile.exists())
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 
 android {
     compileSdkVersion = 36
 
     defaultConfig {
         applicationId = "io.github.xyronyx.netmoat"
-        versionName = "1.0.0-beta13"
+        versionName = "1.0.0-beta14"
         minSdkVersion 23
         targetSdkVersion 36
-        versionCode = 1000014
+        versionCode = 1000015
         archivesBaseName = "NetMoat-v$versionName"
         // During beta the paywall is off: BuildConfig.PAYWALL=false makes
         // License.feature() return true for every tier. Flipping this to
@@ -47,10 +49,12 @@ android {
     }
     signingConfigs {
         release {
-            storeFile rootProject.file(keystoreProperties['storeFile'])
-            storePassword keystoreProperties['storePassword']
-            keyAlias keystoreProperties['keyAlias']
-            keyPassword keystoreProperties['keyPassword']
+            if (keystoreProperties['storeFile'] != null) {
+                storeFile rootProject.file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            }
         }
     }
 
@@ -65,14 +69,16 @@ android {
         release {
             minifyEnabled = true
             proguardFiles.add(file('proguard-rules.pro'))
-            signingConfig signingConfigs.release
+            if (keystoreProperties['storeFile'] != null)
+                signingConfig signingConfigs.release
             buildConfigField "boolean", "PLAY_STORE_RELEASE", "false"
             buildConfigField "String", "HOSTS_FILE_URI", "\"https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts\""
             buildConfigField "String", "GITHUB_LATEST_API", "\"https://api.github.com/repos/xyro-nyx/netmoat/releases/latest\""
         }
         play {
             minifyEnabled = true
-            signingConfig signingConfigs.release
+            if (keystoreProperties['storeFile'] != null)
+                signingConfig signingConfigs.release
             proguardFiles.add(file('proguard-rules.pro'))
             buildConfigField "boolean", "PLAY_STORE_RELEASE", "true"
             buildConfigField "String", "HOSTS_FILE_URI", "\"\""

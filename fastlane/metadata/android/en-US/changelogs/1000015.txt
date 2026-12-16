@@ -1,0 +1,12 @@
+Initial F-Droid release.
+
+- No-root firewall: per-app allow/deny for Wi-Fi and mobile traffic
+- Foreground-app lockdown with grace period for media, calls and downloads
+- Data-plan, FUP and cycle tracking, per-app mobile data caps
+- Network profiles with hotspot policy
+- Per-app usage graphs, CSV export and anomaly reports with reasons
+- Local DNS filtering: provider lab, custom resolvers, latency benchmark
+  and resolver failover
+- Dark mode and themes, cooldown mode
+- Offline supporter plans (Lite / Budget / Pro), keys verified on-device
+- No ads, no tracking, no analytics, no account

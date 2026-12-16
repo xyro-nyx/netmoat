@@ -327,7 +327,7 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="plans_key_active">%1$s activated. Thank you!</string>
     <string name="plans_key_removed">License key removed</string>
     <string name="plans_paypal_title">Buy %1$s on Ko-fi</string>
-    <string name="plans_paypal_body">Secure checkout on Ko-fi (PayPal or card). Choose the %1$s plan in the shop.\n\nAfter payment, tap "Email my Ko-fi order" below with the email you used on Ko-fi. Your license key will be emailed to you, usually within a day.</string>
+    <string name="plans_paypal_body">Secure checkout on Ko-fi (PayPal or card), straight to the %1$s plan.\n\nAfter payment, tap "Email my Ko-fi order" below with the email you used on Ko-fi. Your license key will be emailed to you, usually within a day.</string>
     <string name="plans_paypal_pay">Buy on Ko-fi</string>
     <string name="plans_paypal_email">Email my Ko-fi order</string>
     <string name="plans_paypal_subject">NetMoat %1$s - Ko-fi order</string>

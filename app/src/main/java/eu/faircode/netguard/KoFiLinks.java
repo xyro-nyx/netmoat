@@ -32,16 +32,15 @@ package eu.faircode.netguard;
  * links (ko-fi.com/s/...) can replace the generic shop URL.
  */
 public class KoFiLinks {
-    // TODO: set to the real Ko-fi username, e.g. "yourname".
-    private static final String KOFI_NAME = "YourKoFiName";
+    private static final String KOFI_NAME = "xyronyx";
 
     public static final String SHOP_URL = "https://ko-fi.com/" + KOFI_NAME + "/shop";
     public static final String DONATE_URL = "https://ko-fi.com/" + KOFI_NAME;
 
-    // Optional per-plan product URLs (https://ko-fi.com/s/...). Empty = shop.
-    public static final String LITE_URL = "";
-    public static final String BUDGET_URL = "";
-    public static final String PRO_URL = "";
+    // Per-plan product URLs (https://ko-fi.com/s/...). Empty = shop.
+    public static final String LITE_URL = "https://ko-fi.com/s/a893225a62";
+    public static final String BUDGET_URL = "https://ko-fi.com/s/ec23099822";
+    public static final String PRO_URL = "https://ko-fi.com/s/e1678d759a";
 
     public static String urlFor(License.Tier tier) {
         String product = (tier == License.Tier.LITE ? LITE_URL

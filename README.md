@@ -1,5 +1,8 @@
 # NetMoat
 
+[![Ko-fi](https://img.shields.io/badge/Ko-fi-support-ff5f5?logo=ko-fi&logoColor=white)](https://ko-fi.com/xyronyx)
+[![GitHub release](https://img.shields.io/github/v/release/xyro-nyx/netmoat)](https://github.com/xyro-nyx/netmoat/releases)
+
 *NetMoat* is a free and open source no-root firewall for Android. It gives you
 simple and advanced ways to block access to the internet: applications and
 addresses can individually be allowed or denied access to your Wi-Fi and/or
@@ -34,6 +37,15 @@ VPN / lockdown support and a watchdog).
 * Survives reboots, app swipes and network handovers; vendor autostart
   (MIUI/HyperOS) guidance included
 
+## Install
+
+* **APK**: the latest signed build is on
+  [GitHub Releases](https://github.com/xyro-nyx/netmoat/releases)
+* **F-Droid**: listing in preparation
+* **Supporter plans**: buy Lite / Budget / Pro on
+  [Ko-fi](https://ko-fi.com/xyronyx/shop) — PayPal or card, license key
+  emailed within a day, activated offline in the app
+
 ## Privacy
 
 NetMoat collects nothing. There is no server, no analytics and no tracking.
@@ -47,7 +59,8 @@ are signed with an RSA key held by the project, verified on-device, and
 require no account, server or payment SDK. Supporter plans are a fair way
 to fund development, not DRM: this is GPLv3 software and the source is
 public. Security features (firewall, lockdown, always-on, boot restart) are
-never gated. See **Plans & support** in the app menu.
+never gated. See **Plans & support** in the app menu. Plans can also be
+purchased on [Ko-fi](https://ko-fi.com/xyronyx/shop).
 
 ## Building
 
