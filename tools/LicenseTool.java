@@ -22,7 +22,7 @@ public class LicenseTool {
 
     public static void main(String[] args) throws Exception {
         if (args.length < 2) {
-            System.err.println("usage: keygen <dir> | sign <private.b64> <tier> [email] | verify <public.b64> <key>");
+            System.err.println("usage: keygen <dir> | sign <private.b64> <tier> [email] [product] [prefix] | verify <public.b64> <key> [prefix]");
             System.exit(2);
         }
 
@@ -46,20 +46,26 @@ public class LicenseTool {
                 if (!tier.equals("lite") && !tier.equals("budget") && !tier.equals("pro"))
                     throw new IllegalArgumentException("tier must be lite, budget or pro");
                 String email = (args.length > 3 ? args[3] : "");
-                String payload = "product=netmoat;tier=" + tier +
+                // product id + key prefix identify which app may use this key.
+                // Every app checks its own product id, so one key toolchain can
+                // serve several products: pass their id and prefix as args 4/5.
+                String product = (args.length > 4 ? args[4] : "netmoat");
+                String prefix = (args.length > 5 ? args[5] : "NM1");
+                String payload = "product=" + product + ";tier=" + tier +
                         ";issued=" + (System.currentTimeMillis() / 1000) +
                         ";ref=" + UUID.randomUUID().toString().substring(0, 8) +
                         (email.isEmpty() ? "" : ";email=" + email);
                 byte[] sig = sign(payload.getBytes(StandardCharsets.UTF_8), key);
-                System.out.println("NM1." + B64.encodeToString(payload.getBytes(StandardCharsets.UTF_8)) +
+                System.out.println(prefix + "." + B64.encodeToString(payload.getBytes(StandardCharsets.UTF_8)) +
                         "." + B64.encodeToString(sig));
                 break;
             }
             case "verify": {
                 PublicKey key = readPublic(args[1]);
                 String[] parts = args[2].split("\\.");
-                if (parts.length != 3 || !"NM1".equals(parts[0]))
-                    throw new IllegalArgumentException("not a NetMoat key");
+                String expect = (args.length > 3 ? args[3] : "NM1");
+                if (parts.length != 3 || !expect.equals(parts[0]))
+                    throw new IllegalArgumentException("not a " + expect + " key");
                 byte[] payload = Base64.getUrlDecoder().decode(parts[1]);
                 byte[] sig = Base64.getUrlDecoder().decode(parts[2]);
                 Signature s = Signature.getInstance("SHA256withRSA");
