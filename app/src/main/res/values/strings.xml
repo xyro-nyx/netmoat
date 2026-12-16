@@ -498,11 +498,13 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="data_period_today">Today</string>
     <string name="data_period_7">7 days</string>
     <string name="data_period_30">30 days</string>
+    <string name="data_period_all">All</string>
     <string name="data_period">Period</string>
     <string-array name="data_periods">
         <item>@string/data_period_today</item>
         <item>@string/data_period_7</item>
         <item>@string/data_period_30</item>
+        <item>@string/data_period_all</item>
     </string-array>
     <string name="data_summary">%1$s mobile · %2$s Wi-Fi</string>
     <string name="data_chart_title">Last 7 days</string>

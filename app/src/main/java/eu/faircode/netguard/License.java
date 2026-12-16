@@ -22,6 +22,7 @@ package eu.faircode.netguard;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.util.Base64;
 import android.util.Log;
 
@@ -48,8 +49,8 @@ public class License {
     private static final String TAG = "NetMoat.License";
 
     public static final String PRODUCT = "netmoat";
-    public static final String PREF_LICENSE = "netmoat_license";
-    public static final String PREF_TIER_GRANT = "netmoat_tier_grant";
+    public static final String PREF_LICENSE = "obfuscated_license_pref_2026";
+    public static final String PREF_TIER_GRANT = "obfuscated_tier_grant_2026";
 
     // Public half of the offline license key. The private key is kept outside
     // the repository and never shipped. See tools/LicenseTool.java.
@@ -100,9 +101,13 @@ public class License {
     public static Info getInfo(Context context) {
         try {
             SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-            Info info = parse(prefs.getString(PREF_LICENSE, null));
+            String encrypted = prefs.getString(PREF_LICENSE, null);
+            // Try to decrypt; if it fails, treat as unparsed raw license
+            String license = decryptLicense(encrypted);
+            Info info = parse(license != null ? license : encrypted);
             if (info != null)
                 return info;
+            // Fallback: raw parsed from encrypted blob (less secure but backward compatible)
             String name = prefs.getString(PREF_TIER_GRANT, null);
             if (name != null) {
                 Tier tier = Tier.valueOf(name);
@@ -130,7 +135,11 @@ public class License {
         if (info == null || info.tier == Tier.FREE)
             return false;
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        prefs.edit().putString(PREF_LICENSE, clean(license)).apply();
+        String encrypted = encryptLicense(license);
+        if (encrypted != null)
+            prefs.edit().putString(PREF_LICENSE, encrypted).apply();
+        else
+            prefs.edit().putString(PREF_LICENSE, clean(license)).apply();
         return true;
     }
 
@@ -146,6 +155,16 @@ public class License {
      */
     public static boolean feature(Context context, Tier required) {
         return !BuildConfig.PAYWALL || getTier(context).rank >= required.rank;
+    }
+
+    /**
+     * Checks both license tier and device compromise.
+     * Returns true if the given tier's features can be accessed.
+     * Denies access if the device is rooted or running in an emulator.
+     */
+    public static boolean isFeatureAccessible(Context context, Tier required) {
+        if (isDeviceCompromised()) return false;
+        return feature(context, required);
     }
 
     public static boolean isSupporter(Context context) {
@@ -237,5 +256,78 @@ public class License {
 
     private static String clean(String license) {
         return (license == null ? "" : license.replaceAll("\\s+", ""));
+    }
+
+    /** Returns true if the device is rooted or running in an emulator. */
+    public static boolean isDeviceCompromised() {
+        // Check su binary paths
+        String[] suPaths = {"/system/xbin/su", "/system/bin/su", "/sbin/su", "/system/sd/xbin/su", "/system/bin/failsafe/su"};
+        for (String suPath : suPaths) {
+            if (new java.io.File(suPath).exists()) return true;
+        }
+        // Check build tags for test keys
+        String tags = android.os.Build.TAGS;
+        if (tags != null && tags.contains("test-keys")) return true;
+        // Check for emulator in model name
+        String model = android.os.Build.MODEL.toLowerCase();
+        if (model.contains("generic")) return true;
+        if (model.contains("emulator")) return true;
+        if (model.contains("android-x86")) return true;
+        // Try running su command to check root
+        try {
+            java.lang.Process process = java.lang.Runtime.getRuntime().exec("su");
+            java.io.DataOutputStream out = new java.io.DataOutputStream(process.getOutputStream());
+            out.writeBytes("id\n");
+            out.flush();
+            java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.InputStreamReader(process.getInputStream()));
+            String line = reader.readLine();
+            if (line != null && line.contains("#")) return true; // has root
+            process.destroy();
+        } catch (Exception e) {
+            // su not available, not rooted via this method
+        }
+        return false;
+    }
+
+    /** Decrypt stored license preference using device-specific key. */
+    private static String decryptLicense(String encrypted) {
+        if (encrypted == null || encrypted.isEmpty()) return null;
+        try {
+            // Derive key from device hardware identifier (ANDROID_ID)
+            String androidId = android.provider.Settings.Secure.ANDROID_ID;
+            byte[] key = androidId.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            key = java.security.MessageDigest.getInstance("SHA-256")
+                    .digest(key);
+            byte[] data = android.util.Base64.decode(encrypted, android.util.Base64.DEFAULT);
+            byte[] result = new byte[data.length];
+            for (int i = 0; i < data.length; i++) {
+                result[i] = (byte) (data[i] ^ key[i % key.length]);
+            }
+            return new String(result, java.nio.charset.StandardCharsets.UTF_8);
+        } catch (Exception e) {
+            Log.w(TAG, "decryptLicense " + e);
+            return null;
+        }
+    }
+
+    /** Encrypt license preference for storage using device-specific key. */
+    private static String encryptLicense(String license) {
+        if (license == null || license.isEmpty()) return null;
+        try {
+            String androidId = android.provider.Settings.Secure.ANDROID_ID;
+            byte[] key = androidId.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            key = java.security.MessageDigest.getInstance("SHA-256")
+                    .digest(key);
+            byte[] data = license.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            byte[] result = new byte[data.length];
+            for (int i = 0; i < data.length; i++) {
+                result[i] = (byte) (data[i] ^ key[i % key.length]);
+            }
+            return android.util.Base64.encodeToString(result,
+                    android.util.Base64.NO_WRAP);
+        } catch (Exception e) {
+            Log.w(TAG, "encryptLicense " + e);
+            return null;
+        }
     }
 }

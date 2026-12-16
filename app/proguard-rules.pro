@@ -20,8 +20,34 @@
 -renamesourcefileattribute SourceFile
 -keepattributes SourceFile,LineNumberTable
 
-#NetGuard
--keepnames class eu.faircode.netguard.** { *; }
+#NetGuard - license protection
+-keepnames class eu.faircode.netguard.License { *; }
+-keepnames class eu.faircode.netguard.License$Tier { *; }
+-keepnames class eu.faircode.netguard.License$Info { *; }
+-keep class eu.faircode.netguard.License { *; }
+-keep class eu.faircode.netguard.License$Tier { *; }
+-keep class eu.faircode.netguard.License$Info { *; }
+-keepclassmembers class eu.faircode.netguard.License {
+    static boolean isDeviceCompromised();
+    static java.lang.String decryptLicense(java.lang.String);
+    static java.lang.String encryptLicense(java.lang.String);
+    static boolean isFeatureAccessible(android.content.Context, eu.faircode.netguard.License.Tier);
+    static eu.faircode.netguard.License.Info getInfo(android.content.Context);
+    static eu.faircode.netguard.License.Tier getTier(android.content.Context);
+    static boolean activate(android.content.Context, java.lang.String);
+    static void grantTier(android.content.Context, eu.faircode.netguard.License.Tier);
+    static void clear(android.content.Context);
+}
+-keepclassmembers class eu.faircode.netguard.License$Tier {
+    int rank;
+    java.lang.String name();
+}
+-keepclassmembers class eu.faircode.netguard.License$Info {
+    eu.faircode.netguard.License.Tier tier;
+    java.lang.String email;
+    java.lang.String reference;
+    long issued;
+}
 
 #JNI
 -keepclasseswithmembernames class * {

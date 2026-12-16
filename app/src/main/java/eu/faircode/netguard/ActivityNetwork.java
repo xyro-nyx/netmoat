@@ -50,6 +50,11 @@ public class ActivityNetwork extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         Util.setTheme(this);
         super.onCreate(savedInstanceState);
+        if (!License.isFeatureAccessible(this, License.Tier.BUDGET)) {
+            Toast.makeText(this, R.string.upgrade_required, Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
         setContentView(R.layout.activity_scroll);
 
         getSupportActionBar().setTitle(R.string.nm_title);

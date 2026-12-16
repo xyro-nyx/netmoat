@@ -547,10 +547,14 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
         // made every root-only lookup return null and crashed onPostCreate.
         String screenKey = getIntent().getStringExtra(EXTRA_SCREEN);
         if (screenKey != null) {
-            Preference target = screen.findPreference(screenKey);
-            if (target instanceof PreferenceScreen)
-                ((PreferenceFragment) getFragmentManager().findFragmentById(android.R.id.content))
-                        .setPreferenceScreen((PreferenceScreen) target);
+            if ("screen_plan".equals(screenKey) && !License.isFeatureAccessible(this, License.Tier.BUDGET)) {
+                Toast.makeText(this, R.string.upgrade_required, Toast.LENGTH_LONG).show();
+            } else {
+                Preference target = screen.findPreference(screenKey);
+                if (target instanceof PreferenceScreen)
+                    ((PreferenceFragment) getFragmentManager().findFragmentById(android.R.id.content))
+                            .setPreferenceScreen((PreferenceScreen) target);
+            }
         }
     }
 

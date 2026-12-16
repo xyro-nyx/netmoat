@@ -157,6 +157,10 @@ public class ActivityData extends AppCompatActivity {
         tvPlan.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                if (!License.isFeatureAccessible(ActivityData.this, Tier.BUDGET)) {
+                    Toast.makeText(ActivityData.this, R.string.upgrade_required, Toast.LENGTH_LONG).show();
+                    return;
+                }
                 startActivity(new Intent(ActivityData.this, ActivitySettings.class)
                         .putExtra(ActivitySettings.EXTRA_SCREEN, "screen_plan"));
             }
@@ -186,7 +190,13 @@ public class ActivityData extends AppCompatActivity {
         spPeriod.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                int selected = (position == 0 ? 0 : position == 1 ? 7 : 30);
+                int selected = (position == 0 ? 0 : position == 1 ? 7 : position == 2 ? 30 : -1);
+                boolean wantsLite = (selected < 0 || selected > 7);
+                if (wantsLite && !License.isFeatureAccessible(ActivityData.this, Tier.LITE)) {
+                    Toast.makeText(ActivityData.this, R.string.upgrade_required, Toast.LENGTH_LONG).show();
+                    spPeriod.setSelection(1);
+                    return;
+                }
                 if (selected != days) {
                     days = selected;
                     reload();
@@ -238,7 +248,7 @@ public class ActivityData extends AppCompatActivity {
             return true;
         }
         if (item.getItemId() == R.id.menu_data_export) {
-            if (!License.feature(this, Tier.LITE)) {
+            if (!License.isFeatureAccessible(this, Tier.LITE)) {
                 Toast.makeText(this, R.string.upgrade_required, Toast.LENGTH_LONG).show();
                 return true;
             }
@@ -297,7 +307,7 @@ public class ActivityData extends AppCompatActivity {
         Result result = new Result();
         long now = System.currentTimeMillis();
         long todayStart = startOfDay(now);
-        long periodStart = (days == 0 ? todayStart : now - days * DAY);
+        long periodStart = (days <= 0 ? 0 : now - days * DAY);
 
         PackageManager pm = getPackageManager();
 
@@ -571,7 +581,7 @@ public class ActivityData extends AppCompatActivity {
         for (AppUsage app : result.apps)
             max = Math.max(max, app.total());
 
-        if (!result.suspicious.isEmpty()) {
+        if (!result.suspicious.isEmpty() && License.isFeatureAccessible(this, Tier.PRO)) {
             items.add(new String[]{
                     getString(R.string.data_suspicious_title),
                     getString(R.string.data_suspicious_summary)});
@@ -693,7 +703,7 @@ public class ActivityData extends AppCompatActivity {
     }
 
     private void showCap(final AppUsage app) {
-        if (!License.feature(this, Tier.BUDGET)) {
+        if (!License.isFeatureAccessible(this, Tier.BUDGET)) {
             Toast.makeText(this, R.string.upgrade_required, Toast.LENGTH_LONG).show();
             return;
         }

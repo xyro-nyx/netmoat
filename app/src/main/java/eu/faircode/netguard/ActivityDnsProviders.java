@@ -61,6 +61,11 @@ public class ActivityDnsProviders extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         Util.setTheme(this);
         super.onCreate(savedInstanceState);
+        if (!License.isFeatureAccessible(this, License.Tier.PRO)) {
+            Toast.makeText(this, R.string.upgrade_required, Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
         setContentView(R.layout.activity_scroll);
 
         getSupportActionBar().setTitle(R.string.dns_title);
