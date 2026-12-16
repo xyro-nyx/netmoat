@@ -85,6 +85,8 @@ public class ActionReceiver extends BroadcastReceiver {
             SharedPreferences other = context.getSharedPreferences("other", Context.MODE_PRIVATE);
             other.edit().putBoolean(pkg, blocked).apply();
             ServiceSinkhole.reload("notification action", context, false);
+            androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(context)
+                    .sendBroadcast(new Intent(ActivityMain.ACTION_RULES_CHANGED));
 
             Toast.makeText(context,
                     context.getString(blocked ? R.string.msg_alert_blocked : R.string.msg_alert_allowed, pkg),

@@ -23,15 +23,20 @@ import android.app.usage.NetworkStatsManager;
 import android.app.usage.UsageStats;
 import android.app.usage.UsageStatsManager;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.os.Process;
 import android.util.Log;
 
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Heuristic detection of unusual, spyware-like mobile data use.
@@ -121,9 +126,25 @@ public class SuspiciousScanner {
 
         PackageManager pm = context.getPackageManager();
 
+        // VPN apps carry the whole tunnel's traffic on sockets that bypass every
+        // VPN, so no firewall can block them: never alert on them
+        Set<Integer> vpnUids = new HashSet<>();
+        try {
+            for (ResolveInfo ri : pm.queryIntentServices(new Intent("android.net.VpnService"), 0))
+                if (ri.serviceInfo != null) {
+                    int vuid = getUid(context, ri.serviceInfo.packageName);
+                    if (vuid >= 0)
+                        vpnUids.add(vuid);
+                }
+        } catch (Throwable ex) {
+            Log.w(TAG, "VPN apps " + ex);
+        }
+
         for (Map.Entry<Integer, long[]> entry : today.entrySet()) {
             int uid = entry.getKey();
             if (uid < 10000)
+                continue;
+            if (uid == Process.myUid() || vpnUids.contains(uid))
                 continue;
 
             long[] dir = entry.getValue();

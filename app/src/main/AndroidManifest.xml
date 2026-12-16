@@ -48,6 +48,12 @@
         android:name="android.hardware.touchscreen"
         android:required="false" />
 
+    <queries>
+        <intent>
+            <action android:name="android.net.VpnService" />
+        </intent>
+    </queries>
+
     <application
         android:name="ApplicationEx"
         android:allowBackup="false"
