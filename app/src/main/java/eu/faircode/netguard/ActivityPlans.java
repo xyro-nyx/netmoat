@@ -232,7 +232,8 @@ public class ActivityPlans extends AppCompatActivity {
                 .setTitle(getString(R.string.plans_paypal_title, name))
                 .setMessage(getString(R.string.plans_paypal_body, name))
                 .setPositiveButton(R.string.plans_paypal_pay, (dialog, which) -> {
-                    if (KoFiLinks.configured() || true) {
+                    // Store builds must not link external payment (Play/OEM policy) — email fallback
+                    if (KoFiLinks.configured() && !BuildConfig.PLAY_STORE_RELEASE) {
                         try {
                             startActivity(new Intent(Intent.ACTION_VIEW,
                                     Uri.parse(KoFiLinks.urlFor(tier))));
