@@ -49,6 +49,13 @@
     long issued;
 }
 
+# Enums are deserialized from Intent extras (ServiceSinkhole Command, etc.);
+# R8 would otherwise strip the reflective values() lookup and crash at runtime.
+-keepclassmembers enum * {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
+
 #JNI
 -keepclasseswithmembernames class * {
     native <methods>;

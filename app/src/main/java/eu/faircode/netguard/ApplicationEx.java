@@ -58,20 +58,24 @@ public class ApplicationEx extends Application {
         super.onCreate();
         Log.i(TAG, "Create version=" + Util.getSelfVersionName(this) + "/" + Util.getSelfVersionCode(this));
 
-        // Apply Theme mode (System/Light/Dark) before any activity is created
-        Util.applyNightMode(this);
+        // Credential encrypted preferences are unavailable before the first
+        // unlock (boot receiver / Direct Boot), so theme setup waits for unlock.
+        if (Util.isUserUnlocked(this)) {
+            // Apply Theme mode (System/Light/Dark) before any activity is created
+            Util.applyNightMode(this);
 
-        // Theme safety guard: if the process dies before the UI has been up
-        // for 3 seconds, the crash handler resets the theme (see below), so a
-        // broken theme value can never brick the app on every launch
-        final SharedPreferences guardPrefs = PreferenceManager.getDefaultSharedPreferences(this);
-        guardPrefs.edit().putBoolean("theme_guard", true).apply();
-        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                guardPrefs.edit().putBoolean("theme_guard", false).apply();
-            }
-        }, 3000);
+            // Theme safety guard: if the process dies before the UI has been up
+            // for 3 seconds, the crash handler resets the theme (see below), so a
+            // broken theme value can never brick the app on every launch
+            final SharedPreferences guardPrefs = PreferenceManager.getDefaultSharedPreferences(this);
+            guardPrefs.edit().putBoolean("theme_guard", true).apply();
+            new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    guardPrefs.edit().putBoolean("theme_guard", false).apply();
+                }
+            }, 3000);
+        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
             createNotificationChannels();
