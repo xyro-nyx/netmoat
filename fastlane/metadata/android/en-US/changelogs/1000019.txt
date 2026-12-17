@@ -1,1 +1,2 @@
 - Stable release: paid plans gate extras, clear HTTPS filtering guidance
+- Fixed HTTPS filtering: removed local TLS interception that broke app networking; fingerprint blocking still works via DNS/SNI
