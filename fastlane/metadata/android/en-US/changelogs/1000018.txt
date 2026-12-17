@@ -1,0 +1,6 @@
+- HTTPS filtering: save local CA as netmoat-ca.pem; document per-device CA install
+- play: tools:replace icons so Gradle merges cleanly
+- LicenseTool: parameterize product id and key prefix so other products can reuse the key toolchain
+- Add release playbook and automated release script
+- Add OEM and PhonePe app stores to distribution list
+- Professional marketing README, correct delivery flow, fixed badges and funding
