@@ -168,9 +168,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
     private Map<Integer, Integer> mapUidKnown = new HashMap<>();
     private final Map<IPKey, Map<InetAddress, IPRule>> mapUidIPFilters = new HashMap<>();
     private Map<Integer, Forward> mapForward = new HashMap<>();
-    private Set<Integer> httpsExempt = Collections.emptySet();
     private DnsProxy dnsProxy;
-    private TlsFilter tlsFilter;
     private Map<Integer, Boolean> mapNotify = new HashMap<>();
     private ReentrantReadWriteLock lock = new ReentrantReadWriteLock(true);
 
@@ -1738,7 +1736,6 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
             prepareFingerprintBlocked();
             prepareMalwareList();
             prepareUidIPFilters(null);
-            startTlsFilter(prefs);
             prepareForwarding();
         } else {
             lock.writeLock().lock();
@@ -1749,7 +1746,6 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
             mapFingerprint.clear();
             mapUidIPFilters.clear();
             mapForward.clear();
-            stopTlsFilter();
             lock.writeLock().unlock();
         }
 
@@ -1830,7 +1826,6 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
         mapFingerprint.clear();
         mapUidIPFilters.clear();
         mapForward.clear();
-        stopTlsFilter();
         mapNotify.clear();
         lock.writeLock().unlock();
     }
@@ -3159,29 +3154,6 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
         lock.writeLock().unlock();
     }
 
-    private void startTlsFilter(SharedPreferences prefs) {
-        boolean want = prefs.getBoolean("https_filter", false) &&
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.N;
-        if (want) {
-            if (tlsFilter == null || !tlsFilter.isRunning()) {
-                stopTlsFilter();
-                tlsFilter = new TlsFilter(this);
-                if (!tlsFilter.start()) {
-                    Log.e(TAG, "HTTPS filter failed to start");
-                    tlsFilter = null;
-                }
-            }
-        } else
-            stopTlsFilter();
-    }
-
-    private void stopTlsFilter() {
-        if (tlsFilter != null) {
-            tlsFilter.stop();
-            tlsFilter = null;
-        }
-    }
-
     private void prepareForwarding() {
         lock.writeLock().lock();
         mapForward.clear();
@@ -3220,32 +3192,6 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
             mapForward.put(53, fwd);
             Log.i(TAG, "Encrypted DNS upstream " + upstream + " " +
                     prefs.getString("dns_upstream_value", "") + " -> " + fwd.raddr + "/" + fwd.rport);
-        }
-
-        // Apps exempted from HTTPS interception (uids)
-        Set<String> https_apps = prefs.getStringSet("https_filter_apps", Collections.<String>emptySet());
-        Set<Integer> https_uids = new HashSet<>();
-        for (String uid : https_apps)
-            try {
-                https_uids.add(Integer.parseInt(uid));
-            } catch (NumberFormatException ignored) {
-            }
-        httpsExempt = https_uids;
-
-        // Local HTTPS filter: redirect TCP 443 to the TLS-terminating proxy
-        if (prefs.getBoolean("https_filter", false) &&
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.N &&
-                tlsFilter != null && tlsFilter.isRunning() &&
-                !mapForward.containsKey(443)) {
-            Forward fwd = new Forward();
-            fwd.protocol = 6;
-            fwd.dport = 443;
-            fwd.raddr = TlsFilter.HOST;
-            fwd.rport = TlsFilter.PORT;
-            fwd.ruid = Process.myUid(); // never intercept our own connections
-            mapForward.put(443, fwd);
-            Log.i(TAG, "HTTPS filter " + fwd.raddr + "/" + fwd.rport +
-                    " exempt=" + https_uids.size());
         }
 
         lock.writeLock().unlock();
@@ -3636,13 +3582,9 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
         if (packet.allowed) {
             if (mapForward.containsKey(packet.dport)) {
                 Forward fwd = mapForward.get(packet.dport);
-                boolean https = (fwd.dport == 443 && fwd.rport == TlsFilter.PORT);
-                if (https && packet.protocol == 17 /* UDP */) {
-                    // QUIC would bypass the HTTPS filter: block it so apps fall back to TCP
-                    Log.i(TAG, "HTTPS filter blocked QUIC uid=" + packet.uid);
-                } else if (fwd.ruid == packet.uid || (https && httpsExempt.contains(packet.uid))) {
+                if (fwd.ruid == packet.uid)
                     allowed = new Allowed();
-                } else {
+                else {
                     allowed = new Allowed(fwd.raddr, fwd.rport);
                     packet.data = "> " + fwd.raddr + "/" + fwd.rport;
                 }
@@ -4543,7 +4485,6 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
             dnsProxy.stop();
             dnsProxy = null;
         }
-        stopTlsFilter();
         synchronized (this) {
             Log.i(TAG, "Destroy");
             if (fgHandler != null) {

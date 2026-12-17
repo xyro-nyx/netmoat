@@ -47,7 +47,6 @@ import android.preference.PreferenceFragment;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 import android.preference.TwoStatePreference;
-import android.security.KeyChain;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
@@ -87,7 +86,6 @@ import java.net.URL;
 import java.net.UnknownHostException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -110,8 +108,6 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
     private static final int REQUEST_HOSTS = 3;
     private static final int REQUEST_HOSTS_APPEND = 4;
     private static final int REQUEST_CALL = 5;
-    private static final int REQUEST_CA = 6;
-    private static final int REQUEST_CA_SAVE = 7;
 
     private AlertDialog dialogFilter = null;
 
@@ -339,65 +335,6 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
                 return true;
             }
         });
-
-        // HTTPS filtering: install the local CA certificate
-        Preference pref_https_ca = screen.findPreference("https_install_ca");
-        if (pref_https_ca != null)
-            pref_https_ca.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
-                @Override
-                public boolean onPreferenceClick(Preference preference) {
-                    try {
-                        Intent intent = KeyChain.createInstallIntent();
-                        intent.putExtra(KeyChain.EXTRA_NAME, "NetMoat HTTPS Filter CA");
-                        intent.putExtra(KeyChain.EXTRA_CERTIFICATE, TlsFilter.getCaDer(ActivitySettings.this));
-                        startActivityForResult(intent, REQUEST_CA);
-                    } catch (Throwable ex) {
-                        Log.e(TAG, ex.toString() + "\n" + Log.getStackTraceString(ex));
-                        Toast.makeText(ActivitySettings.this, R.string.https_ca_failed, Toast.LENGTH_LONG).show();
-                    }
-                    return true;
-                }
-            });
-
-        // HTTPS filtering: save the local CA certificate (.pem) to a file
-        Preference pref_https_save_ca = screen.findPreference("https_save_ca");
-        if (pref_https_save_ca != null)
-            pref_https_save_ca.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
-                @Override
-                public boolean onPreferenceClick(Preference preference) {
-                    try {
-                        Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
-                        intent.addCategory(Intent.CATEGORY_OPENABLE);
-                        intent.setType("*/*");
-                        intent.putExtra(Intent.EXTRA_TITLE, "netmoat-ca.pem");
-                        startActivityForResult(intent, REQUEST_CA_SAVE);
-                    } catch (Throwable ex) {
-                        Log.e(TAG, ex.toString() + "\n" + Log.getStackTraceString(ex));
-                        Toast.makeText(ActivitySettings.this, R.string.https_ca_save_failed, Toast.LENGTH_LONG).show();
-                    }
-                    return true;
-                }
-            });
-
-        // HTTPS filtering: apps that bypass interception
-        MultiSelectListPreference pref_https_apps = (MultiSelectListPreference) screen.findPreference("https_filter_apps");
-        if (pref_https_apps != null) {
-            List<String[]> rows = new ArrayList<>();
-            for (ApplicationInfo ai : getPackageManager().getInstalledApplications(0))
-                if (ai.uid != android.os.Process.myUid())
-                    rows.add(new String[]{
-                            ai.loadLabel(getPackageManager()).toString() + " (" + ai.packageName + ")",
-                            Integer.toString(ai.uid)});
-            Collections.sort(rows, (a, b) -> a[0].compareToIgnoreCase(b[0]));
-            List<String> labels = new ArrayList<>();
-            List<String> values = new ArrayList<>();
-            for (String[] row : rows) {
-                labels.add(row[0]);
-                values.add(row[1]);
-            }
-            pref_https_apps.setEntries(labels.toArray(new CharSequence[0]));
-            pref_https_apps.setEntryValues(values.toArray(new CharSequence[0]));
-        }
 
         // Hosts file settings
         Preference pref_block_domains = screen.findPreference("use_hosts");
@@ -937,21 +874,6 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
         } else if ("use_hosts".equals(name))
             ServiceSinkhole.reload("changed " + name, this, false);
 
-        else if ("https_filter".equals(name)) {
-            boolean https = prefs.getBoolean(name, false);
-            if (https && Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
-                prefs.edit().putBoolean(name, false).apply();
-                ((TwoStatePreference) getPreferenceScreen().findPreference(name)).setChecked(false);
-                Toast.makeText(ActivitySettings.this, R.string.https_needs_nougat, Toast.LENGTH_LONG).show();
-            } else {
-                if (https)
-                    Toast.makeText(ActivitySettings.this, R.string.https_install_hint, Toast.LENGTH_LONG).show();
-                ServiceSinkhole.reload("changed " + name, this, false);
-            }
-
-        } else if ("https_filter_apps".equals(name))
-            ServiceSinkhole.reload("changed " + name, this, false);
-
         else if ("vpn4".equals(name)) {
             String vpn4 = prefs.getString(name, null);
             try {
@@ -1204,23 +1126,6 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
         } else if (requestCode == REQUEST_HOSTS_APPEND) {
             if (resultCode == RESULT_OK && data != null)
                 handleHosts(data, true);
-
-        } else if (requestCode == REQUEST_CA) {
-            Toast.makeText(this, resultCode == RESULT_OK
-                    ? R.string.https_ca_installed : R.string.https_ca_failed, Toast.LENGTH_LONG).show();
-
-        } else if (requestCode == REQUEST_CA_SAVE) {
-            boolean ok = false;
-            if (resultCode == RESULT_OK && data != null && data.getData() != null)
-                try {
-                    OutputStream out = getContentResolver().openOutputStream(data.getData());
-                    out.write(TlsFilter.getCaPem(ActivitySettings.this));
-                    out.close();
-                    ok = true;
-                } catch (Throwable ex) {
-                    Log.e(TAG, ex.toString() + "\n" + Log.getStackTraceString(ex));
-                }
-            Toast.makeText(this, ok ? R.string.https_ca_saved : R.string.https_ca_save_failed, Toast.LENGTH_LONG).show();
 
         } else {
             Log.w(TAG, "Unknown activity result request=" + requestCode);

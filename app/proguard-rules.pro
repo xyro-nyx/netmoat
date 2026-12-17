@@ -93,7 +93,3 @@
 
 #AdMob
 -dontwarn com.google.android.gms.internal.**
-
-# BouncyCastle (local HTTPS filtering)
--keep class org.bouncycastle.** { *; }
--dontwarn org.bouncycastle.**
