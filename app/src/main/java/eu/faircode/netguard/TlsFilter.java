@@ -221,6 +221,19 @@ public class TlsFilter {
         }
     }
 
+    /**
+     * PEM text of the local CA certificate ("netmoat-ca.pem"), for saving
+     * to a file the user can install as a user CA or inspect/share.
+     */
+    public static byte[] getCaPem(Context context) {
+        String body = android.util.Base64.encodeToString(getCaDer(context), android.util.Base64.NO_WRAP);
+        StringBuilder pem = new StringBuilder("-----BEGIN CERTIFICATE-----\n");
+        for (int i = 0; i < body.length(); i += 64)
+            pem.append(body, i, Math.min(body.length(), i + 64)).append('\n');
+        pem.append("-----END CERTIFICATE-----\n");
+        return pem.toString().getBytes(java.nio.charset.StandardCharsets.US_ASCII);
+    }
+
     private static byte[] readFile(File file) throws IOException {
         FileInputStream in = new FileInputStream(file);
         try {

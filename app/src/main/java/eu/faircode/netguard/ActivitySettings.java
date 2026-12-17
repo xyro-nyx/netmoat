@@ -111,6 +111,7 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
     private static final int REQUEST_HOSTS_APPEND = 4;
     private static final int REQUEST_CALL = 5;
     private static final int REQUEST_CA = 6;
+    private static final int REQUEST_CA_SAVE = 7;
 
     private AlertDialog dialogFilter = null;
 
@@ -352,6 +353,26 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
                     } catch (Throwable ex) {
                         Log.e(TAG, ex.toString() + "\n" + Log.getStackTraceString(ex));
                         Toast.makeText(ActivitySettings.this, R.string.https_ca_failed, Toast.LENGTH_LONG).show();
+                    }
+                    return true;
+                }
+            });
+
+        // HTTPS filtering: save the local CA certificate (.pem) to a file
+        Preference pref_https_save_ca = screen.findPreference("https_save_ca");
+        if (pref_https_save_ca != null)
+            pref_https_save_ca.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+                @Override
+                public boolean onPreferenceClick(Preference preference) {
+                    try {
+                        Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                        intent.addCategory(Intent.CATEGORY_OPENABLE);
+                        intent.setType("*/*");
+                        intent.putExtra(Intent.EXTRA_TITLE, "netmoat-ca.pem");
+                        startActivityForResult(intent, REQUEST_CA_SAVE);
+                    } catch (Throwable ex) {
+                        Log.e(TAG, ex.toString() + "\n" + Log.getStackTraceString(ex));
+                        Toast.makeText(ActivitySettings.this, R.string.https_ca_save_failed, Toast.LENGTH_LONG).show();
                     }
                     return true;
                 }
@@ -1186,6 +1207,19 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
         } else if (requestCode == REQUEST_CA) {
             Toast.makeText(this, resultCode == RESULT_OK
                     ? R.string.https_ca_installed : R.string.https_ca_failed, Toast.LENGTH_LONG).show();
+
+        } else if (requestCode == REQUEST_CA_SAVE) {
+            boolean ok = false;
+            if (resultCode == RESULT_OK && data != null && data.getData() != null)
+                try {
+                    OutputStream out = getContentResolver().openOutputStream(data.getData());
+                    out.write(TlsFilter.getCaPem(ActivitySettings.this));
+                    out.close();
+                    ok = true;
+                } catch (Throwable ex) {
+                    Log.e(TAG, ex.toString() + "\n" + Log.getStackTraceString(ex));
+                }
+            Toast.makeText(this, ok ? R.string.https_ca_saved : R.string.https_ca_save_failed, Toast.LENGTH_LONG).show();
 
         } else {
             Log.w(TAG, "Unknown activity result request=" + requestCode);

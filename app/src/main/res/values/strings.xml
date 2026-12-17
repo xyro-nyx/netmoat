@@ -713,6 +713,10 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="https_install_hint">Install the CA certificate below first, then choose which apps to filter</string>
     <string name="https_ca_installed">CA certificate installed</string>
     <string name="https_ca_failed">CA certificate not installed</string>
+    <string name="setting_https_save_ca">Save CA certificate</string>
+    <string name="summary_https_save_ca">Save this phone\'s CA certificate as netmoat-ca.pem to install later or on another device</string>
+    <string name="https_ca_saved">CA certificate saved (netmoat-ca.pem)</string>
+    <string name="https_ca_save_failed">Could not save CA certificate</string>
     <string name="smartdns_mode_changed">Smart DNS mode: %1$s</string>
     <string name="privdns_banner_text">Android Private DNS is ON. This can interfere with filtering. Set Private DNS to Off for reliable filtering.</string>
     <string name="privdns_banner_button">Open network settings</string>

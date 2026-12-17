@@ -439,6 +439,11 @@
                 android:key="https_install_ca"
                 android:summary="@string/summary_https_install_ca"
                 android:title="@string/setting_https_install_ca" />
+            <Preference
+                android:dependency="filter"
+                android:key="https_save_ca"
+                android:summary="@string/summary_https_save_ca"
+                android:title="@string/setting_https_save_ca" />
             <EditTextPreference
                 inputType="phone"
                 android:hint="10.1.10.1"
