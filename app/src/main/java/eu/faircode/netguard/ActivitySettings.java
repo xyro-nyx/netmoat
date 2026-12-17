@@ -348,6 +348,7 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
                 public boolean onPreferenceClick(Preference preference) {
                     try {
                         Intent intent = KeyChain.createInstallIntent();
+                        intent.putExtra(KeyChain.EXTRA_NAME, "NetMoat HTTPS Filter CA");
                         intent.putExtra(KeyChain.EXTRA_CERTIFICATE, TlsFilter.getCaDer(ActivitySettings.this));
                         startActivityForResult(intent, REQUEST_CA);
                     } catch (Throwable ex) {

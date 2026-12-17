@@ -30,8 +30,8 @@ import android.util.Log;
  * billing service and no SKU anywhere in the app. Upstream features that were
  * sold as individual SKUs (log, filter, notifications, speed graph, theme)
  * are free in NetMoat, so every check returns true. Supporter plans live in
- * {@link License} / {@link ActivityPlans} and only unlock convenience extras
- * after beta; the security features are never gated here.
+ * {@link License} / {@link ActivityPlans} and unlock convenience extras with a
+ * paid key; the security features are never gated here.
  */
 public class IAB {
     private static final String TAG = "NetMoat.IAB";

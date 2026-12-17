@@ -9,7 +9,7 @@
     <string name="app_first">Great care has been taken to develop and test NetMoat, however it is impossible to guarantee NetMoat will work correctly on every device.</string>
     <string name="app_agree">I agree</string>
     <string name="app_disagree">I disagree</string>
-    <string name="app_support">NetMoat is free while in beta. If it helps you, you can support development with a plan.</string>
+    <string name="app_support">NetMoat is a stable release with no ads and no tracking. The core firewall is free; a paid plan unlocks extra convenience features and supports development.</string>
     <string name="app_qap">
         Google was going to remove the app from the Play Store because it requested permission to query all apps.
         Five appeals and providing a good justification about why this permission is needed were rejected.
@@ -309,7 +309,7 @@ Your internet traffic is not being sent to a remote VPN server.</string>
 
     <!-- Plans and offline supporter licenses -->
     <string name="plans_current">Current plan: %1$s</string>
-    <string name="plans_intro">NetMoat is free while in beta: every protection feature is unlocked for everyone, with no ads and no tracking. The plans below fund development and will unlock the extra convenience features after beta. Prices are one-time and in USD; local taxes may apply.</string>
+    <string name="plans_intro">NetMoat is a stable release with no ads and no tracking. The core firewall is free; the plans below unlock extra convenience features and fund development. Prices are one-time and in USD; local taxes may apply.</string>
     <string name="plans_free">Free</string>
     <string name="plans_lite">Lite</string>
     <string name="plans_budget">Budget</string>
@@ -704,17 +704,17 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="dns_fingerprint_on">Fingerprint blocking enabled</string>
     <string name="dns_fingerprint_off">Fingerprint blocking disabled</string>
     <string name="setting_https_filter">HTTPS filtering</string>
-    <string name="summary_https_filter">Intercept HTTPS connections locally to filter them. Requires the CA certificate installed and Android 7+. Off by default.</string>
+    <string name="summary_https_filter">Intercept HTTPS locally to filter it. Off by default. Most apps will block the connection unless they trust this phone\'s CA; add broken apps to the bypass list.</string>
     <string name="setting_https_filter_apps">Apps bypassing HTTPS filtering</string>
-    <string name="summary_https_filter_apps">Selected apps connect directly without interception</string>
+    <string name="summary_https_filter_apps">Selected apps connect directly without interception (use this for apps that lose network)</string>
     <string name="setting_https_install_ca">Install CA certificate</string>
-    <string name="summary_https_install_ca">Install the local CA so filtered apps can trust the interceptor</string>
+    <string name="summary_https_install_ca">Install this phone\'s locally generated CA (needed once per device; reinstall after clearing app data)</string>
     <string name="https_needs_nougat">HTTPS filtering requires Android 7 or newer</string>
-    <string name="https_install_hint">Install the CA certificate below first, then choose which apps to filter</string>
-    <string name="https_ca_installed">CA certificate installed</string>
-    <string name="https_ca_failed">CA certificate not installed</string>
+    <string name="https_install_hint">HTTPS filtering on. If apps lose network: install/save the CA below, then add those apps to the bypass list (many apps never trust user CAs).</string>
+    <string name="https_ca_installed">CA certificate install finished</string>
+    <string name="https_ca_failed">CA certificate not installed (you can also Save CA and install it from Settings &gt; Security)</string>
     <string name="setting_https_save_ca">Save CA certificate</string>
-    <string name="summary_https_save_ca">Save this phone\'s CA certificate as netmoat-ca.pem to install later or on another device</string>
+    <string name="summary_https_save_ca">Save this phone\'s CA as netmoat-ca.pem (install from Settings &gt; Security &gt; Encryption &amp; credentials &gt; Install a certificate &gt; CA certificate)</string>
     <string name="https_ca_saved">CA certificate saved (netmoat-ca.pem)</string>
     <string name="https_ca_save_failed">Could not save CA certificate</string>
     <string name="smartdns_mode_changed">Smart DNS mode: %1$s</string>

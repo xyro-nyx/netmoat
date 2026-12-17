@@ -40,9 +40,9 @@ import androidx.preference.PreferenceManager;
 /**
  * Plans and supporter licenses.
  *
- * During the beta everything is free. The paid plans exist so that people can
- * fund the project without ads, tracking or a Play services dependency. Keys
- * are signed offline and verified with {@link License}; no server is involved.
+ * The core firewall is free. Paid plans unlock convenience extras and let
+ * people fund the project without ads, tracking or a Play services dependency.
+ * Keys are signed offline and verified with {@link License}; no server involved.
  */
 public class ActivityPlans extends AppCompatActivity {
     private static final String TAG = "NetMoat.Plans";
