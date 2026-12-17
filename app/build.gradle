@@ -11,10 +11,10 @@ android {
 
     defaultConfig {
         applicationId = "io.github.xyronyx.netmoat"
-        versionName = "1.0.2"
+        versionName = "1.0.3"
         minSdkVersion 23
         targetSdkVersion 36
-        versionCode = 1000018
+        versionCode = 1000019
         archivesBaseName = "NetMoat-v$versionName"
         // PAYWALL=true makes License.feature() enforce Lite/Budget/Pro gates.
         buildConfigField "boolean", "PAYWALL", "true"
