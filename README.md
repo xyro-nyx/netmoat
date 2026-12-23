@@ -152,3 +152,13 @@ NetMoat modifications Copyright 2026 NetMoat contributors. See
 [LICENSE](LICENSE) for the full text.
 
 Support: xyro-nyx@proton.me · Bugs and ideas: [GitHub issues](https://github.com/xyro-nyx/netmoat/issues) · Coffee: [Ko-fi](https://ko-fi.com/xyronyx)
+
+## Related repositories
+
+In order:
+
+1. [xyro-nyx](https://github.com/xyro-nyx) — profile and project index
+2. [thesentientproject.github.io](https://github.com/xyro-nyx/thesentientproject.github.io) — project website
+3. [sentient-inference](https://github.com/xyro-nyx/sentient-inference) — AI inference gateway
+4. [sentient-override](https://github.com/xyro-nyx/sentient-override) — browser extension for AI agents
+5. **This repository** — no-root Android firewall
