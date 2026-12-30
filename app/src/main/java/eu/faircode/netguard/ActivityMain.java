@@ -39,6 +39,7 @@ import android.provider.Settings;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
+import android.text.Html;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ImageSpan;
 import android.text.InputType;
@@ -57,6 +58,7 @@ import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -74,8 +76,12 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.net.MalformedURLException;
+import java.nio.charset.StandardCharsets;
 import java.net.URL;
 import java.util.List;
 
@@ -1394,6 +1400,15 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
             }
         });
 
+        // Handle license text
+        Button btnLicense = view.findViewById(R.id.btnLicense);
+        btnLicense.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                showLicenseDialog();
+            }
+        });
+
         // Show dialog
         dialogAbout = new AlertDialog.Builder(this)
                 .setView(view)
@@ -1406,6 +1421,51 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
                 })
                 .create();
         dialogAbout.show();
+    }
+
+    private void showLicenseDialog() {
+        String text = readRawText(R.raw.gplv3);
+        String changes = getString(R.string.app_license_changes);
+
+        TextView tv = new TextView(this);
+        tv.setTextAppearance(android.R.style.TextAppearance_Small);
+        tv.setTextSize(12f);
+        tv.setLineSpacing(2f, 1f);
+        tv.setText(Html.fromHtml("<b>" + getString(R.string.app_name) + " license</b><br><br>" +
+                changes.replace("\n", "<br>") + "<br><br>" +
+                text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\n", "<br>")));
+        tv.setMovementMethod(LinkMovementMethod.getInstance());
+
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(tv);
+
+        dialogAbout = new AlertDialog.Builder(this)
+                .setTitle(R.string.menu_license)
+                .setView(scroll)
+                .setCancelable(true)
+                .setPositiveButton(android.R.string.ok, null)
+                .setOnDismissListener(new DialogInterface.OnDismissListener() {
+                    @Override
+                    public void onDismiss(DialogInterface dialogInterface) {
+                        dialogAbout = null;
+                    }
+                })
+                .create();
+        dialogAbout.show();
+    }
+
+    private String readRawText(int id) {
+        try (InputStream is = getResources().openRawResource(id);
+             BufferedReader r = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
+            StringBuilder sb = new StringBuilder();
+            String line;
+            while ((line = r.readLine()) != null) {
+                sb.append(line).append('\n');
+            }
+            return sb.toString();
+        } catch (Exception e) {
+            return getString(R.string.app_license_unavailable);
+        }
     }
 
     private void showEnterLicenseDialog() {
