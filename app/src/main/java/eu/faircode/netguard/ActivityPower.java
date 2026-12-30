@@ -89,6 +89,7 @@ public class ActivityPower extends AppCompatActivity {
         Util.setTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_scroll);
+        GlassHelper.apply(this);
 
         getSupportActionBar().setTitle(R.string.pm_title);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);

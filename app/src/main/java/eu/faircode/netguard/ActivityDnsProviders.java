@@ -67,6 +67,7 @@ public class ActivityDnsProviders extends AppCompatActivity {
             return;
         }
         setContentView(R.layout.activity_scroll);
+        GlassHelper.apply(this);
 
         getSupportActionBar().setTitle(R.string.dns_title);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);

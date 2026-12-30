@@ -4,6 +4,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@drawable/glass_panel"
+    android:id="@+id/glass_root"
     android:paddingBottom="20dp"
     android:paddingEnd="20dp"
     android:paddingLeft="20dp"

@@ -133,6 +133,7 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
             Log.i(TAG, "SDK=" + Build.VERSION.SDK_INT);
             super.onCreate(savedInstanceState);
             setContentView(R.layout.android);
+            GlassHelper.apply(this);
             return;
         }
 
@@ -141,12 +142,14 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
             Log.i(TAG, "Xposed running");
             super.onCreate(savedInstanceState);
             setContentView(R.layout.xposed);
+            GlassHelper.apply(this);
             return;
         }
 
         Util.setTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.main);
+        GlassHelper.apply(this);
 
         running = true;
 
@@ -220,6 +223,7 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
                             // Show dialog
                             LayoutInflater inflater = LayoutInflater.from(ActivityMain.this);
                             View view = inflater.inflate(R.layout.vpn, null, false);
+                            GlassHelper.applyView(this, view);
                             dialogVpn = new AlertDialog.Builder(ActivityMain.this)
                                     .setView(view)
                                     .setCancelable(false)
@@ -390,6 +394,7 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
             // Create view
             LayoutInflater inflater = LayoutInflater.from(this);
             View view = inflater.inflate(R.layout.first, null, false);
+            GlassHelper.applyView(this, view);
 
             TextView tvFirst = view.findViewById(R.id.tvFirst);
             TextView tvEula = view.findViewById(R.id.tvEula);
@@ -1147,6 +1152,7 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
                 if (!prefs.getBoolean("nodoze", false)) {
                     LayoutInflater inflater = LayoutInflater.from(this);
                     View view = inflater.inflate(R.layout.doze, null, false);
+                    GlassHelper.applyView(this, view);
                     final CheckBox cbDontAsk = view.findViewById(R.id.cbDontAsk);
                     dialogDoze = new AlertDialog.Builder(this)
                             .setView(view)
@@ -1191,6 +1197,7 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
                     if (!prefs.getBoolean("nodata", false)) {
                         LayoutInflater inflater = LayoutInflater.from(this);
                         View view = inflater.inflate(R.layout.datasaving, null, false);
+                        GlassHelper.applyView(this, view);
                         final CheckBox cbDontAsk = view.findViewById(R.id.cbDontAsk);
                         dialogDoze = new AlertDialog.Builder(this)
                                 .setView(view)
@@ -1233,6 +1240,7 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
         // Create view
         LayoutInflater inflater = LayoutInflater.from(this);
         View view = inflater.inflate(R.layout.legend, null, false);
+        GlassHelper.applyView(this, view);
         ImageView ivLockdownOn = view.findViewById(R.id.ivLockdownOn);
         ImageView ivWifiOn = view.findViewById(R.id.ivWifiOn);
         ImageView ivWifiOff = view.findViewById(R.id.ivWifiOff);
@@ -1365,6 +1373,7 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
         // Create view
         LayoutInflater inflater = LayoutInflater.from(this);
         View view = inflater.inflate(R.layout.about, null, false);
+        GlassHelper.applyView(this, view);
         TextView tvVersionName = view.findViewById(R.id.tvVersionName);
         TextView tvVersionCode = view.findViewById(R.id.tvVersionCode);
         Button btnRate = view.findViewById(R.id.btnRate);

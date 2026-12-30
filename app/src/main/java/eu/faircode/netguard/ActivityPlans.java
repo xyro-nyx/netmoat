@@ -57,6 +57,7 @@ public class ActivityPlans extends AppCompatActivity {
         Util.setTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_scroll);
+        GlassHelper.apply(this);
 
         getSupportActionBar().setTitle(R.string.plans_title);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);

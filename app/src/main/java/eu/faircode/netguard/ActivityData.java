@@ -136,6 +136,7 @@ public class ActivityData extends AppCompatActivity {
         Util.setTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_data);
+        GlassHelper.apply(this);
 
         getSupportActionBar().setTitle(R.string.data_title);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);

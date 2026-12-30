@@ -57,6 +57,7 @@ public class ActivityDns extends AppCompatActivity {
         Util.setTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.resolving);
+        GlassHelper.apply(this);
 
         getSupportActionBar().setTitle(R.string.setting_show_resolved);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);

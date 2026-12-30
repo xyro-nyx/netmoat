@@ -67,6 +67,7 @@ public class ActivityForwarding extends AppCompatActivity {
         Util.setTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.forwarding);
+        GlassHelper.apply(this);
         running = true;
 
         getSupportActionBar().setTitle(R.string.setting_forwarding);

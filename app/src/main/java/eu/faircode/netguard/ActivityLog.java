@@ -96,6 +96,7 @@ public class ActivityLog extends AppCompatActivity implements SharedPreferences.
         Util.setTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.logging);
+        GlassHelper.apply(this);
         running = true;
 
         // Action bar

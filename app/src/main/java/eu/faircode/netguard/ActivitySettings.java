@@ -776,7 +776,7 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
             recreate();
         }
 
-        else if ("dark_mode".equals(name))
+        else if ("dark_mode".equals(name) || "glass_ui".equals(name))
             recreate();
 
         else if ("subnet".equals(name))
