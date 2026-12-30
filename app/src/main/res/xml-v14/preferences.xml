@@ -283,6 +283,11 @@
                 android:key="glass_ui"
                 android:summary="@string/summary_glass_ui"
                 android:title="@string/setting_glass_ui" />
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:key="block_trackers"
+                android:summary="@string/summary_block_trackers"
+                android:title="@string/setting_block_trackers" />
         </PreferenceCategory>
     </PreferenceScreen>
 

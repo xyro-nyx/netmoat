@@ -65,6 +65,8 @@ project for people who want **real control without giving up privacy**:
 **Privacy & control**
 
 - Per-app Wi-Fi / mobile blocking, no root required
+- Built-in tracker/ad blocklist (toggle in Settings) that blocks known analytics,
+  ad-network, and SDK domains, including subdomains
 - Foreground-only lockdown: only the app on screen stays online, with a grace
   period for media, calls, and downloads
 - Always-on VPN and Android "Block connections without VPN" compatible — full

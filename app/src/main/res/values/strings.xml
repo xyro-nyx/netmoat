@@ -5,6 +5,8 @@
     <string name="menu_license">License</string>
     <string name="setting_glass_ui">Glass UI</string>
     <string name="summary_glass_ui">Frosted glass panels with backdrop blur on screens</string>
+    <string name="setting_block_trackers">Block trackers</string>
+    <string name="summary_block_trackers">Block known ad and tracker domains</string>
     <string name="app_license_changes" translatable="false">Compared to NetGuard by M. Bokhorst (M66B), NetMoat changes include:\n\u2022 Rebranded as NetMoat with a new app identity (shield-and-waves logo)\n\u2022 Per-app data-plan limits, usage caps, and smart saving\n\u2022 DNS lab with multiple resolvers, latency benchmarking, and failover\n\u2022 Supporter license-key activation (offline, RSA-signed keys)\n\u2022 compileSdk 36 / NDK 28; universal 4-ABI APK\n\nThe NetGuard name and trademarks belong to their respective owners.</string>
     <string name="app_license_unavailable">License text could not be loaded.</string>
     <string name="app_android">NetMoat requires Android 5.1 or later</string>

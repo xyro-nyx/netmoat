@@ -162,6 +162,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
     private long last_hosts_modified = 0;
     private long last_malware_modified = 0;
     private Map<String, Boolean> mapHostsBlocked = new HashMap<>();
+    private Map<String, Boolean> mapTrackersBlocked = new HashMap<>();
     private Map<String, Boolean> mapMalware = new HashMap<>();
     private Map<String, Boolean> mapFingerprint = new HashMap<>();
     private Map<Integer, Boolean> mapUidAllowed = new HashMap<>();
@@ -2914,9 +2915,55 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
         }
     }
 
+    private void loadTrackersBlocked() {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(ServiceSinkhole.this);
+        boolean use = prefs.getBoolean("block_trackers", false);
+        lock.writeLock().lock();
+        try {
+            mapTrackersBlocked.clear();
+            if (!use) {
+                Log.i(TAG, "Trackers blocklist use=false");
+                return;
+            }
+            BufferedReader br = null;
+            int count = 0;
+            try {
+                br = new BufferedReader(new InputStreamReader(getResources().openRawResource(R.raw.trackers)));
+                String line;
+                while ((line = br.readLine()) != null) {
+                    int hash = line.indexOf('#');
+                    if (hash >= 0)
+                        line = line.substring(0, hash);
+                    line = line.trim();
+                    if (line.length() > 0) {
+                        String[] words = line.split("\\s+");
+                        if (words.length == 2) {
+                            mapTrackersBlocked.put(words[1].toLowerCase(Locale.ROOT), true);
+                            count++;
+                        } else
+                            Log.i(TAG, "Invalid trackers line: " + line);
+                    }
+                }
+            } catch (IOException ex) {
+                Log.e(TAG, ex.toString() + "\n" + Log.getStackTraceString(ex));
+            } finally {
+                if (br != null)
+                    try {
+                        br.close();
+                    } catch (IOException exex) {
+                        Log.e(TAG, exex.toString() + "\n" + Log.getStackTraceString(exex));
+                    }
+            }
+            Log.i(TAG, count + " tracker domains read");
+        } finally {
+            lock.writeLock().unlock();
+        }
+    }
+
     private void prepareHostsBlocked() {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(ServiceSinkhole.this);
         boolean use_hosts = prefs.getBoolean("filter", false) && prefs.getBoolean("use_hosts", false);
+        loadTrackersBlocked();
         File hosts = new File(getFilesDir(), "hosts.txt");
         if (!use_hosts || !hosts.exists() || !hosts.canRead()) {
             Log.i(TAG, "Hosts file use=" + use_hosts + " exists=" + hosts.exists());
@@ -3379,6 +3426,7 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
 
     private boolean isDomainListed(String name) {
         return (mapHostsBlocked.containsKey(name) && mapHostsBlocked.get(name)) ||
+                (mapTrackersBlocked.containsKey(name) && mapTrackersBlocked.get(name)) ||
                 (mapFingerprint.containsKey(name) && mapFingerprint.get(name));
     }
 
@@ -4348,6 +4396,12 @@ public class ServiceSinkhole extends VpnService implements SharedPreferences.OnS
             else if (state != State.none)
                 startForeground(NOTIFY_WAITING, getWaitingNotification());
             Log.d(TAG, "Start foreground state=" + state.toString());
+        } else if ("block_trackers".equals(name)) {
+            Log.i(TAG, "Trackers blocklist changed");
+            if (prefs.getBoolean("filter", false)) {
+                prepareHostsBlocked();
+                prepareFingerprintBlocked();
+            }
         }
     }
 
