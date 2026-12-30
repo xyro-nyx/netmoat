@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="branding/netmoat-banner-1024x500.png" alt="NetMoat — the no-root Android firewall" width="720">
+  <img src="branding/netmoat-icon.png" alt="NetMoat app icon" width="96" />
 </p>
 
 <h1 align="center">NetMoat</h1>
 
-<p align="center"><b>Your phone. Your rules. No root, no cloud, no tracking.</b></p>
+<p align="center"><b>The no-root Android firewall — your phone, your rules.</b></p>
 
 <p align="center">
   Block any app from the internet, tame your data plan, and run a DNS lab —
@@ -16,9 +16,24 @@
   <a href="https://github.com/xyro-nyx/netmoat/releases/latest"><img src="https://img.shields.io/github/v/release/xyro-nyx/netmoat?logo=github&amp;style=flat-square" alt="Latest release"></a>
   <a href="https://github.com/xyro-nyx/netmoat/releases"><img src="https://img.shields.io/github/downloads/xyro-nyx/netmoat/total?style=flat-square" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/Android-6.0%2B-3DDC84?logo=android&amp;logoColor=white&amp;style=flat-square" alt="Android 6.0+">
+  <img src="https://img.shields.io/badge/root-not%20required-13AB95?style=flat-square" alt="No root required">
   <img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square" alt="GPL-3.0">
   <img src="https://img.shields.io/badge/tracking-none-brightgreen?style=flat-square" alt="No tracking">
   <a href="https://ko-fi.com/xyronyx/shop"><img src="https://img.shields.io/badge/Ko--fi-support-FF5F5F?logo=ko-fi&amp;logoColor=white&amp;style=flat-square" alt="Support on Ko-fi"></a>
+</p>
+
+<p align="center">
+  <a href="#why-netmoat">Why NetMoat</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#plans--support">Plans</a> ·
+  <a href="#privacy">Privacy</a> ·
+  <a href="#build-from-source">Build</a>
+</p>
+
+<p align="center">
+  <img src="branding/netmoat-banner.png" alt="NetMoat — the no-root Android firewall" width="760" />
 </p>
 
 ---
@@ -26,8 +41,8 @@
 ## Why NetMoat
 
 Most firewalls either need root or phone home. NetMoat does neither. It is a
-fork of [NetGuard](https://github.com/M66B/NetGuard) rebuilt for people who
-want **real control without giving up privacy**:
+fork of [NetGuard](https://github.com/M66B/NetGuard) rebuilt as an independent
+project for people who want **real control without giving up privacy**:
 
 - **No root, no account, no server.** Filtering happens locally through
   Android's VPN API — nothing is uploaded, stored, or sold.
@@ -149,7 +164,8 @@ The private key stays outside the repository; only the public key embedded in
 NetMoat is free software under the GNU General Public License v3 or later.
 It is a fork of NetGuard by M. Bokhorst (M66B), Copyright 2015–2026;
 NetMoat modifications Copyright 2026 NetMoat contributors. See
-[LICENSE](LICENSE) for the full text.
+[LICENSE](LICENSE) for the full text. NetMoat is an independent project and is
+not affiliated with or endorsed by NetGuard or its author.
 
 Support: xyro-nyx@proton.me · Bugs and ideas: [GitHub issues](https://github.com/xyro-nyx/netmoat/issues) · Coffee: [Ko-fi](https://ko-fi.com/xyronyx)
 
@@ -159,6 +175,6 @@ In order:
 
 1. [xyro-nyx](https://github.com/xyro-nyx) — profile and project index
 2. [thesentientproject.github.io](https://github.com/xyro-nyx/thesentientproject.github.io) — project website
-3. [sentient-inference](https://github.com/xyro-nyx/sentient-inference) — AI inference gateway
-4. [sentient-override](https://github.com/xyro-nyx/sentient-override) — browser extension for AI agents
+3. [sentient-inference](https://github.com/thesentientproject/sentient-inference) — AI inference gateway
+4. [sentient-override](https://github.com/thesentientproject/sentient-override) — browser extension for AI agents
 5. **This repository** — no-root Android firewall
