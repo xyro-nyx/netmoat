@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Glass panel: translucent frosted surface with a thin border. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#4DFFFFFF" />
+    <corners android:radius="20dp" />
+    <stroke android:width="1dp" android:color="#33FFFFFF" />
+    <padding android:left="18dp" android:top="18dp" android:right="18dp" android:bottom="18dp" />
+</shape>

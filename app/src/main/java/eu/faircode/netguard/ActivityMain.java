@@ -29,6 +29,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Color;
+import android.graphics.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.net.VpnService;
@@ -1420,6 +1421,7 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
                     }
                 })
                 .create();
+        glassify(dialogAbout);
         dialogAbout.show();
     }
 
@@ -1451,7 +1453,25 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
                     }
                 })
                 .create();
+        glassify(dialogAbout);
         dialogAbout.show();
+    }
+
+    private void glassify(AlertDialog dialog) {
+        if (dialog == null || dialog.getWindow() == null) return;
+        // Let the glass panel drawable show through instead of an opaque dialog bg.
+        dialog.getWindow().setBackgroundDrawable(new ColorDrawable(0x00000000));
+        // Backdrop blur behind the glass panel (Android 12L+). Older versions get the
+        // translucent panel + border as a fallback.
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+            try {
+                View decor = dialog.getWindow().getDecorView();
+                decor.setRenderEffect(RenderEffect.createBlurEffect(18, 18,
+                        android.graphics.Shader.TileMode.CLAMP));
+            } catch (NoSuchMethodError ignored) {
+                // RenderEffect not available at runtime
+            }
+        }
     }
 
     private String readRawText(int id) {
